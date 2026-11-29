@@ -3,111 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Travel Articles & Tips | Basa Basi Trip Labuan Bajo</title>
+<title>Travel Articles & Tips for Labuan Bajo & Karimunjawa | Basa Basi Trip</title>
+<meta name="description" content="A collection of articles, tips, and travel guides for Labuan Bajo, Komodo, Flores, and Karimunjawa — from itineraries and packing lists to real travel stories with Basa Basi Trip.">
 <link rel="canonical" href="https://basabasitrip.id/en/artikel.html" />
 <link rel="alternate" hreflang="id" href="https://basabasitrip.id/artikel.html" />
 <link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/artikel.html" />
 <link rel="alternate" hreflang="x-default" href="https://basabasitrip.id/artikel.html" />
-<meta name="description" content="Read travel articles, destination guides, and stories from real trips with Basa Basi Trip to Labuan Bajo, Komodo, and Flores.">
-<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta property="og:title" content="Travel Articles & Tips for Labuan Bajo & Karimunjawa | Basa Basi Trip">
+<meta property="og:description" content="Itineraries, packing lists, destination guides, and real travel stories from Labuan Bajo, Komodo, Flores & Karimunjawa.">
+<meta property="og:image" content="https://basabasitrip.id/images/padar.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://basabasitrip.id/en/artikel.html">
+<meta property="og:site_name" content="Basa Basi Trip">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Travel Articles & Tips for Labuan Bajo & Karimunjawa">
+<meta name="twitter:image" content="https://basabasitrip.id/images/padar.jpg">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- PONDASI BERSAMA -->
 <link rel="stylesheet" href="/style.css">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Poppins', sans-serif; background: #faf9f7; color: #1a1a1a; overflow-x: hidden; }
-img { display: block; width: 100%; }
-a { text-decoration: none; color: inherit; }
-:root { --orange: #E8652A; --orange-light: #f5a96b; --dark: #1a1a1a; --mid: #555; --light: #888; --bg: #faf9f7; --white: #ffffff; --serif: 'Playfair Display', Georgia, serif; --sans: 'Poppins', sans-serif; }
-/* NAVBAR */
-.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; background: rgba(250,249,247,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.07); transition: box-shadow 0.3s; }
-.navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
-.logo img { height: 36px; width: auto; }
-.nav-right { display: flex; align-items: center; gap: 36px; }
-.menu { display: flex; gap: 28px; list-style: none; }
-.menu a { font-size: 13.5px; font-weight: 500; color: var(--mid); letter-spacing: 0.02em; transition: color 0.2s; }
-.menu a:hover, .menu a.active { color: var(--orange); }
-.lang-switch { display: flex; gap: 6px; }
-.lang-btn { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; border: 1.5px solid #ddd; color: var(--mid); transition: all 0.2s; cursor: pointer; }
-.lang-btn.active { background: var(--orange); border-color: var(--orange); color: #fff; }
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
-.hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.3s; }
-.hamburger.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.is-active span:nth-child(2) { opacity: 0; }
-.hamburger.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-/* SIDEBAR */
-.sidebar-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.45); opacity: 0; transition: opacity 0.3s; }
-.sidebar-overlay.open { display: block; opacity: 1; }
-.sidebar { position: fixed; top: 0; right: -280px; bottom: 0; width: 260px; z-index: 201; background: var(--white); padding: 88px 28px 40px; transition: right 0.35s cubic-bezier(0.4,0,0.2,1); box-shadow: -4px 0 30px rgba(0,0,0,0.12); }
-.sidebar.open { right: 0; }
-.sidebar ul { list-style: none; }
-.sidebar ul li { border-bottom: 1px solid #f0f0f0; }
-.sidebar ul a { display: block; padding: 16px 0; font-size: 15px; font-weight: 500; color: var(--dark); transition: color 0.2s; }
-.sidebar ul a:hover { color: var(--orange); }
-.sidebar-close { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border: none; background: #f4f4f4; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
-/* PAGE HERO */
-.page-hero { margin-top: 68px; padding: 80px 5% 60px; border-bottom: 1px solid #eee; }
-.page-hero-inner { max-width: 720px; }
-.page-hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; }
-.page-hero-eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--orange); }
-.page-hero h1 { font-family: var(--serif); font-size: clamp(38px, 6vw, 64px); line-height: 1.1; font-weight: 700; color: var(--dark); margin-bottom: 20px; }
-.page-hero p { font-size: 16px; line-height: 1.7; color: var(--mid); max-width: 520px; }
-/* FILTER */
-.filter-bar { padding: 28px 5%; display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #eee; }
-.filter-btn { padding: 8px 20px; border-radius: 40px; border: 1.5px solid #ddd; background: transparent; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--mid); cursor: pointer; transition: all 0.22s; }
+
+<style>/* ===== CSS KHUSUS ARTIKEL (shell global di /style.css) ===== */
+/* ─── FILTER BAR ─── */
+.filter-bar {
+  padding: 28px 5%;
+  display: flex; gap: 10px; flex-wrap: wrap;
+  border-bottom: 1px solid #eee;
+}
+.filter-btn {
+  padding: 8px 20px; border-radius: 40px;
+  border: 1.5px solid #ddd; background: transparent;
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  color: var(--mid); cursor: pointer; transition: all 0.22s;
+}
 .filter-btn:hover { border-color: var(--orange); color: var(--orange); }
-.filter-btn.active { background: var(--orange); border-color: var(--orange); color: #fff; }
-/* ARTICLES GRID */
-.articles-section { padding: 60px 5% 100px; }
-.articles-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
-.article-card { display: block; cursor: pointer; position: relative; }
-.article-card:hover .card-img img { transform: scale(1.04); }
-.article-card:hover .card-title { color: var(--orange); }
-.card-img { border-radius: 4px; overflow: hidden; aspect-ratio: 16/10; position: relative; }
-.card-img img { height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
-.card-category { position: absolute; top: 14px; left: 14px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; }
-.card-body { position: relative; margin-top: -28px; margin-left: 16px; margin-right: 16px; background: var(--white); padding: 22px 22px 20px; border-radius: 2px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); transition: box-shadow 0.3s; }
-.article-card:hover .card-body { box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
-.card-meta { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--light); margin-bottom: 10px; }
-.card-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #ccc; }
-.card-title { font-family: var(--serif); font-size: clamp(16px, 2vw, 19px); font-weight: 700; line-height: 1.35; color: var(--dark); margin-bottom: 10px; transition: color 0.2s; }
-.card-excerpt { font-size: 13.5px; line-height: 1.65; color: var(--mid); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.card-read-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--orange); transition: gap 0.2s; }
-.article-card:hover .card-read-more { gap: 10px; }
-.article-card.featured { grid-column: span 2; }
-.article-card.featured .card-img { aspect-ratio: 16/9; }
-.article-card.featured .card-title { font-size: clamp(20px, 2.5vw, 26px); }
-.article-card.featured .card-excerpt { -webkit-line-clamp: 4; line-clamp: 4; }
-/* NEWSLETTER */
-.newsletter { background: var(--dark); color: var(--white); padding: 60px 5%; text-align: center; }
-.newsletter h2 { font-family: var(--serif); font-size: 28px; margin-bottom: 10px; }
+.filter-btn.active {
+  background: var(--orange); border-color: var(--orange);
+  color: #fff;
+}
+
+
+/* ─── NEWSLETTER BAR ─── */
+.newsletter {
+  background: var(--dark); color: var(--white);
+  padding: 60px 5%; text-align: center;
+}
+.newsletter h2 {
+  font-family: var(--serif); font-size: 28px;
+  margin-bottom: 10px;
+}
 .newsletter p { color: #aaa; font-size: 14px; margin-bottom: 28px; }
-.newsletter-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
-.newsletter-form input { flex: 1; padding: 13px 18px; border-radius: 3px; border: none; background: rgba(255,255,255,0.1); color: #fff; font-family: var(--sans); font-size: 14px; outline: none; }
+.newsletter-form {
+  display: flex; gap: 10px; max-width: 420px; margin: 0 auto;
+}
+.newsletter-form input {
+  flex: 1; padding: 13px 18px; border-radius: 3px;
+  border: none; background: rgba(255,255,255,0.1);
+  color: #fff; font-family: var(--sans); font-size: 14px;
+  outline: none;
+}
 .newsletter-form input::placeholder { color: #666; }
-.newsletter-form button { padding: 13px 22px; background: var(--orange); border: none; border-radius: 3px; color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.newsletter-form button {
+  padding: 13px 22px; background: var(--orange);
+  border: none; border-radius: 3px; color: #fff;
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s; white-space: nowrap;
+}
 .newsletter-form button:hover { background: #d4561e; }
-footer { background: #111; color: #888; padding: 40px 5%; text-align: center; font-size: 13px; }
-footer a { color: var(--orange); }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-.article-card { opacity: 0; animation: fadeUp 0.5s ease forwards; }
-.article-card:nth-child(1){animation-delay:.05s} .article-card:nth-child(2){animation-delay:.12s} .article-card:nth-child(3){animation-delay:.19s} .article-card:nth-child(4){animation-delay:.26s} .article-card:nth-child(5){animation-delay:.33s} .article-card:nth-child(6){animation-delay:.40s}
-@media (max-width: 960px) { .articles-grid { grid-template-columns: repeat(2,1fr); gap: 36px 24px; } .article-card.featured { grid-column: span 2; } }
-@media (max-width: 640px) { .menu, .lang-switch { display: none; } .hamburger { display: flex; } .articles-grid { grid-template-columns: 1fr; gap: 36px; } .article-card.featured { grid-column: span 1; } .page-hero { padding: 48px 5% 36px; } .newsletter-form { flex-direction: column; } .card-body { margin-left: 10px; margin-right: 10px; } }
+
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.article-card {
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+.article-card:nth-child(1) { animation-delay: 0.05s; }
+.article-card:nth-child(2) { animation-delay: 0.12s; }
+.article-card:nth-child(3) { animation-delay: 0.19s; }
+.article-card:nth-child(4) { animation-delay: 0.26s; }
+.article-card:nth-child(5) { animation-delay: 0.33s; }
+.article-card:nth-child(6) { animation-delay: 0.40s; }
+
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+}
+@media (max-width: 640px) {
+  .newsletter-form { flex-direction: column; }
+}
+
+
+/* ══ PAGE HERO (gambar Padar + overlay) ══ */
+.page-hero { position:relative; margin-top:68px; min-height:340px; display:flex; align-items:center; padding:80px 5%; overflow:hidden; }
+.page-hero-bg { position:absolute; inset:0; background:url('/images/padar.jpg') center/cover; transform:scale(1.06); animation:heroZoom 10s ease-out forwards; }
+@keyframes heroZoom { from{transform:scale(1.12)} to{transform:scale(1)} }
+.page-hero-overlay { position:absolute; inset:0; background:linear-gradient(120deg, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.22) 100%); }
+.page-hero-inner { position:relative; z-index:2; max-width:780px; }
+.page-hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--orange-light); margin-bottom:18px; }
+.page-hero-eyebrow::before { content:''; width:28px; height:2px; background:var(--orange-light); }
+.page-hero h1 { font-family:var(--serif); font-size:clamp(34px,5.5vw,60px); line-height:1.1; font-weight:900; color:#fff; margin-bottom:18px; }
+.page-hero h1 em { font-style:italic; color:var(--orange-light); }
+.page-hero p { font-size:16px; line-height:1.7; color:rgba(255,255,255,0.82); max-width:580px; text-align:justify; }
+
+/* ══ ARTICLE BENTO (Opsi 2) ══ */
+.articles-section { padding:56px 5% 90px; }
+.articles-grid { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:210px; gap:16px; grid-auto-flow:dense; }
+.article-card { position:relative; border-radius:14px; overflow:hidden; display:block; }
+.article-card .card-img { position:absolute; inset:0; height:100%; }
+.article-card .card-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
+.article-card:hover .card-img img { transform:scale(1.06); }
+.card-category { position:absolute; top:14px; left:14px; z-index:3; background:rgba(255,255,255,0.92); color:var(--orange); font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:5px 11px; border-radius:20px; }
+.card-ov { position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 55%, transparent 100%); transition:background 0.3s; }
+.article-card:hover .card-ov { background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); }
+.card-body { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:18px; }
+.card-meta { display:flex; align-items:center; gap:8px; font-size:11px; color:rgba(255,255,255,0.72); margin-bottom:6px; }
+.card-meta .dot { width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,0.5); }
+.card-title { font-family:var(--serif); color:#fff; font-weight:700; line-height:1.25; font-size:16px; }
+.card-excerpt { display:none; }
+.article-card.featured { grid-column:span 2; grid-row:span 2; }
+.article-card.featured .card-title { font-size:26px; }
+.article-card.featured .card-excerpt { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:rgba(255,255,255,0.82); font-size:13.5px; line-height:1.6; margin-top:10px; max-width:92%; }
+.article-card.wide { grid-column:span 2; }
+.article-card.wide .card-title { font-size:19px; }
+.article-card.wide .card-excerpt { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; color:rgba(255,255,255,0.78); font-size:13px; margin-top:6px; }
+@media (max-width:860px){ .articles-grid{ grid-template-columns:repeat(2,1fr); } .article-card.featured,.article-card.wide{ grid-column:span 2; } .article-card.featured{ grid-row:span 2; } .page-hero{ padding:60px 5%; min-height:300px; } }
+@media (max-width:560px){ .articles-grid{ grid-template-columns:1fr; grid-auto-rows:200px; } .article-card.featured,.article-card.wide{ grid-column:span 1; } .article-card.featured{ grid-row:span 1; } }
 </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://basabasitrip.id/artikel.html#blog",
+        "name": "Blog Basa Basi Trip",
+        "description": "Articles, tips, and travel guides for Labuan Bajo, Komodo, Flores, and Karimunjawa.",
+        "url": "https://basabasitrip.id/en/artikel.html",
+        "publisher": { "@id": "https://basabasitrip.id/#organization" },
+        "inLanguage": "id-ID"
+      },
+      {
+        "@type": "ItemList",
+        "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://basabasitrip.id/en/detail-artikel-padar-island.html",
+        "item": {
+          "@type": "BlogPosting",
+          "headline": "Sunrise at Padar Island: A Short Hike with Indonesia's Most Iconic View",
+          "description": "Imagine standing on a hilltop as the sun slowly rises over the horizon — below you, three blue-green bays reflect the golden morning li",
+          "image": "https://basabasitrip.id/images/padar.jpg",
+          "url": "https://basabasitrip.id/en/detail-artikel-padar-island.html",
+          "author": { "@type": "Organization", "name": "Basa Basi Trip" },
+          "publisher": { "@id": "https://basabasitrip.id/#organization" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://basabasitrip.id/en/detail-artikel-green-season.html",
+        "item": {
+          "@type": "BlogPosting",
+          "headline": "Green Season in Labuan Bajo: Why the Rainy Season Is Actually the Best Time to Visit",
+          "description": "Most travelers avoid the rainy season. But in Labuan Bajo, this is the hidden secret known only to those who dare to come in the g",
+          "image": "https://basabasitrip.id/images/komodo.jpg",
+          "url": "https://basabasitrip.id/en/detail-artikel-green-season.html",
+          "author": { "@type": "Organization", "name": "Basa Basi Trip" },
+          "publisher": { "@id": "https://basabasitrip.id/#organization" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://basabasitrip.id/en/detail-artikel-manta-point.html",
+        "item": {
+          "@type": "BlogPosting",
+          "headline": "Snorkeling with Manta Rays at Manta Point: An Experience Hard to Forget",
+          "description": "Manta rays — graceful creatures up to 7 meters wide that move like dancers in the water. Meeting them in the open sea is an experience that is ha",
+          "image": "https://basabasitrip.id/images/manta.jpg",
+          "url": "https://basabasitrip.id/en/detail-artikel-manta-point.html",
+          "author": { "@type": "Organization", "name": "Basa Basi Trip" },
+          "publisher": { "@id": "https://basabasitrip.id/#organization" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://basabasitrip.id/en/detail-artikel-waerebo.html",
+        "item": {
+          "@type": "BlogPosting",
+          "headline": "Waerebo: The Village Above the Clouds That Teaches the Meaning of Stillness",
+          "description": "At 1,200 meters above sea level lies an old village that seems frozen in the 19th century. No signal, no electricity — just nature, tradition, and si",
+          "image": "https://basabasitrip.id/images/waerebo.jpg",
+          "url": "https://basabasitrip.id/en/detail-artikel-waerebo.html",
+          "author": { "@type": "Organization", "name": "Basa Basi Trip" },
+          "publisher": { "@id": "https://basabasitrip.id/#organization" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://basabasitrip.id/en/detail-artikel-itinerary-3d2n.html",
+        "item": {
+          "@type": "BlogPosting",
+          "headline": "3 Days 2 Nights Labuan Bajo Itinerary: From the Airport to Check-Out",
+          "description": "A complete hour-by-hour guide for first-timers in Labuan Bajo. From tips on buying boat tickets and choosing accommodation to the best photo spo",
+          "image": "https://basabasitrip.id/images/pinkbeach.jpg",
+          "url": "https://basabasitrip.id/en/detail-artikel-itinerary-3d2n.html",
+          "author": { "@type": "Organization", "name": "Basa Basi Trip" },
+          "publisher": { "@id": "https://basabasitrip.id/#organization" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://basabasitrip.id/en/detail-artikel-packing-list.html",
+        "item": {
+          "@type": "BlogPosting",
+          "headline": "Labuan Bajo Sailing Trip Packing List: 20 Items You Must Bring",
+          "description": "Bad packing can ruin your whole holiday. We've compiled a checklist from thousands of travelers who've sailed with us — from sunscreen to",
+          "image": "https://basabasitrip.id/images/kelor.jpg",
+          "url": "https://basabasitrip.id/en/detail-artikel-packing-list.html",
+          "author": { "@type": "Organization", "name": "Basa Basi Trip" },
+          "publisher": { "@id": "https://basabasitrip.id/#organization" }
+        }
+      }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://basabasitrip.id/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://basabasitrip.id/en/artikel.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+
+<!-- Navbar + sidebar + tombol WA disuntik /script.js -->
 <div id="site-header"></div>
 
+<!-- PAGE HERO -->
+<!-- PAGE HERO -->
 <section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
   <div class="page-hero-inner">
-    <div class="page-hero-eyebrow">Travel Journal</div>
-    <h1>Stories from<br><em>The Edge of Indonesia</em></h1>
-    <p>Travel tips, destination guides, and stories from real trips with Basa Basi Trip to Labuan Bajo, Komodo, and Flores.</p>
+    <div class="page-hero-eyebrow">Blog & Travel Guides</div>
+    <h1>Travel Articles & Tips<br><em>Labuan Bajo &amp; Karimunjawa</em></h1>
+    <p>Stories from the edge of Indonesia — itineraries, packing lists, destination guides, and real travel tips before you go.</p>
   </div>
 </section>
+
+
+<!-- FILTER BAR -->
 <div class="filter-bar">
   <button class="filter-btn active" onclick="filterCards(this,'all')">All</button>
   <button class="filter-btn" onclick="filterCards(this,'destinasi')">Destinations</button>
@@ -115,82 +276,77 @@ footer a { color: var(--orange); }
   <button class="filter-btn" onclick="filterCards(this,'itinerary')">Itinerary</button>
   <button class="filter-btn" onclick="filterCards(this,'budaya')">Culture</button>
 </div>
+
+<!-- ARTICLES GRID -->
 <section class="articles-section">
-  <div class="articles-grid" id="articlesGrid">
-    <a class="article-card featured" href="detail-artikel-padar-island.html" data-cat="destinasi">
-      <div class="card-img"><img src="../images/padar.jpg" alt="Padar Island" loading="lazy"><span class="card-category">Destinations</span></div>
-      <div class="card-body">
-        <div class="card-meta"><span>June 12, 2025</span><span class="dot"></span><span>8 min read</span></div>
-        <h2 class="card-title">Sunrise on Padar Island: A Short Hike to Indonesia's Most Iconic View</h2>
-        <p class="card-excerpt">Imagine standing on a hilltop as the sun slowly rises over the horizon — below you, three bays in shades of blue-green reflect the golden morning light. This is the moment that puts Padar Island on the bucket list of millions of travelers worldwide.</p>
-        <span class="card-read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
+  <div class="articles-grid">
+    <a class="article-card featured" href="/en/detail-artikel-padar-island.html" data-cat="destinasi">
+      <div class="card-img"><img src="/images/padar.jpg" alt="Padar Island" loading="lazy"></div>
+      <span class="card-category">Destinations</span>
+      <div class="card-ov"></div>
+      <div class="card-body"><div class="card-meta"><span>June 12, 2025</span><span class="dot"></span><span>8 min read</span></div><h3 class="card-title">Sunrise at Padar Island: A Short Hike with Indonesia's Most Iconic View</h3><p class="card-excerpt">Imagine standing on a hilltop as the sun slowly rises over the horizon — below you, three blue-green bays reflect the golden morning light. This is the moment that put Padar Island on the bucket list of millions of travelers worldwide.</p></div>
     </a>
-    <a class="article-card" href="detail-artikel-green-season.html" data-cat="tips">
-      <div class="card-img"><img src="../images/komodo.jpg" alt="Komodo" loading="lazy"><span class="card-category">Travel Tips</span></div>
-      <div class="card-body">
-        <div class="card-meta"><span>May 28, 2025</span><span class="dot"></span><span>5 min read</span></div>
-        <h2 class="card-title">Green Season Labuan Bajo: Why the Rainy Season is Actually the Best Time to Visit</h2>
-        <p class="card-excerpt">Most travelers avoid the rainy season. But in Labuan Bajo, this is the hidden secret known only to those bold enough to come outside of peak season.</p>
-        <span class="card-read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
+    <a class="article-card" href="/en/detail-artikel-green-season.html" data-cat="tips">
+      <div class="card-img"><img src="/images/komodo.jpg" alt="Komodo" loading="lazy"></div>
+      <span class="card-category">Travel Tips</span>
+      <div class="card-ov"></div>
+      <div class="card-body"><div class="card-meta"><span>May 28, 2025</span><span class="dot"></span><span>5 min read</span></div><h3 class="card-title">Green Season in Labuan Bajo: Why the Rainy Season Is Actually the Best Time to Visit</h3></div>
     </a>
-    <a class="article-card" href="detail-artikel-manta-point.html" data-cat="destinasi">
-      <div class="card-img"><img src="../images/manta.jpg" alt="Manta Ray" loading="lazy"><span class="card-category">Destinations</span></div>
-      <div class="card-body">
-        <div class="card-meta"><span>May 15, 2025</span><span class="dot"></span><span>6 min read</span></div>
-        <h2 class="card-title">Snorkeling with Manta Rays at Manta Point: An Experience Hard to Forget</h2>
-        <p class="card-excerpt">Manta rays — graceful creatures up to 7 meters wide, moving like they're dancing underwater. Meeting them in the open ocean is an experience difficult to describe in words.</p>
-        <span class="card-read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
+    <a class="article-card" href="/en/detail-artikel-manta-point.html" data-cat="destinasi">
+      <div class="card-img"><img src="/images/manta.jpg" alt="Manta Ray" loading="lazy"></div>
+      <span class="card-category">Destinations</span>
+      <div class="card-ov"></div>
+      <div class="card-body"><div class="card-meta"><span>May 15, 2025</span><span class="dot"></span><span>6 min read</span></div><h3 class="card-title">Snorkeling with Manta Rays at Manta Point: An Experience Hard to Forget</h3></div>
     </a>
-    <a class="article-card" href="detail-artikel-waerebo.html" data-cat="budaya">
-      <div class="card-img"><img src="../images/waerebo.jpg" alt="Waerebo" loading="lazy"><span class="card-category">Culture</span></div>
-      <div class="card-body">
-        <div class="card-meta"><span>May 2, 2025</span><span class="dot"></span><span>7 min read</span></div>
-        <h2 class="card-title">Waerebo: A Village in the Clouds That Teaches the Meaning of Stillness</h2>
-        <p class="card-excerpt">At 1,200 meters above sea level, a centuries-old village seems frozen in time. No signal, no electricity — only nature, tradition, and silence.</p>
-        <span class="card-read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
+    <a class="article-card wide" href="/en/detail-artikel-waerebo.html" data-cat="budaya">
+      <div class="card-img"><img src="/images/waerebo.jpg" alt="Waerebo" loading="lazy"></div>
+      <span class="card-category">Culture</span>
+      <div class="card-ov"></div>
+      <div class="card-body"><div class="card-meta"><span>May 2, 2025</span><span class="dot"></span><span>7 min read</span></div><h3 class="card-title">Waerebo: The Village Above the Clouds That Teaches the Meaning of Stillness</h3><p class="card-excerpt">At 1,200 meters above sea level lies an old village that seems frozen in the 19th century. No signal, no electricity — just nature, tradition, and silence.</p></div>
     </a>
-    <a class="article-card" href="detail-artikel-itinerary-3d2n.html" data-cat="itinerary">
-      <div class="card-img"><img src="../images/pinkbeach.jpg" alt="Pink Beach" loading="lazy"><span class="card-category">Itinerary</span></div>
-      <div class="card-body">
-        <div class="card-meta"><span>Apr 20, 2025</span><span class="dot"></span><span>9 min read</span></div>
-        <h2 class="card-title">3-Day 2-Night Labuan Bajo Itinerary: From Landing to Check-Out</h2>
-        <p class="card-excerpt">A complete hour-by-hour guide for first-time visitors to Labuan Bajo — from tips on booking the boat, choosing accommodation, to the best hidden photo spots.</p>
-        <span class="card-read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
+    <a class="article-card" href="/en/detail-artikel-itinerary-3d2n.html" data-cat="itinerary">
+      <div class="card-img"><img src="/images/pinkbeach.jpg" alt="Pink Beach" loading="lazy"></div>
+      <span class="card-category">Itinerary</span>
+      <div class="card-ov"></div>
+      <div class="card-body"><div class="card-meta"><span>Apr 20, 2025</span><span class="dot"></span><span>9 min read</span></div><h3 class="card-title">3 Days 2 Nights Labuan Bajo Itinerary: From the Airport to Check-Out</h3></div>
     </a>
-    <a class="article-card" href="detail-artikel-packing-list.html" data-cat="tips">
-      <div class="card-img"><img src="../images/kelor.jpg" alt="Kelor Island" loading="lazy"><span class="card-category">Travel Tips</span></div>
-      <div class="card-body">
-        <div class="card-meta"><span>Apr 10, 2025</span><span class="dot"></span><span>4 min read</span></div>
-        <h2 class="card-title">Labuan Bajo Sailing Trip Packing List: 20 Items You Must Bring</h2>
-        <p class="card-excerpt">Wrong packing can ruin your entire trip. We've compiled a checklist from thousands of travelers who have sailed with us — from sunscreen to motion sickness tablets.</p>
-        <span class="card-read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
+    <a class="article-card" href="/en/detail-artikel-packing-list.html" data-cat="tips">
+      <div class="card-img"><img src="/images/kelor.jpg" alt="Kelor Island" loading="lazy"></div>
+      <span class="card-category">Travel Tips</span>
+      <div class="card-ov"></div>
+      <div class="card-body"><div class="card-meta"><span>Apr 10, 2025</span><span class="dot"></span><span>4 min read</span></div><h3 class="card-title">Labuan Bajo Sailing Trip Packing List: 20 Items You Must Bring</h3></div>
     </a>
   </div>
 </section>
+
+
+<!-- NEWSLETTER -->
 <div class="newsletter">
   <h2>Don't Miss the Next Story</h2>
   <p>Get the latest articles, trip promos, and travel tips straight to your WhatsApp.</p>
   <form class="newsletter-form" onsubmit="return false;">
     <input type="text" placeholder="Your name...">
-    <button type="button" onclick="window.open('https://wa.me/6285713541147?text=Hello%2C%20I%27d%20like%20to%20subscribe%20to%20articles%20and%20trip%20promotions%20from%20Basa%20Basi%20Trip','_blank')">Subscribe via WA</button>
+    <button type="button" onclick="window.open('https://wa.me/6285713541147?text=Hi%2C%20I%27d%20like%20to%20sign%20up%20for%20article%20info%20and%20Labuan%20Bajo%20trip%20promos','_blank')">Sign Up via WA</button>
   </form>
 </div>
+
+<!-- Footer disuntik /script.js -->
 <div id="site-footer"></div>
+
+<!-- JS khusus halaman: filter kategori -->
 <script>
-
-
-
-
-
-
-function filterCards(btn,cat){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.article-card').forEach(card=>{card.style.display=(cat==='all'||card.dataset.cat===cat)?'block':'none';});}
+function filterCards(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.article-card').forEach(function(card){
+    var match = cat === 'all' || card.dataset.cat === cat;
+    card.style.display = match ? '' : 'none';
+  });
+}
 </script>
+
+<!-- PONDASI BERSAMA -->
 <script src="/script.js" defer></script>
 </body>
 </html>
+

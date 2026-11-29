@@ -103,13 +103,31 @@
   <url>
     <loc>https://basabasitrip.id/detail-artikel-karimunjawa-id.html</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-karimunjawa-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-karimunjawa.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-karimunjawa.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-karimunjawa-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-karimunjawa.html"/>
   </url>
   <url>
     <loc>https://basabasitrip.id/syarat-ketentuan.html</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/syarat-ketentuan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/syarat-ketentuan.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/syarat-ketentuan.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/syarat-ketentuan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/syarat-ketentuan.html"/>
   </url>
   <url>
     <loc>https://basabasitrip.id/kebijakan-privasi.html</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/kebijakan-privasi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/kebijakan-privasi.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/kebijakan-privasi.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/kebijakan-privasi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/kebijakan-privasi.html"/>
   </url>
 </urlset>
