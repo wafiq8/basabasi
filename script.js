@@ -65,8 +65,14 @@ var BBT = {
     var el = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
     return (el && el.getAttribute("href")) || fallback;
   }
+  // Fallback kalau halaman belum punya padanan EN: artikel -> daftar artikel EN, lainnya -> beranda EN
+  var cur = location.pathname;
+  var enFallback = /detail-artikel-/.test(cur) ? "/en/artikel.html" : "/en/";
   var idHref = altHref("id", "/");
-  var enHref = altHref("en", "/en/");
+  var enHref = altHref("en", enFallback);
+  // Link hreflang bisa absolut (https://basabasitrip.id/...) -> jadikan relatif ke root supaya jalan di localhost/preview
+  function rel(u){ try { var x = new URL(u, location.href); return x.pathname + x.search + x.hash; } catch(e){ return u; } }
+  idHref = rel(idHref); enHref = rel(enHref);
 
   // Menu aktif (cocokkan path sekarang dgn link menu)
   function norm(u){ try { return new URL(u, location.origin).pathname.replace(/index\.html$/,""); } catch(e){ return u; } }
@@ -120,7 +126,7 @@ var BBT = {
           '<a href="' + enHref + '" class="lang-btn' + (isEN ? ' active' : '') + '">EN</a>' +
         '</div>' +
       '</div>' +
-      '<button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>' +
+      '<button class="hamburger" id="hamburger" aria-label="' + (isEN ? 'Open menu' : 'Buka menu') + '" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>' +
     '</nav>' +
     '<div class="sidebar-overlay" id="sidebarOverlay"></div>' +
     '<div class="sidebar" id="sidebar">' +
@@ -212,8 +218,8 @@ var BBT = {
     var sidebar = document.getElementById("sidebar");
     var overlay = document.getElementById("sidebarOverlay");
     var closeBtn = document.getElementById("sidebarClose");
-    function open() { sidebar.classList.add("open"); overlay.classList.add("open"); hamburger.classList.add("is-active"); document.body.style.overflow = "hidden"; }
-    function close() { sidebar.classList.remove("open"); overlay.classList.remove("open"); hamburger.classList.remove("is-active"); document.body.style.overflow = ""; }
+    function open() { hamburger.setAttribute("aria-expanded","true"); sidebar.classList.add("open"); overlay.classList.add("open"); hamburger.classList.add("is-active"); document.body.style.overflow = "hidden"; }
+    function close() { hamburger.setAttribute("aria-expanded","false"); sidebar.classList.remove("open"); overlay.classList.remove("open"); hamburger.classList.remove("is-active"); document.body.style.overflow = ""; }
     if (hamburger) hamburger.addEventListener("click", open);
     if (closeBtn) closeBtn.addEventListener("click", close);
     if (overlay) overlay.addEventListener("click", close);

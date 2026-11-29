@@ -4,11 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Travel Articles & Tips | Basa Basi Trip Labuan Bajo</title>
+<link rel="canonical" href="https://basabasitrip.id/en/artikel.html" />
+<link rel="alternate" hreflang="id" href="https://basabasitrip.id/artikel.html" />
+<link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/artikel.html" />
+<link rel="alternate" hreflang="x-default" href="https://basabasitrip.id/artikel.html" />
 <meta name="description" content="Read travel articles, destination guides, and stories from real trips with Basa Basi Trip to Labuan Bajo, Komodo, and Flores.">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -94,38 +99,8 @@ footer a { color: var(--orange); }
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
-  <div class="logo"><a href="../en/index.html"><img src="../images/logo.png" alt="Basa Basi Trip"></a></div>
-  <div class="nav-right">
-    <ul class="menu">
-      <li><a href="../en/index.html">Home</a></li>
-      <li><a href="../en/index.html#destinasi">Destinations</a></li>
-      <li><a href="../en/index.html#paket">Packages</a></li>
-      <li><a href="../en/index.html#spesial-trip">Special Trips</a></li>
-      <li><a href="../en/artikel.html" class="active">Blog</a></li>
-    </ul>
-    <div class="lang-switch">
-      <a href="../artikel.html" class="lang-btn">ID</a>
-      <a href="../en/artikel.html" class="lang-btn active">EN</a>
-    </div>
-  </div>
-  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="sidebar" id="sidebar">
-  <button class="sidebar-close" id="sidebarClose">✕</button>
-  <ul>
-    <li><a href="../en/index.html">Home</a></li>
-    <li><a href="../en/index.html#destinasi">Destinations</a></li>
-    <li><a href="../en/index.html#paket">Packages</a></li>
-    <li><a href="../en/index.html#spesial-trip">Special Trips</a></li>
-    <li><a href="../en/artikel.html">Blog</a></li>
-  </ul>
-  <div style="display:flex;gap:8px;padding:20px 0 0;">
-    <a href="../artikel.html" class="lang-btn">ID</a>
-    <a href="../en/artikel.html" class="lang-btn active">EN</a>
-  </div>
-</div>
+<div id="site-header"></div>
+
 <section class="page-hero">
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Travel Journal</div>
@@ -206,15 +181,16 @@ footer a { color: var(--orange); }
     <button type="button" onclick="window.open('https://wa.me/6285713541147?text=Hello%2C%20I%27d%20like%20to%20subscribe%20to%20articles%20and%20trip%20promotions%20from%20Basa%20Basi%20Trip','_blank')">Subscribe via WA</button>
   </form>
 </div>
-<footer><p>© 2026 <a href="../en/index.html">Basa Basi Trip</a> · Labuan Bajo Trip · <a href="https://wa.me/6285713541147">+62 857-1354-1147</a></p></footer>
+<div id="site-footer"></div>
 <script>
-window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40); });
-const hamburger=document.getElementById('hamburger'),sidebar=document.getElementById('sidebar'),overlay=document.getElementById('sidebarOverlay'),closeBtn=document.getElementById('sidebarClose');
-function openSidebar(){sidebar.classList.add('open');overlay.classList.add('open');hamburger.classList.add('is-active');document.body.style.overflow='hidden';}
-function closeSidebar(){sidebar.classList.remove('open');overlay.classList.remove('open');hamburger.classList.remove('is-active');document.body.style.overflow='';}
-hamburger.addEventListener('click',openSidebar);closeBtn.addEventListener('click',closeSidebar);overlay.addEventListener('click',closeSidebar);
-document.querySelectorAll('.sidebar a').forEach(l=>l.addEventListener('click',closeSidebar));
+
+
+
+
+
+
 function filterCards(btn,cat){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.article-card').forEach(card=>{card.style.display=(cat==='all'||card.dataset.cat===cat)?'block':'none';});}
 </script>
+<script src="/script.js" defer></script>
 </body>
 </html>
