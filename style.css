@@ -9,7 +9,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: 'Poppins', sans-serif; background: #faf9f7; color: #1a1a1a; overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #faf9f7; color: #1a1a1a; overflow-x: hidden; }
 img { display: block; width: 100%; }
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
@@ -22,8 +22,8 @@ ul { list-style: none; }
   --light: #888;
   --bg: #faf9f7;
   --white: #ffffff;
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'Poppins', sans-serif;
+  --display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --nav-h: 68px;
 }
 
@@ -56,7 +56,7 @@ ul { list-style: none; }
   text-transform: uppercase; color: var(--orange); margin-bottom: 14px;
 }
 .section-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
-.section-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); font-weight: 700; line-height: 1.18; color: var(--dark); margin-bottom: 12px; }
+.section-title { font-family: var(--display); font-size: clamp(28px, 4vw, 42px); font-weight: 700; line-height: 1.18; color: var(--dark); margin-bottom: 12px; }
 .section-subtitle { font-size: 15px; color: var(--mid); line-height: 1.7; max-width: 520px; margin-bottom: 52px; }
 
 /* ══ NAVBAR ══ */
@@ -158,3 +158,6 @@ footer { background: linear-gradient(180deg, var(--dark) 0%, #141414 45%, #0e0e0
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Outfit tidak punya italic: aksen <em> di judul dibuat tegak (warna tetap) */
+h1 em, h2 em, h3 em, h4 em { font-style: normal; }
