@@ -1,78 +1,133 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- Halaman Utama (ID) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://basabasitrip.id/</loc>
-    <lastmod>2025-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/"/>
   </url>
-
-  <!-- Halaman Utama (EN) -->
   <url>
     <loc>https://basabasitrip.id/en/</loc>
-    <lastmod>2025-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/"/>
   </url>
-
-  <!-- Halaman Artikel -->
+  <url>
+    <loc>https://basabasitrip.id/labuan-bajo/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/labuan-bajo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/labuan-bajo/"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/labuan-bajo/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/labuan-bajo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/labuan-bajo/"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/karimunjawa/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/karimunjawa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/karimunjawa/"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/karimunjawa/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/karimunjawa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/karimunjawa/"/>
+  </url>
   <url>
     <loc>https://basabasitrip.id/artikel.html</loc>
-    <lastmod>2025-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/artikel.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/artikel.html"/>
   </url>
-
-  <!-- Detail Artikel -->
   <url>
-    <loc>https://basabasitrip.id/detail-artikel-padar-island-id.html</loc>
-    <lastmod>2025-06-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://basabasitrip.id/en/artikel.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/artikel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/artikel.html"/>
   </url>
-
   <url>
     <loc>https://basabasitrip.id/detail-artikel-green-season.html</loc>
-    <lastmod>2025-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-green-season.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-green-season.html"/>
   </url>
-
   <url>
-    <loc>https://basabasitrip.id/detail-artikel-manta-point-id.html</loc>
-    <lastmod>2025-05-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://basabasitrip.id/en/detail-artikel-green-season.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-green-season.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-green-season.html"/>
   </url>
-
-  <url>
-    <loc>https://basabasitrip.id/detail-artikel-waerebo-id.html</loc>
-    <lastmod>2025-05-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <url>
     <loc>https://basabasitrip.id/detail-artikel-itinerary-3d2n-id.html</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-itinerary-3d2n-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-itinerary-3d2n.html"/>
   </url>
-
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-itinerary-3d2n.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-itinerary-3d2n-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-itinerary-3d2n.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/detail-artikel-manta-point-id.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-manta-point-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-manta-point.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-manta-point.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-manta-point-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-manta-point.html"/>
+  </url>
   <url>
     <loc>https://basabasitrip.id/detail-artikel-packing-list-id.html</loc>
-    <lastmod>2025-04-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-packing-list-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-packing-list.html"/>
   </url>
-
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-packing-list.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-packing-list-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-packing-list.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/detail-artikel-padar-island-id.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-padar-island-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-padar-island.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-padar-island.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-padar-island-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-padar-island.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/detail-artikel-waerebo-id.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-waerebo-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-waerebo.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-waerebo.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-waerebo-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-waerebo.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/detail-artikel-karimunjawa-id.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-karimunjawa-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-karimunjawa.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/detail-artikel-karimunjawa.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/detail-artikel-karimunjawa-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/detail-artikel-karimunjawa.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/syarat-ketentuan.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/syarat-ketentuan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/syarat-ketentuan.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/syarat-ketentuan.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/syarat-ketentuan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/syarat-ketentuan.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/kebijakan-privasi.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/kebijakan-privasi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/kebijakan-privasi.html"/>
+  </url>
+  <url>
+    <loc>https://basabasitrip.id/en/kebijakan-privasi.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://basabasitrip.id/kebijakan-privasi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/kebijakan-privasi.html"/>
+  </url>
 </urlset>

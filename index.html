@@ -20,7 +20,7 @@
   <link rel="preload" as="image" href="/images/padar.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400..600&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
 
   <!-- PONDASI BERSAMA -->
   <link rel="stylesheet" href="/style.css">
@@ -55,8 +55,8 @@
 @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-light); margin-bottom: 18px; }
 .hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--orange-light); }
-.hero h1 { font-family: var(--serif); font-size: clamp(38px, 6vw, 72px); font-weight: 900; line-height: 1.08; color: #fff; margin-bottom: 22px; }
-.hero h1 em { font-style: italic; color: var(--orange-light); }
+.hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 72px); font-weight:800; line-height: 1.08; color: #fff; margin-bottom: 22px; }
+.hero h1 em { font-style: normal; color: var(--orange-light); }
 .hero p { font-size: clamp(14px, 1.6vw, 16px); line-height: 1.75; color: rgba(255,255,255,0.78); max-width: 480px; margin-bottom: 36px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-dots { position: absolute; bottom: 32px; left: 6%; z-index: 3; display: flex; gap: 8px; }
@@ -71,7 +71,7 @@
 .trust-item:first-child { padding-left: 0; }
 .trust-item:last-child { border-right: none; }
 .trust-icon-wrap { width: 48px; height: 48px; border-radius: 50%; background: #fff4ee; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-.trust-item h3 { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+.trust-item h3 { font-family: var(--display); font-size: 24px; font-weight: 700; color: var(--dark); line-height: 1.1; }
 .trust-item p { font-size: 12.5px; color: var(--light); margin-top: 2px; }
 
 /* ══ ABOUT ══ */
@@ -79,12 +79,12 @@
 .about-text p { font-size: 15.5px; line-height: 1.82; color: var(--mid); margin-bottom: 16px; }
 .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0 36px; }
 .about-stat { padding: 20px; border: 1px solid #eee; border-radius: 4px; background: var(--bg); }
-.about-stat strong { display: block; font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--orange); line-height: 1; }
+.about-stat strong { display: block; font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--orange); line-height: 1; }
 .about-stat span { font-size: 12.5px; color: var(--light); margin-top: 4px; display: block; }
 .about-img-wrap { position: relative; }
 .about-img-wrap img { border-radius: 4px; height: 500px; object-fit: cover; }
 .about-img-badge { position: absolute; bottom: -20px; left: -20px; background: var(--orange); color: #fff; padding: 18px 22px; border-radius: 4px; box-shadow: 0 8px 32px rgba(232,101,42,0.35); }
-.about-img-badge strong { display: block; font-family: var(--serif); font-size: 26px; font-weight: 900; line-height: 1; }
+.about-img-badge strong { display: block; font-family: var(--display); font-size: 26px; font-weight:800; line-height: 1; }
 .about-img-badge span { font-size: 12px; opacity: 0.85; }
 
 /* ══ DESTINASI CAROUSEL ══ */
@@ -101,7 +101,7 @@
 .dest-card-link:hover .dest-card-overlay { background: linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.2) 50%, transparent 100%); }
 .dest-card-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 22px 22px; }
 .dest-card-tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-light); margin-bottom: 8px; }
-.dest-card-body h3 { font-family: var(--serif); font-size: clamp(22px, 3.5vw, 32px); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 8px; }
+.dest-card-body h3 { font-family: var(--display); font-size: clamp(22px, 3.5vw, 32px); font-weight:800; color: #fff; line-height: 1.1; margin-bottom: 8px; }
 .dest-card-body p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 16px; max-width: 260px; }
 .dest-card-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #fff; border-bottom: 1.5px solid rgba(255,255,255,0.4); padding-bottom: 2px; transition: border-color 0.2s, gap 0.2s; }
 .dest-card-link:hover .dest-card-cta { border-color: var(--orange-light); gap: 12px; color: var(--orange-light); }
@@ -117,7 +117,7 @@
 .artikel-card:hover .artikel-card-img img { transform: scale(1.06); }
 .artikel-card-body { padding: 20px; }
 .artikel-card-date { font-size: 11.5px; color: var(--light); margin-bottom: 8px; }
-.artikel-card-body h3 { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--dark); line-height: 1.4; margin-bottom: 10px; }
+.artikel-card-body h3 { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--dark); line-height: 1.4; margin-bottom: 10px; }
 .artikel-card-body p { font-size: 13px; color: var(--mid); line-height: 1.65; margin-bottom: 14px; }
 .artikel-card-link { font-size: 13px; font-weight: 600; color: var(--orange); display: inline-flex; align-items: center; gap: 6px; }
 .artikel-more { text-align: center; margin-top: 40px; }
@@ -128,8 +128,8 @@
 .cta-inner { position: relative; z-index: 1; }
 .cta-section .section-eyebrow { justify-content: center; color: var(--orange-light); }
 .cta-section .section-eyebrow::before { background: var(--orange-light); }
-.cta-section h2 { font-family: var(--serif); font-size: clamp(32px, 5vw, 56px); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 16px; }
-.cta-section h2 em { color: var(--orange-light); font-style: italic; }
+.cta-section h2 { font-family: var(--display); font-size: clamp(32px, 5vw, 56px); font-weight:800; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+.cta-section h2 em { color: var(--orange-light); font-style: normal; }
 .cta-section p { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 40px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.7; }
 .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
@@ -164,7 +164,7 @@
 /* ═══ GALERI: SOROTAN PERJALANAN (Bab Cerita) ═══ */
 .galeri-section{background:var(--white)}
 .galeri-bubbles{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;max-width:1100px;margin:0 auto}
-.galeri-bubble{background:none;border:none;padding:0;cursor:pointer;text-align:center;font-family:var(--sans);width:160px;display:inline-flex;flex-direction:column;align-items:center}
+.galeri-bubble{background:none;border:none;padding:0;cursor:pointer;text-align:center;font-family:var(--body);width:160px;display:inline-flex;flex-direction:column;align-items:center}
 .galeri-ring{display:block;box-sizing:border-box;width:132px;height:132px;flex:0 0 132px;border-radius:50%;padding:3.5px;background:conic-gradient(from 135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);margin:0 auto;transition:transform .25s}
 .galeri-bubble:hover .galeri-ring{transform:scale(1.06)}
 .galeri-section .galeri-ring img{display:block;box-sizing:border-box;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--white)}
@@ -188,7 +188,7 @@
 .gl-shead .gl-nm{font-size:13px;font-weight:600;flex:1}
 .gl-shead .gl-cl{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
 .gl-scap{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:60px 22px 26px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.85),transparent)}
-.gl-scap .gl-t{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2}
+.gl-scap .gl-t{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.2}
 .gl-scap .gl-l{font-size:12px;opacity:.85;margin-top:5px}
 .gl-tap{position:absolute;top:0;bottom:0;width:35%;z-index:4;cursor:pointer}
 .gl-tap.l{left:0}.gl-tap.r{right:0}
@@ -240,7 +240,7 @@
   <div class="about-grid">
     <div class="about-text">
       <div class="section-eyebrow">Tentang Kami</div>
-      <h2 class="section-title">Bukan Tour Biasa.<br>Ini <em style="font-style:italic;color:var(--orange)">Petualangan</em> Bareng.</h2>
+      <h2 class="section-title">Bukan Tour Biasa.<br>Ini <em style="font-style:normal;color:var(--orange)">Petualangan</em> Bareng.</h2>
       <p>Basa Basi Trip lahir dari satu keyakinan sederhana: liburan terbaik bukan soal jadwal kaku atau rombongan besar — tapi soal momen yang bisa diceritain bertahun-tahun.</p>
       <p>Sejak 2019, kami menghadirkan open trip bahari di destinasi terbaik Indonesia. Dari lautan Komodo yang biru tua hingga kepulauan Karimunjawa yang sebening kaca — semua diurus, kamu tinggal hadir.</p>
       <div class="about-stats">
