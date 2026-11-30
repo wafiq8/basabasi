@@ -43,8 +43,8 @@ var BBT = {
     kontak:isEN ? "Contact"     : "Kontak",
     tooltip:isEN ? "Anything we can help with? 👋" : "Ada yang bisa kami bantu? 👋",
     brand: isEN
-      ? "Marine travel agency based in Labuan Bajo, Flores. Open trips to Labuan Bajo & Karimunjawa since 2019."
-      : "Agen perjalanan wisata bahari berbasis di Labuan Bajo, Flores. Open trip Labuan Bajo & Karimunjawa sejak 2019.",
+      ? "Marine travel agency based in Semarang, Indonesia. Open trips to Labuan Bajo & Karimunjawa since 2019."
+      : "Agen perjalanan wisata bahari berbasis di Semarang, Indonesia. Open trip Labuan Bajo & Karimunjawa sejak 2019.",
     terms: isEN ? "Terms & Conditions" : "Syarat & Ketentuan",
     privacy: isEN ? "Privacy Policy" : "Kebijakan Privasi"
   };
