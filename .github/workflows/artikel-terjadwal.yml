@@ -96,3 +96,6 @@ jobs:
           title: ${{ steps.pr.outputs.title }}
           body-path: /tmp/pr-body.md
           labels: artikel
+          # Minta review ke pemilik: GitHub kirim notifikasi (app & email)
+          reviewers: wafiq8
+          assignees: wafiq8
