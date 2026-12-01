@@ -16,7 +16,39 @@ export function legacyRoute(lang: Lang, name: string, path: string) {
     const main = i >= 0 ? page.main.slice(0, i) + block + "\n" + page.main.slice(i) : page.main + block;
     return <LegacyView lang={lang} path={path} page={page} mainOverride={main} />;
   }
+  // Home: bagian "Artikel Terbaru" diisi otomatis 3 artikel terbaru
+  if (name === "home") {
+    const main = page.main.replace(
+      /(<div class="artikel-grid">)[^]*?(<\/div>\s*<div class="artikel-more">)/,
+      (_m, open, close) => open + homeArticleCards(lang) + "\n  " + close
+    );
+    if (main === page.main) throw new Error("Tidak menemukan .artikel-grid di home.html");
+    return <LegacyView lang={lang} path={path} page={page} mainOverride={main} />;
+  }
   return <LegacyView lang={lang} path={path} page={page} />;
+}
+
+/** Kartu "Artikel Terbaru" di Home (markup sama dengan versi lama). */
+function homeArticleCards(lang: Lang) {
+  const arrow =
+    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+  return allArticles(lang)
+    .slice(0, 3)
+    .map(
+      (a) => `
+    <div class="artikel-card">
+      <div class="artikel-card-img"><img src="${esc(a.image)}" alt="${esc(a.card?.alt ?? a.shortTitle ?? a.title)}" loading="lazy" width="400" height="200"></div>
+      <div class="artikel-card-body">
+        <div class="artikel-card-date">${formatDate(a.date, lang)}</div>
+        <h3>${esc(a.card?.title ?? a.title)}</h3>
+        <p>${esc(a.card?.excerpt ?? a.description)}</p>
+        <a href="${articlePath(a)}" class="artikel-card-link">${lang === "en" ? "Read More" : "Baca Selengkapnya"}
+          ${arrow}
+        </a>
+      </div>
+    </div>`
+    )
+    .join("");
 }
 
 /** Blok "Baca juga" berisi 3 artikel terbaru untuk destinasi ini. */
