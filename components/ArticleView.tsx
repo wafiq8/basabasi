@@ -22,13 +22,17 @@ const T = {
     home: "/", list: "/artikel.html", listName: "Artikel", toc: "Daftar Isi", tocAria: "Daftar isi",
     faq: "Pertanyaan yang Sering Diajukan", share: "Bagikan artikel ini", shareTo: "Bagikan ke ",
     copy: "Salin link", copied: "Link tersalin!", related: "Artikel Terkait", min: "menit baca",
-    updated: "Diperbarui", locale: "id_ID", inLang: "id-ID",
+    updated: "Diperbarui", locale: "id_ID", inLang: "id-ID", sources: "Sumber",
+    validNote: "Info di artikel ini berlaku sampai {d}. Harga, jadwal, dan aturan bisa berubah, jadi konfirmasi lagi ke admin kami sebelum berangkat.",
+    expiredNote: "Info di artikel ini berlaku sampai {d} dan mungkin sudah tidak berlaku. Cek kabar terbaru atau tanya admin kami.",
   },
   en: {
     home: "/en/", list: "/en/artikel.html", listName: "Articles", toc: "Table of Contents", tocAria: "Table of contents",
     faq: "Frequently Asked Questions", share: "Share this article", shareTo: "Share to ",
     copy: "Copy link", copied: "Link copied!", related: "Related Articles", min: "min read",
-    updated: "Updated", locale: "en_US", inLang: "en-US",
+    updated: "Updated", locale: "en_US", inLang: "en-US", sources: "Sources",
+    validNote: "The information in this article is valid until {d}. Prices, schedules, and rules can change, so please confirm with our team before you go.",
+    expiredNote: "The information in this article was valid until {d} and may be outdated. Check our latest news or ask our team.",
   },
 };
 
@@ -156,6 +160,8 @@ const ARTICLE_JS = `(function(){
   });
   links.forEach(function(a){ a.addEventListener('click',function(e){ var t=document.querySelector(this.getAttribute('href')); if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); } }); });
   document.querySelectorAll('.faq-q').forEach(function(q){ q.addEventListener('click',function(){ var it=this.parentElement,a=this.nextElementSibling,open=it.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight=null; }); if(!open){ it.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; } }); });
+  var vn=document.querySelector('.valid-note');
+  if(vn){ vn.classList.toggle('expired', new Date()>new Date(vn.getAttribute('data-until')+'T23:59:59+07:00')); }
   document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); if(navigator.clipboard){ navigator.clipboard.writeText(b.getAttribute('data-copy')); b.setAttribute('aria-label',b.getAttribute('data-copied')); } }); });
 })();`;
 
@@ -205,6 +211,15 @@ export async function ArticleView({ a }: { a: Article }) {
         </nav>
 
         <article className="article-content">
+          {a.validUntil ? (
+            <div
+              className={"valid-note" + (new Date() > new Date(a.validUntil + "T23:59:59+07:00") ? " expired" : "")}
+              data-until={a.validUntil}
+            >
+              <span className="vn-valid">{t.validNote.replace("{d}", formatDate(a.validUntil, a.lang))}</span>
+              <span className="vn-expired">{t.expiredNote.replace("{d}", formatDate(a.validUntil, a.lang))}</span>
+            </div>
+          ) : null}
           {content}
 
           {a.faq?.length ? (
@@ -216,6 +231,17 @@ export async function ArticleView({ a }: { a: Article }) {
                   <div className="faq-a"><p>{f.a}</p></div>
                 </div>
               ))}
+            </div>
+          ) : null}
+
+          {a.sources?.length ? (
+            <div className="sources">
+              <h4>{t.sources}</h4>
+              <ul>
+                {a.sources.map((src) => (
+                  <li key={src.url}><a href={src.url} target="_blank" rel="noopener nofollow">{src.name}</a></li>
+                ))}
+              </ul>
             </div>
           ) : null}
 

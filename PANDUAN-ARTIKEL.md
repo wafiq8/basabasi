@@ -19,7 +19,7 @@ title: "Pulau Kanawa: Laguna Jernih yang Sering Terlewat"
 description: "Ringkasan 1–2 kalimat untuk Google (maks. ±160 karakter)."
 date: "2026-12-05"                          # tanggal terbit (TTTT-BB-HH)
 category: "Destinasi"                       # label yang tampil di artikel
-filter: "destinasi"                         # tombol filter: destinasi | tips | itinerary | budaya
+filter: "destinasi"                         # tombol filter: kabar | destinasi | tips | itinerary | budaya
 image: "/images/kanawa.jpg"                 # foto hero (taruh file di public/images/) atau link Cloudinary
 emoji: "🏝️"
 card:
@@ -112,6 +112,8 @@ Versi `en.mdx` sama persis strukturnya, tinggal diterjemahkan. `slug` versi EN t
 | `card.title`, `card.alt`, `card.category` | Teks khusus untuk kartu di halaman Artikel |
 | `toc` | Daftar isi manual (kalau label ingin beda dari judul bagian) |
 | `draft: true` | Artikel disembunyikan (tidak ikut terbit) |
+| `sources` | Daftar sumber, tampil di akhir artikel. **Wajib untuk filter `kabar`.** Format: `- { name: "BMKG", url: "https://..." }` |
+| `validUntil` | Batas berlaku info (`2026-12-31`). Di atas artikel muncul catatan "berlaku sampai…", dan otomatis berubah jadi peringatan setelah lewat tanggalnya |
 
 ## Urutan di halaman Artikel
 

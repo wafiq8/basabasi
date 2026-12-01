@@ -38,6 +38,10 @@ export type ArticleMeta = {
   related?: Related[];
   cta: { title: string; text: string; button: string; link: string };
   draft?: boolean;
+  /** Untuk info yang bisa kedaluwarsa (promo, harga, aturan): tanggal terakhir info berlaku. */
+  validUntil?: string;
+  /** Sumber fakta (wajib untuk artikel kabar): [{ name, url }] */
+  sources?: { name: string; url: string }[];
 };
 
 export type Article = ArticleMeta & { body: string };
@@ -60,6 +64,7 @@ export function loadArticle(key: string, lang: Lang): Article | null {
     lang,
     date: toDateString(data.date),
     updated: toDateString(data.updated),
+    validUntil: toDateString(data.validUntil),
     body: content,
   } as Article;
   const required = ["slug", "title", "description", "date", "category", "filter", "image", "emoji", "cta"] as const;
