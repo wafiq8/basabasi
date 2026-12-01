@@ -1,0 +1,15 @@
+{
+  "name": "Basa Basi Trip",
+  "short_name": "Basa Basi",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0e7490",
+  "icons": [
+    {
+      "src": "/images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
