@@ -23,6 +23,8 @@ export type ArticleMeta = {
   /** Kategori untuk tombol filter di halaman daftar artikel. */
   filter: string;
   image: string;
+  /** Kredit foto hero (wajib untuk foto berlisensi CC dari luar), mis. "Foto: Nama / Wikimedia Commons, CC BY-SA 3.0". */
+  imageCredit?: string | { text: string; url?: string };
   emoji: string;
   seoTitle?: string;
   socialTitle?: string;
