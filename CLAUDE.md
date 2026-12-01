@@ -46,7 +46,12 @@ Menarik orang yang sedang mencari info soal Labuan Bajo / Karimunjawa supaya dat
 3. **Jangan mengarang fakta.** Angka, harga, jadwal, aturan harus ada sumbernya. Kalau ragu, tulis umum dan tandai "perlu dicek" di deskripsi PR.
 4. **Jangan mengarang testimoni.** Jangan pakai `<Quote>` kecuali pemilik memberikan kutipannya.
 5. Jangan menulis harga paket Basa Basi Trip. Arahkan ke WhatsApp lewat `cta`.
-6. Foto: pakai yang ada di `public/images/` (pilih yang paling cocok), atau link Cloudinary yang sudah dipakai di `content/pages/`. **Jangan mengambil foto dari internet.**
+6. Foto: **yang terpenting foto harus menunjukkan hal yang dibahas.** Artikel soal kepala/mata komodo butuh close-up kepala komodo, bukan sembarang foto komodo. Artikel soal kuliner butuh foto makanannya, bukan foto pantai.
+   1. Foto sendiri (`public/images/` atau link Cloudinary di `content/pages/`) dipakai **kalau benar-benar pas** dengan isi artikel. Kalau cuma "nyerempet" topiknya, jangan dipakai.
+   2. Kalau foto sendiri tidak ada yang pas: ambil dari **Unsplash, Pexels, atau Wikimedia Commons** saja. Buka halaman fotonya (WebFetch), pastikan lisensinya boleh dipakai komersial (Unsplash License, Pexels License, CC0, CC BY, CC BY-SA; **bukan** NC/ND), lalu isi `imageCredit` (hero) atau `credit` + `creditUrl` (`<Figure>`). Pakai link gambar langsung (`images.unsplash.com`, `images.pexels.com`, `upload.wikimedia.org`).
+   3. Pilih foto yang terlihat natural dan enak dipandang. Hindari foto yang canggung atau bisa disalahpahami (hewan sedang kawin/berkelahi, wajah orang jelas tanpa konteks, dll.).
+   4. **Dilarang** memakai foto dari situs berita, Instagram, blog, situs operator/agen lain, atau Google Images, walaupun diberi kredit. Kredit tidak sama dengan izin.
+   5. Jelaskan di deskripsi PR kenapa foto itu dipilih, plus sumber & lisensinya.
 7. Gaya bahasa versi ID: hangat, santai, menyapa "kamu", nada tenang, emoji minim. Hindari klaim berlebihan ("terbaik di dunia", "wajib banget"). Panjang ±900–1.500 kata.
 8. Wajib ada: `<Lead>`, 3–6 judul `##` dengan `[#id]`, FAQ 3–5 pertanyaan nyata, `related` 2–3 artikel yang ada, dan `cta` yang nyambung ke trip.
 9. Nomor WA di `cta.link`: Labuan Bajo `62895634157789`, Karimunjawa `6285713541147`. Isi `?text=` dengan pesan sopan yang menyebut judul artikel.
