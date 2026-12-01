@@ -232,3 +232,11 @@ var BBT = {
     inject();
   }
 })();
+
+
+/* GA4: lacak klik WhatsApp & Linktree */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="linktr.ee"]');
+  if(!a||typeof gtag!=='function')return;
+  gtag('event','generate_lead',{method:a.href.indexOf('wa.me')>-1?'whatsapp':'linktree',link_url:a.href,page_path:location.pathname});
+});
