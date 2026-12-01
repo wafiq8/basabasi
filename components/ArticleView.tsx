@@ -185,6 +185,11 @@ export async function ArticleView({ a }: { a: Article }) {
       <section className="article-hero">
         <div className="article-hero-bg" style={{ backgroundImage: `url('${a.image}')` }}></div>
         <div className="article-hero-grad"></div>
+        {a.imageCredit ? (
+          <a className="hero-credit" href={a.imageCredit.url} target="_blank" rel="noopener nofollow">
+            {(a.lang === "en" ? "Photo: " : "Foto: ") + a.imageCredit.name + " / " + a.imageCredit.source}
+          </a>
+        ) : null}
         <div className="article-hero-inner">
           <span className="article-hero-cat">{a.category}</span>
           <h1>{a.title}</h1>

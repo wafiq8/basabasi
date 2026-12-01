@@ -17,10 +17,21 @@ export const Quote = ({ children, cite }: C & { cite?: string }) => (
 );
 
 /** Foto dengan keterangan. */
-export const Figure = ({ src, alt, caption }: { src: string; alt: string; caption?: string }) => (
+export const Figure = ({
+  src, alt, caption, credit, creditUrl,
+}: { src: string; alt: string; caption?: string; credit?: string; creditUrl?: string }) => (
   <figure className="article-figure">
     <img src={src} alt={alt} loading="lazy" />
-    {caption ? <figcaption>{caption}</figcaption> : null}
+    {caption || credit ? (
+      <figcaption>
+        {caption}
+        {credit ? (
+          <span className="photo-credit">
+            {caption ? " · " : ""}{creditUrl ? <a href={creditUrl} target="_blank" rel="noopener nofollow">{credit}</a> : credit}
+          </span>
+        ) : null}
+      </figcaption>
+    ) : null}
   </figure>
 );
 
