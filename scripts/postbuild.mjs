@@ -36,7 +36,32 @@ function clean(dir) {
 }
 clean(OUT);
 
-// 4) Matikan Jekyll di GitHub Pages (folder _next harus ikut ter-deploy)
+// 4) Buang JavaScript runtime Next.js/React dari semua HTML.
+//    Situs ini statis: menu, FAQ, filter, galeri semuanya pakai script biasa,
+//    jadi React tidak perlu jalan di browser. Hasilnya halaman lebih ringan & cepat.
+function stripNext(html) {
+  return html
+    .replace(/<link rel="preload" as="script"[^>]*href="\/_next\/[^"]*"[^>]*\/?>/g, "")
+    .replace(/<script src="\/_next\/[^"]*"[^>]*><\/script>/g, "")
+    .replace(/<script id="_R_">[^]*?<\/script>/g, "")
+    .replace(/<script>\(?self\.__next_f[^]*?<\/script>/g, "")
+    .replace(/<div hidden=""><!--\$--><!--\/\$--><\/div>/g, "");
+}
+function walkHtml(dir) {
+  for (const f of fs.readdirSync(dir)) {
+    const full = path.join(dir, f);
+    if (fs.statSync(full).isDirectory()) { if (f !== "_next") walkHtml(full); }
+    else if (f.endsWith(".html")) {
+      const out = stripNext(fs.readFileSync(full, "utf8"));
+      if (/\/_next\/|__next_f|TURBOPACK/.test(out)) throw new Error("Masih ada sisa script Next.js di " + full);
+      fs.writeFileSync(full, out);
+    }
+  }
+}
+walkHtml(OUT);
+fs.rmSync(p("_next"), { recursive: true, force: true });
+
+// 5) Matikan Jekyll di GitHub Pages (folder _next harus ikut ter-deploy)
 fs.writeFileSync(p(".nojekyll"), "");
 
 console.log("postbuild: OK");

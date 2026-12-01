@@ -121,3 +121,8 @@ figure.article-figure figcaption{font-size:13px;color:var(--light);text-align:ce
 .hero-credit:hover{color:#fff}
 figure.article-figure .photo-credit{font-style:normal;opacity:.8}
 figure.article-figure .photo-credit a{color:inherit}
+
+/* Link ke halaman paket di bawah CTA */
+.pkg-link{margin:-14px 0 30px;text-align:right;font-size:14px}
+.pkg-link a{color:var(--orange);font-weight:600}
+.pkg-link a:hover{text-decoration:underline}

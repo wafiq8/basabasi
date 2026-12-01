@@ -54,7 +54,8 @@ Menarik orang yang sedang mencari info soal Labuan Bajo / Karimunjawa supaya dat
    5. Jelaskan di deskripsi PR kenapa foto itu dipilih, plus sumber & lisensinya.
 7. Gaya bahasa versi ID: hangat, santai, menyapa "kamu", nada tenang, emoji minim. Hindari klaim berlebihan ("terbaik di dunia", "wajib banget"). Panjang ±900–1.500 kata.
 8. Wajib ada: `<Lead>`, 3–6 judul `##` dengan `[#id]`, FAQ 3–5 pertanyaan nyata, `related` 2–3 artikel yang ada, dan `cta` yang nyambung ke trip.
-9. Nomor WA di `cta.link`: Labuan Bajo `62895634157789`, Karimunjawa `6285713541147`. Isi `?text=` dengan pesan sopan yang menyebut judul artikel.
+9. **Internal link** (penting untuk SEO): di badan artikel, sisipkan secara natural minimal **1 link ke halaman paket** (`/labuan-bajo/` atau `/karimunjawa/`, versi EN `/en/labuan-bajo/` dst.) dan **1–2 link ke artikel lain** yang relevan (`/detail-artikel-xxx.html`). Pakai format Markdown biasa: `[teks](/labuan-bajo/)`. Teks link harus deskriptif ("paket open trip Labuan Bajo"), bukan "klik di sini". Isi `destination` di frontmatter (`labuan-bajo` atau `karimunjawa`).
+10. Nomor WA di `cta.link`: Labuan Bajo `62895634157789`, Karimunjawa `6285713541147`. Isi `?text=` dengan pesan sopan yang menyebut judul artikel.
 
 ## Sebelum selesai
 

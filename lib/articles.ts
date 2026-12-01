@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { Lang } from "./site";
-import { SITE_URL } from "./site";
+import { SITE_URL, BBT } from "./site";
 
 export type Faq = { q: string; a: string };
 export type Related = { key: string; title?: string; alt?: string };
@@ -44,6 +44,8 @@ export type ArticleMeta = {
   sources?: { name: string; url: string }[];
   /** Kredit foto hero kalau fotonya dari Unsplash/Pexels/Wikimedia. */
   imageCredit?: Credit;
+  /** Destinasi utama artikel (untuk link ke halaman paket). Kosong = ditebak dari nomor WA di cta. */
+  destination?: "labuan-bajo" | "karimunjawa";
 };
 
 export type Credit = { name: string; source: string; url: string; license: string };
@@ -85,6 +87,12 @@ export function allArticles(lang: Lang): Article[] {
     .map((k) => loadArticle(k, lang))
     .filter((a): a is Article => !!a && !a.draft)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+/** Destinasi artikel: dari kolom destination, atau dari nomor WA admin di cta. */
+export function destinationOf(a: ArticleMeta): "labuan-bajo" | "karimunjawa" {
+  if (a.destination) return a.destination;
+  return a.cta?.link?.includes(BBT.waKarimun) ? "karimunjawa" : "labuan-bajo";
 }
 
 export function articlePath(a: { lang: Lang; slug: string }) {

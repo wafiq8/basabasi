@@ -39,7 +39,7 @@ cta:
 
 <Lead>Paragraf pembuka yang menarik pembaca.</Lead>
 
-Paragraf biasa. Pakai **tebal** dan *miring* seperti biasa.
+Paragraf biasa. Pakai **tebal** dan *miring* seperti biasa. Link ke halaman lain: [paket open trip Labuan Bajo](/labuan-bajo/) atau [artikel Pulau Padar](/detail-artikel-padar-island-id.html).
 
 ## Judul Bagian [#nama-bagian]
 
@@ -116,6 +116,7 @@ Versi `en.mdx` sama persis strukturnya, tinggal diterjemahkan. `slug` versi EN t
 | `toc` | Daftar isi manual (kalau label ingin beda dari judul bagian) |
 | `draft: true` | Artikel disembunyikan (tidak ikut terbit) |
 | `sources` | Daftar sumber, tampil di akhir artikel. **Wajib untuk filter `kabar`.** Format: `- { name: "BMKG", url: "https://..." }` |
+| `destination` | `labuan-bajo` atau `karimunjawa`. Menentukan link "Lihat detail paket" di bawah CTA dan di halaman paket mana artikel ini muncul. Kosong = ditebak dari nomor WA di `cta` |
 | `imageCredit` | Wajib kalau foto hero dari Unsplash/Pexels/Wikimedia. Format: `{ name: "Nama Fotografer", source: "Unsplash", url: "https://unsplash.com/photos/...", license: "Unsplash License" }`. Tampil kecil di pojok foto hero |
 | `validUntil` | Batas berlaku info (`2026-12-31`). Di atas artikel muncul catatan "berlaku sampai…", dan otomatis berubah jadi peringatan setelah lewat tanggalnya |
 
