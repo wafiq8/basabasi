@@ -52,6 +52,9 @@ Setiap judul `##` wajib diakhiri `[#id]` — ini dipakai daftar isi otomatis.
 
 <Figure src="/images/kanawa.jpg" alt="Deskripsi foto" caption="Keterangan foto." />
 
+{/* foto dari Unsplash/Pexels/Wikimedia wajib pakai credit */}
+<Figure src="https://images.unsplash.com/photo-xxx?w=1200&q=80" alt="..." caption="..." credit="Foto: Nama / Unsplash" creditUrl="https://unsplash.com/photos/xxx" />
+
 <Quote cite="— Nama, kota · paket 3H2M, Mei 2026">"Kutipan testimoni asli."</Quote>
 
 <KeyBox title="Poin Penting">
@@ -113,6 +116,7 @@ Versi `en.mdx` sama persis strukturnya, tinggal diterjemahkan. `slug` versi EN t
 | `toc` | Daftar isi manual (kalau label ingin beda dari judul bagian) |
 | `draft: true` | Artikel disembunyikan (tidak ikut terbit) |
 | `sources` | Daftar sumber, tampil di akhir artikel. **Wajib untuk filter `kabar`.** Format: `- { name: "BMKG", url: "https://..." }` |
+| `imageCredit` | Wajib kalau foto hero dari Unsplash/Pexels/Wikimedia. Format: `{ name: "Nama Fotografer", source: "Unsplash", url: "https://unsplash.com/photos/...", license: "Unsplash License" }`. Tampil kecil di pojok foto hero |
 | `validUntil` | Batas berlaku info (`2026-12-31`). Di atas artikel muncul catatan "berlaku sampai…", dan otomatis berubah jadi peringatan setelah lewat tanggalnya |
 
 ## Urutan di halaman Artikel

@@ -42,7 +42,11 @@ export type ArticleMeta = {
   validUntil?: string;
   /** Sumber fakta (wajib untuk artikel kabar): [{ name, url }] */
   sources?: { name: string; url: string }[];
+  /** Kredit foto hero kalau fotonya dari Unsplash/Pexels/Wikimedia. */
+  imageCredit?: Credit;
 };
+
+export type Credit = { name: string; source: string; url: string; license: string };
 
 export type Article = ArticleMeta & { body: string };
 
