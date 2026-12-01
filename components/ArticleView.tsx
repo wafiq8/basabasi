@@ -10,6 +10,7 @@ import {
   type Article,
   articlePath,
   articleUrl,
+  destinationOf,
   formatDate,
   loadArticle,
   readTimeOf,
@@ -259,6 +260,13 @@ export async function ArticleView({ a }: { a: Article }) {
             </div>
             <a href={a.cta.link} className="article-cta-btn" target="_blank" rel="noopener">{a.cta.button}</a>
           </div>
+          <p className="pkg-link">
+            <a href={(a.lang === "en" ? "/en/" : "/") + destinationOf(a) + "/"}>
+              {a.lang === "en"
+                ? `See our ${destinationOf(a) === "karimunjawa" ? "Karimunjawa" : "Labuan Bajo"} trip packages →`
+                : `Lihat detail paket open trip ${destinationOf(a) === "karimunjawa" ? "Karimunjawa" : "Labuan Bajo"} →`}
+            </a>
+          </p>
         </article>
       </div>
 

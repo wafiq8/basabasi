@@ -2,13 +2,61 @@ import { LegacyView } from "@/components/PageParts";
 import { readLegacyPage } from "./legacy";
 import type { Lang } from "./site";
 import { ArticleView } from "@/components/ArticleView";
-import { allArticles, articlePath, articleUrl, formatDate, readTimeOf, type Article } from "./articles";
+import { allArticles, articlePath, articleUrl, destinationOf, formatDate, readTimeOf, type Article } from "./articles";
 import { SITE_URL } from "./site";
 
 /** Render halaman landing dari content/pages/{lang}/{name}.html */
 export function legacyRoute(lang: Lang, name: string, path: string) {
   const page = readLegacyPage(lang, name);
+  // Halaman paket Labuan Bajo & Karimunjawa: tambah blok artikel terbaru di bawahnya (internal link untuk SEO)
+  if (name === "labuan-bajo" || name === "karimunjawa") {
+    // Disisipkan tepat sebelum section CTA penutup, supaya CTA tetap jadi penutup halaman.
+    const block = destinationArticlesHtml(lang, name);
+    const i = page.main.lastIndexOf('<section class="cta-section"');
+    const main = i >= 0 ? page.main.slice(0, i) + block + "\n" + page.main.slice(i) : page.main + block;
+    return <LegacyView lang={lang} path={path} page={page} mainOverride={main} />;
+  }
   return <LegacyView lang={lang} path={path} page={page} />;
+}
+
+/** Blok "Baca juga" berisi 3 artikel terbaru untuk destinasi ini. */
+function destinationArticlesHtml(lang: Lang, dest: "labuan-bajo" | "karimunjawa") {
+  const list = allArticles(lang).filter((a) => destinationOf(a) === dest).slice(0, 3);
+  if (!list.length) return "";
+  const place = dest === "karimunjawa" ? "Karimunjawa" : "Labuan Bajo";
+  const en = lang === "en";
+  const cards = list
+    .map(
+      (a) => `
+      <a class="lp-art-card" href="${articlePath(a)}">
+        <div class="lp-art-img"><img src="${esc(a.image)}" alt="${esc(a.card?.alt ?? a.shortTitle ?? a.title)}" loading="lazy"></div>
+        <div class="lp-art-body"><span class="lp-art-cat">${esc(a.category)}</span><h3>${esc(a.card?.title ?? a.title)}</h3></div>
+      </a>`
+    )
+    .join("");
+  return `
+<section class="lp-articles">
+  <style>
+    .lp-articles{max-width:1100px;margin:0 auto;padding:70px 5% 30px}
+    .lp-articles-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+    .lp-articles-head a{color:var(--orange);font-weight:600;font-size:14px}
+    .lp-art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .lp-art-card{display:block;background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .lp-art-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+    .lp-art-img{height:170px;overflow:hidden}
+    .lp-art-img img{width:100%;height:100%;object-fit:cover}
+    .lp-art-body{padding:16px 18px 20px}
+    .lp-art-cat{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+    .lp-art-body h3{font-family:var(--display);font-size:16px;line-height:1.4;color:var(--dark);margin-top:6px}
+    @media(max-width:800px){.lp-art-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="lp-articles-head">
+    <div><div class="section-eyebrow">${en ? "Travel guide" : "Panduan"}</div><h2 class="section-title">${en ? `Read before your ${place} trip` : `Baca dulu sebelum ke ${place}`}</h2></div>
+    <a href="${en ? "/en/artikel.html" : "/artikel.html"}">${en ? "All articles →" : "Semua artikel →"}</a>
+  </div>
+  <div class="lp-art-grid">${cards}
+  </div>
+</section>`;
 }
 
 

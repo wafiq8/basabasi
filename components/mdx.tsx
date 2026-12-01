@@ -75,7 +75,15 @@ export const PackCard = ({ title, children }: C & { title: string }) => (
   <div className="pack-card"><h4>{title}</h4>{children}</div>
 );
 
-const components = { Lead, Quote, Figure, Callout, KeyBox, Key, Schedule, Step, DosDonts, Do, Dont, PackList, PackCard };
+/** Link di badan artikel: link internal (/...) buka di tab yang sama, link luar di tab baru. */
+export const A = ({ href = "", children }: C & { href?: string }) =>
+  href.startsWith("/") || href.startsWith("#") ? (
+    <a className="inline" href={href}>{children}</a>
+  ) : (
+    <a className="inline" href={href} target="_blank" rel="noopener">{children}</a>
+  );
+
+const components = { a: A, Lead, Quote, Figure, Callout, KeyBox, Key, Schedule, Step, DosDonts, Do, Dont, PackList, PackCard };
 
 /* ---------- plugin kecil ---------- */
 
