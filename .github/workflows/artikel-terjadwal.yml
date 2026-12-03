@@ -8,7 +8,11 @@ name: Artikel terjadwal
 
 on:
   schedule:
-    - cron: "17 0 * * 1,4" # Senin & Kamis 07:17 WIB
+    # Jadwal utama + dua cadangan (GitHub kadang telat/melewatkan jadwal).
+    # Kalau hari itu sudah ada PR artikel otomatis, run cadangan langsung berhenti.
+    - cron: "43 23 * * 0,3" # Senin & Kamis 06:43 WIB
+    - cron: "37 2 * * 1,4" # Senin & Kamis 09:37 WIB (cadangan)
+    - cron: "23 6 * * 1,4" # Senin & Kamis 13:23 WIB (cadangan)
   workflow_dispatch:
     inputs:
       topik:
@@ -26,7 +30,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Run cadangan berhenti di sini kalau hari ini sudah ada PR artikel otomatis.
+  cek:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.cek.outputs.skip }}
+    steps:
+      - id: cek
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then exit 0; fi
+          today=$(TZ=Asia/Jakarta date +%F)
+          since=$(date -u -d "$today 00:00 +0700" +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=30" --jq "[.[] | select(.head.ref | startswith(\"artikel/otomatis\")) | select(.created_at >= \"$since\")] | length")
+          echo "PR artikel otomatis hari ini: $n"
+          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
   tulis:
+    needs: cek
+    if: needs.cek.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
