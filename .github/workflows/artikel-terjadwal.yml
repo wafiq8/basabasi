@@ -80,7 +80,7 @@ jobs:
             cari berita Labuan Bajo & Karimunjawa 14 hari terakhir dulu; kalau tidak ada yang layak, tulis evergreen.)
 
             Langkah:
-            1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan daftar folder di content/articles/ (supaya tidak duplikat).
+            1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, MEMORI-AGEN.md, dan daftar folder di content/articles/ (supaya tidak duplikat).
             2. Riset dengan WebSearch/WebFetch. Catat sumber dan tanggalnya.
             3. Tulis content/articles/<nama>/id.mdx dan en.mdx (tanggal `date` = hari ini).
             4. Jalankan `npm run cek-artikel` lalu `npm run build`. Perbaiki sampai dua-duanya lolos.

@@ -1,7 +1,7 @@
 # Suruh Claude lewat issue/komentar: tulis "@claude" + permintaan.
 # Contoh: buat issue berjudul "Artikel Pulau Kanawa" dengan isi
 #   "@claude tulis artikel tentang Pulau Kanawa, fokus snorkeling"
-# Claude akan mengerjakan di branch baru dan memberi link untuk membuat PR.
+# Claude akan mengerjakan di branch baru dan membuka Pull Request.
 name: Claude
 
 on:
@@ -44,4 +44,44 @@ jobs:
           claude_args: |
             --model claude-opus-5-5
             --max-turns 80
+            --permission-mode acceptEdits
             --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npm run cek-artikel),Bash(npm run build),Bash(ls *)"
+            --append-system-prompt 'Kamu adalah agent artikel basabasitrip.id. Ikuti brief tetap ini di setiap tugas,
+            selain instruksi dari issue/komentar yang memanggilmu:
+            1. Baca dulu: CLAUDE.md, PANDUAN-ARTIKEL.md, dan MEMORI-AGEN.md
+               (di MEMORI-AGEN.md ada keputusan pemilik, koreksi yang pernah diberikan,
+               dan status sistem — jangan mengulang kesalahan yang sudah tercatat di sana).
+            2. Kerjakan permintaan dari issue/komentar. Foto: buka halaman fotonya,
+               pastikan lisensinya boleh komersial + foto menunjukkan hal yang dibahas.
+            3. Jalankan npm run cek-artikel lalu npm run build. Perbaiki sampai dua-duanya lolos.
+               Kalau ada perintah Bash yang diblokir, tulis di balasanmu perintah mana yang gagal —
+               jangan pura-pura lolos.
+            4. Tulis file .artikel-pr.md: baris pertama = judul PR, lalu baris kosong, lalu
+               ringkasan, kata kunci target, daftar sumber + tanggal dicek, dan bagian yang
+               perlu dicek pemilik. File ini dipakai workflow untuk membuka PR — jangan dihapus.
+            5. Balas ringkas di issue: ringkasan perubahan + bagian yang perlu dicek pemilik.
+               Jangan pernah push ke main. Commit + push ke branch kerja memakai script git
+               dari action; PR dibuka otomatis oleh workflow dari branch itu — jangan buat PR sendiri.
+            6. Sebelum selesai, perbarui MEMORI-AGEN.md dengan pelajaran/keputusan baru dari
+               tugas ini (keputusan pemilik, koreksi, atau fakta sistem yang berubah).'
+
+      - name: Cek ulang artikel & build
+        run: |
+          npm run cek-artikel
+          npm run build
+
+      - name: Buka Pull Request
+        if: |
+          (github.event_name == 'issues') ||
+          (github.event_name == 'issue_comment' && github.event.issue.pull_request == null)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch=$(git branch --show-current)
+          if [ "$branch" = "main" ] || [ -z "$branch" ]; then echo "Tidak ada branch baru — lewati."; exit 0; fi
+          if [ ! -f .artikel-pr.md ]; then echo "Tidak ada .artikel-pr.md — lewati."; exit 0; fi
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq 'length')" != "0" ]; then echo "PR sudah ada — lewati."; exit 0; fi
+          title=$(head -n1 .artikel-pr.md)
+          tail -n +3 .artikel-pr.md > /tmp/pr-body.md
+          printf '\n\n---\nDibuat otomatis oleh agent artikel. Cek fakta & sumber sebelum merge.\n' >> /tmp/pr-body.md
+          gh pr create --base main --head "$branch" --title "$title" --body-file /tmp/pr-body.md --reviewer wafiq8 --assignee wafiq8 || echo "Gagal buka PR."
