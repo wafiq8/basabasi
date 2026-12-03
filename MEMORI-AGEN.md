@@ -44,6 +44,13 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - Artikel yang sudah ada (per 4 Des 2026, 9 folder — cek `content/articles/` sebelum menulis
   topik baru, jangan duplikat): green-season, itinerary-3d2n, karimunjawa,
   kuliner-labuan-bajo, manta-point, mata-ketiga-komodo, packing-list, padar-island, waerebo.
+- 4 Des 2026 — Input `prompt:` di `claude.yml` MERUSAK alur @claude: action pindah ke
+  agent mode (isi issue tidak dikirim ke Claude, kerja di `main`, step PR selalu skip).
+  Brief tetap harus lewat `--append-system-prompt` di `claude_args`, JANGAN lewat `prompt:`.
+  (Ditemukan dari `src/modes/detector.ts` di claude-code-action.)
+- 4 Des 2026 — GitHub App (Claude maupun Muse) TIDAK bisa push file `.github/workflows/`
+  (tidak punya izin `workflows`). Patch workflow harus diterapkan manual oleh pemilik repo
+  lewat web editor GitHub. Agent cukup menuliskan patch-nya di balasan/PR.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
