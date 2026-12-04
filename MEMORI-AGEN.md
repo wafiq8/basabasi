@@ -72,6 +72,9 @@ entri lama dan tandai yang lama "diganti oleh ...".
   Kalau beritanya sebaiknya meng-update artikel hidup yang sudah ada, update artikel itu.
 - 4 Des 2026 — Contoh penilaian pemilik: berita KSOP soal cuaca/pelayaran musim hujan = relevan tinggi;
   berita promosi pemerintah ke wisatawan China + QRIS = lemah untuk calon peserta trip.
+- 4 Des 2026 — Artikel hidup baru: `labuan-bajo-musim-hujan` (kabar) = cuaca, maklumat KSOP, dan
+  penutupan pelayaran Labuan Bajo. Berita KSOP/BMKG/penutupan Komodo-Padar berikutnya → UPDATE artikel
+  ini (timeline, `updated`, `validUntil`, `sources`), jangan bikin artikel baru.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
