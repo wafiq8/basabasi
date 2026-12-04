@@ -368,6 +368,29 @@
   transition: all 0.22s;
 }
 .paket-btn:hover, .paket-card.featured .paket-btn { background: var(--orange); color: #fff; }
+  /* ══ PAKET — EDITORIAL (arah B, pilot kartu 3D2N) ══ */
+  .pkg-card--editorial { padding: 0 0 36px; }
+  .pkg-card--editorial .paket-badge { display: inline-flex; align-items: center; gap: 5px; }
+  .pkg-card--editorial .paket-badge svg { width: 11px; height: 11px; flex-shrink: 0; }
+  .pkg-ed-photo img { display: block; width: 100%; height: 210px; object-fit: cover; border-radius: 4px 4px 0 0; }
+  .pkg-ed-route { background: #fff7f2; border-bottom: 1px solid #f7f7f7; padding: 14px 32px; }
+  .pkg-ed-day { display: flex; gap: 12px; align-items: baseline; padding: 4px 0; font-size: 13px; color: var(--mid); line-height: 1.55; }
+  .pkg-ed-day + .pkg-ed-day { border-top: 1px solid #f7f7f7; }
+  .pkg-ed-day span { flex-shrink: 0; width: 46px; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+  .pkg-ed-body { padding: 28px 32px 0; }
+  .pkg-ed-list { list-style: none; counter-reset: pkg; margin-bottom: 28px; }
+  .pkg-ed-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; color: var(--mid); padding: 7px 0; border-bottom: 1px solid #f7f7f7; }
+  .pkg-ed-list li::before { counter-increment: pkg; content: counter(pkg, decimal-leading-zero); font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--orange); flex-shrink: 0; width: 22px; padding-top: 1px; }
+  @media (max-width: 860px) {
+    .pkg-ed-photo img { height: 190px; }
+    .pkg-ed-route { padding: 12px 24px; }
+    .pkg-ed-body { padding: 24px 24px 0; }
+  }
+  @media (max-width: 380px) {
+    .pkg-ed-photo img { height: 170px; }
+    .pkg-ed-day { font-size: 12.5px; }
+  }
+
 
 
 /* ══ TRIP EXPERIENCE (ACCORDION) ══ */
@@ -758,15 +781,23 @@
       </ul>
       <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
     </div>
-    <div class="paket-card featured">
-      <div class="paket-badge">⭐ Favorit Traveler</div>
-      <h3>3 Hari 2 Malam</h3>
-      <div class="paket-price">Mulai dari<strong>IDR 2.800K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Padar Island Sunrise</li><li>Komodo Island + Ranger</li><li>Taka Makassar Sandbank</li><li>Manta Point Snorkeling</li><li>Kanawa Island</li><li>All Meals + 2 Malam di Kapal</li><li>Starlink WiFi di Kapal</li>
-      </ul>
-      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+    <div class="paket-card featured pkg-card--editorial">
+      <div class="paket-badge"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6l2.83 6.05 6.57.72-4.9 4.55 1.28 6.5L12 17.3l-5.78 3.12 1.28-6.5-4.9-4.55 6.57-.72z"/></svg>Favorit Traveler</div>
+      <div class="pkg-ed-photo"><img src="/images/padar.jpg" alt="Pemandangan tiga teluk Pulau Padar dari puncak" loading="lazy"></div>
+      <div class="pkg-ed-route">
+        <div class="pkg-ed-day"><span>Hari 1</span>Kelor · Manjarite · Kalong</div>
+        <div class="pkg-ed-day"><span>Hari 2</span>Padar · Pink Beach · Komodo · Taka · Manta</div>
+        <div class="pkg-ed-day"><span>Hari 3</span>Siaba</div>
+      </div>
+      <div class="pkg-ed-body">
+        <h3>3 Hari 2 Malam</h3>
+        <div class="paket-price">Mulai dari<strong>IDR 2.800K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
+        <hr class="paket-divider">
+        <ol class="pkg-ed-list">
+          <li>Padar Island Sunrise</li><li>Komodo Island + Ranger</li><li>Taka Makassar Sandbank</li><li>Manta Point Snorkeling</li><li>Kanawa Island</li><li>All Meals + 2 Malam di Kapal</li><li>Starlink WiFi di Kapal</li>
+        </ol>
+        <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+      </div>
     </div>
   </div>
 </section>
