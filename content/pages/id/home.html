@@ -5,14 +5,14 @@
   <meta name="theme-color" content="#0e7490">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Basa Basi Trip — Open Trip Labuan Bajo & Karimunjawa</title>
-  <meta name="description" content="Open trip bahari terbaik di Indonesia. Labuan Bajo sailing Komodo & Karimunjawa island hopping. 1.200+ traveler puas, mulai IDR 850K. Booking via WhatsApp!">
+  <meta name="description" content="Open trip bahari terbaik di Indonesia. Labuan Bajo sailing Komodo & Karimunjawa island hopping. {{STATS_TRAVELERS}} traveler puas, mulai IDR 850K. Booking via WhatsApp!">
   <link rel="canonical" href="https://basabasitrip.id/" />
   <link rel="alternate" hreflang="id" href="https://basabasitrip.id/" />
   <link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/" />
   <link rel="alternate" hreflang="x-default" href="https://basabasitrip.id/" />
   <link rel="icon" type="image/png" href="/images/favicon.png?v=1">
   <meta property="og:title" content="Basa Basi Trip — Open Trip Labuan Bajo & Karimunjawa">
-  <meta property="og:description" content="Open trip bahari terbaik. Labuan Bajo & Karimunjawa. 1.200+ traveler bergabung. Booking via WhatsApp!">
+  <meta property="og:description" content="Open trip bahari terbaik. Labuan Bajo & Karimunjawa. {{STATS_TRAVELERS}} traveler bergabung. Booking via WhatsApp!">
   <meta property="og:image" content="https://basabasitrip.id/images/og-labuan-bajo.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://basabasitrip.id/">
@@ -34,7 +34,7 @@
     "name": "Basa Basi Trip",
     "url": "https://basabasitrip.id",
     "description": "Agen perjalanan wisata bahari. Open trip Labuan Bajo & Karimunjawa.",
-    "foundingDate": "2019",
+    "foundingDate": "{{STATS_SINCE}}",
     "address": { "@type": "PostalAddress", "streetAddress": "Watusari, Pakintelan, Kec. Gunungpati", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "addressCountry": "ID" },
     "hasMap": "https://maps.app.goo.gl/hY12KM1oVgxXQEVr7",
     "sameAs": ["https://www.instagram.com/basabasitrip","https://www.tiktok.com/@basabasitrip","https://maps.app.goo.gl/hY12KM1oVgxXQEVr7"],
@@ -106,6 +106,7 @@
 .dest-card-tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-light); margin-bottom: 8px; }
 .dest-card-body h3 { font-family: var(--display); font-size: clamp(22px, 3.5vw, 32px); font-weight:800; color: #fff; line-height: 1.1; margin-bottom: 8px; }
 .dest-card-body p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 16px; max-width: 260px; }
+.dest-card-price { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 6px 12px; margin-bottom: 14px; }
 .dest-card-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #fff; border-bottom: 1.5px solid rgba(255,255,255,0.4); padding-bottom: 2px; transition: border-color 0.2s, gap 0.2s; }
 .dest-card-link:hover .dest-card-cta { border-color: var(--orange-light); gap: 12px; color: var(--orange-light); }
 .dest-card-cta svg { transition: transform 0.2s; }
@@ -233,7 +234,7 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Open Trip Indonesia · Bahari</div>
-    <h1>Trip Bareng yang<br><em>Nggak Bakal</em><br>Terlupakan</h1>
+    <h1>Open Trip Labuan Bajo &amp; Karimunjawa Bareng yang<br><em>Nggak Bakal</em><br>Terlupakan</h1>
     <p>Sailing Komodo di Labuan Bajo. Island hopping di Karimunjawa. Dua destinasi, satu misi: bikin kamu nggak mau pulang.</p>
     <div class="hero-actions">
       <a href="#destinasi" class="btn-primary">
@@ -242,6 +243,7 @@
       </a>
       <a href="https://linktr.ee/basabasitrip" class="btn-secondary" target="_blank" rel="noopener">Tanya-tanya Dulu</a>
     </div>
+    <p class="hero-price">Mulai 850K · Labuan Bajo 1,35JT · Karimunjawa 850K</p>
   </div>
   <div class="hero-dots">
     <button class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
@@ -253,9 +255,9 @@
 <!-- ═══ TRUST ═══ -->
 <section class="trust-section">
   <div class="trust-inner">
-    <div class="trust-item"><div class="trust-icon-wrap">🌍</div><div><h3>1.200+</h3><p>Traveler Bergabung</p></div></div>
-    <div class="trust-item"><div class="trust-icon-wrap">⛵</div><div><h3>300+</h3><p>Trip Berangkat</p></div></div>
-    <div class="trust-item"><div class="trust-icon-wrap">⭐</div><div><h3>5.0 / 5.0</h3><p>Rating Google (61 ulasan)</p></div></div>
+    <div class="trust-item"><div class="trust-icon-wrap">🌍</div><div><h3>{{STATS_TRAVELERS}}</h3><p>Traveler Bergabung</p></div></div>
+    <div class="trust-item"><div class="trust-icon-wrap">⛵</div><div><h3>{{STATS_TRIPS}}</h3><p>Trip Berangkat</p></div></div>
+    <div class="trust-item"><div class="trust-icon-wrap">⭐</div><div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Rating Google ({{STATS_REVIEWS}} ulasan)</p></div></div>
   </div>
 </section>
 
@@ -266,9 +268,9 @@
       <div class="section-eyebrow">Tentang Kami</div>
       <h2 class="section-title">Bukan Tour Biasa.<br>Ini <em style="font-style:normal;color:var(--orange)">Petualangan</em> Bareng.</h2>
       <p>Basa Basi Trip lahir dari satu keyakinan sederhana: liburan terbaik bukan soal jadwal kaku atau rombongan besar — tapi soal momen yang bisa diceritain bertahun-tahun.</p>
-      <p>Sejak 2019, kami menghadirkan open trip bahari di destinasi terbaik Indonesia. Dari lautan Komodo yang biru tua hingga kepulauan Karimunjawa yang sebening kaca — semua diurus, kamu tinggal hadir.</p>
+      <p>Sejak {{STATS_SINCE}}, kami menghadirkan open trip bahari di destinasi terbaik Indonesia. Dari lautan Komodo yang biru tua hingga kepulauan Karimunjawa yang sebening kaca — semua diurus, kamu tinggal hadir.</p>
       <div class="about-stats">
-        <div class="about-stat"><strong>2019</strong><span>Berdiri sejak</span></div>
+        <div class="about-stat"><strong>{{STATS_SINCE}}</strong><span>Berdiri sejak</span></div>
         <div class="about-stat"><strong>52</strong><span>Tim profesional</span></div>
         <div class="about-stat"><strong>5★</strong><span>Kapal Phinisi</span></div>
         <div class="about-stat"><strong>2</strong><span>Destinasi unggulan</span></div>
@@ -300,6 +302,7 @@
         <div class="dest-card-tag">Sailing · Komodo National Park</div>
         <h3>Labuan Bajo</h3>
         <p>Sunrise di Padar, Komodo Dragon, Manta Ray, Pink Beach. Bucket list yang akhirnya kecoret.</p>
+        <div class="dest-card-price">Mulai 1,35JT</div>
         <div class="dest-card-cta">Lihat Paket
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </div>
@@ -312,6 +315,7 @@
         <div class="dest-card-tag">Island Hopping · Jepara</div>
         <h3>Karimunjawa</h3>
         <p>27 pulau, laut sebening kaca, foto bareng hiu jinak, dan sunset yang bikin diam.</p>
+        <div class="dest-card-price">Mulai 850K</div>
         <div class="dest-card-cta">Lihat Paket
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </div>

@@ -481,9 +481,10 @@ ul { list-style: none; }
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Island Hopping · Karimunjawa, Jepara</div>
-    <h1>27 Islands,<br><em>Glass-Clear</em><br>Water</h1>
+    <h1>Karimunjawa Open Trip<br>27 Islands, <em>Glass-Clear</em><br>Water</h1>
     <p>Photos with friendly sharks, snorkeling on living coral reefs, and sunsets that leave you speechless. Karimunjawa — a paradise closer than you think.</p>
     <div class="hero-actions"><a href="https://wa.me/6285713541147?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Karimunjawa%20Open%20Trip.%20Are%20there%20slots%20left%3F" class="btn-primary" target="_blank">         Book Your Trip Now         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>       </a>       <a href="#paket" class="btn-secondary">View Trip Packages</a></div>
+    <p class="hero-price">2D1N IDR 850K · 3D2N IDR 1,290K</p>
   </div>
   <div class="hero-scroll">Scroll</div>
 </header>
@@ -493,16 +494,65 @@ ul { list-style: none; }
   <div class="trust-inner">
     <div class="trust-item">
       <div class="trust-icon-wrap">🏝️</div>
-      <div><h3>27</h3><p>Islands to Explore</p></div>
+      <div><h3>{{STATS_ISLANDS}}</h3><p>Islands to Explore</p></div>
     </div>
     <div class="trust-item">
       <div class="trust-icon-wrap">🐠</div>
-      <div><h3>353</h3><p>Reef Fish Species</p></div>
+      <div><h3>{{STATS_SPECIES}}</h3><p>Reef Fish Species</p></div>
     </div>
     <div class="trust-item">
       <div class="trust-icon-wrap">⭐</div>
-      <div><h3>5.0 / 5.0</h3><p>Google Rating (61 reviews)</p></div>
+      <div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Google Rating ({{STATS_REVIEWS}} reviews)</p></div>
     </div>
+  </div>
+</section>
+<!-- ═══ PAKET ═══ -->
+<section id="paket" class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Packages</div>
+    <h2 class="section-title">Two Options, Two Vibes</h2>
+    <p class="section-subtitle">All packages include round-trip boat tickets, accommodation, meals, snorkeling set, guide, and documentation.</p>
+  </div>
+  <div class="paket-grid">
+
+    <!-- 2D1N -->
+    <div class="paket-card">
+      <h3>2 Days 1 Night</h3>
+      <div class="paket-price">Starting from         <strong>IDR 850K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>Round-trip boat tickets Jepara–Karimunjawa</li>
+        <li>1 night accommodation (1 room for 2)</li>
+        <li>3 meals (lunch, dinner, breakfast)</li>
+        <li>Island hopping + snorkeling</li>
+        <li>Shark sanctuary visit 🦈</li>
+        <li>Snorkeling set + life jacket</li>
+        <li>HPI-certified local guide</li>
+        <li>Underwater & above-water documentation</li>
+      </ul>
+      <a href="https://wa.me/6285713541147?text=Hi%2C%20I%27m%20interested%20in%20the%20Karimunjawa%202D1N%20package.%20Are%20there%20slots%20left%3F" class="paket-btn" target="_blank">Book Now</a>
+    </div>
+
+    <!-- 3D2N FEATURED -->
+    <div class="paket-card featured">
+      <div class="paket-badge">⭐ Recommended</div>
+      <h3>3 Days 2 Nights</h3>
+      <div class="paket-price">Starting from         <strong>IDR 1,290K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
+      <p class="paket-note">A ~IDR 440K difference, but you get 1 extra day in paradise + a BBQ lunch on the island. Worth it? You decide 😉</p>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>Everything in the 2D1N package</li>
+        <li>1 extra night of accommodation</li>
+        <li>6 meals in total</li>
+        <li>BBQ picnic lunch on the island 🔥</li>
+        <li>More snorkeling spots</li>
+        <li>Sunset at Ujung Gelam Beach</li>
+        <li>Land tour of sights (optional)</li>
+        <li>Automatic scooter during your stay</li>
+      </ul>
+      <a href="https://wa.me/6285713541147?text=Hi%2C%20I%27m%20interested%20in%20the%20Karimunjawa%203D2N%20package.%20Are%20there%20slots%20left%3F" class="paket-btn" target="_blank">Book Now</a>
+    </div>
+
   </div>
 </section>
 
@@ -583,55 +633,6 @@ ul { list-style: none; }
     </div>
   </section>
 
-<!-- ═══ PAKET ═══ -->
-<section id="paket" class="section">
-  <div style="max-width:1100px;margin:0 auto 52px;">
-    <div class="section-eyebrow">Packages</div>
-    <h2 class="section-title">Two Options, Two Vibes</h2>
-    <p class="section-subtitle">All packages include round-trip boat tickets, accommodation, meals, snorkeling set, guide, and documentation.</p>
-  </div>
-  <div class="paket-grid">
-
-    <!-- 2D1N -->
-    <div class="paket-card">
-      <h3>2 Days 1 Night</h3>
-      <div class="paket-price">Starting from         <strong>IDR 850K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Round-trip boat tickets Jepara–Karimunjawa</li>
-        <li>1 night accommodation (1 room for 2)</li>
-        <li>3 meals (lunch, dinner, breakfast)</li>
-        <li>Island hopping + snorkeling</li>
-        <li>Shark sanctuary visit 🦈</li>
-        <li>Snorkeling set + life jacket</li>
-        <li>HPI-certified local guide</li>
-        <li>Underwater & above-water documentation</li>
-      </ul>
-      <a href="https://wa.me/6285713541147?text=Hi%2C%20I%27m%20interested%20in%20the%20Karimunjawa%202D1N%20package.%20Are%20there%20slots%20left%3F" class="paket-btn" target="_blank">Book Now</a>
-    </div>
-
-    <!-- 3D2N FEATURED -->
-    <div class="paket-card featured">
-      <div class="paket-badge">⭐ Recommended</div>
-      <h3>3 Days 2 Nights</h3>
-      <div class="paket-price">Starting from         <strong>IDR 1,290K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
-      <p class="paket-note">A ~IDR 440K difference, but you get 1 extra day in paradise + a BBQ lunch on the island. Worth it? You decide 😉</p>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Everything in the 2D1N package</li>
-        <li>1 extra night of accommodation</li>
-        <li>6 meals in total</li>
-        <li>BBQ picnic lunch on the island 🔥</li>
-        <li>More snorkeling spots</li>
-        <li>Sunset at Ujung Gelam Beach</li>
-        <li>Land tour of sights (optional)</li>
-        <li>Automatic scooter during your stay</li>
-      </ul>
-      <a href="https://wa.me/6285713541147?text=Hi%2C%20I%27m%20interested%20in%20the%20Karimunjawa%203D2N%20package.%20Are%20there%20slots%20left%3F" class="paket-btn" target="_blank">Book Now</a>
-    </div>
-
-  </div>
-</section>
 
 <!-- ═══ RUTE PERJALANAN ═══ -->
 <section class="section rute-section">

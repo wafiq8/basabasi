@@ -7,7 +7,7 @@
 
   <!-- ═══ SEO: TITLE & META ═══ -->
   <title>Open Trip Labuan Bajo Murah 2026 | Sailing Komodo — Basa Basi Trip</title>
-  <meta name="description" content="Open Trip Labuan Bajo mulai IDR 1.350K. Paket sailing Komodo 1-3 hari, kapal phinisi nyaman, guide berpengalaman. 1.200+ traveler puas. Booking via WhatsApp!">
+  <meta name="description" content="Open Trip Labuan Bajo mulai IDR 1.350K. Paket sailing Komodo 1-3 hari, kapal phinisi nyaman, guide berpengalaman. {{STATS_TRAVELERS}} traveler puas. Booking via WhatsApp!">
   <link rel="canonical" href="https://basabasitrip.id/labuan-bajo/" />
 
   <!-- ═══ SEO: HREFLANG BILINGUAL ═══ -->
@@ -19,7 +19,7 @@
 
   <!-- ═══ SEO: OPEN GRAPH ═══ -->
   <meta property="og:title" content="Open Trip Labuan Bajo Murah 2026 | Sailing Komodo — Basa Basi Trip">
-  <meta property="og:description" content="Open Trip Labuan Bajo mulai IDR 1.350K. Sailing Komodo, Pulau Padar, Pink Beach, Manta Point. 1.200+ traveler bergabung. Booking via WhatsApp!">
+  <meta property="og:description" content="Open Trip Labuan Bajo mulai IDR 1.350K. Sailing Komodo, Pulau Padar, Pink Beach, Manta Point. {{STATS_TRAVELERS}} traveler bergabung. Booking via WhatsApp!">
   <meta property="og:image" content="https://basabasitrip.id/images/og-labuan-bajo.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://basabasitrip.id/labuan-bajo/">
@@ -56,8 +56,8 @@
           "url": "https://basabasitrip.id/images/logo.png"
         },
         "image": "https://basabasitrip.id/images/og-labuan-bajo.jpg",
-        "description": "Agen perjalanan wisata bahari berbasis di Labuan Bajo, Flores. Menghadirkan open trip dan sailing trip terbaik di Taman Nasional Komodo sejak 2019.",
-        "foundingDate": "2019",
+        "description": "Agen perjalanan wisata bahari berbasis di Labuan Bajo, Flores. Menghadirkan open trip dan sailing trip terbaik di Taman Nasional Komodo sejak {{STATS_SINCE}}.",
+        "foundingDate": "{{STATS_SINCE}}",
         "address": { "@type": "PostalAddress", "streetAddress": "Watusari, Pakintelan, Kec. Gunungpati", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "addressCountry": "ID" },
     "hasMap": "https://maps.app.goo.gl/hY12KM1oVgxXQEVr7",
         "contactPoint": {
@@ -671,7 +671,7 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Sailing Komodo · Labuan Bajo</div>
-    <h1>Jelajahi <em>Keindahan</em><br>Labuan Bajo</h1>
+    <h1>Open Trip Labuan Bajo<br><em>Sailing Komodo</em></h1>
     <p>Nikmati pengalaman sailing trip menjelajahi Taman Nasional Komodo, trekking Pulau Padar, snorkeling di laut jernih, dan bertemu komodo langsung di habitat aslinya.</p>
     <div class="hero-actions">
       <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20mau%20booking%20Trip%20Labuan%20Bajo.%20Boleh%20minta%20info%20detailnya?" class="btn-primary" target="_blank">
@@ -680,6 +680,7 @@
       </a>
       <a href="#paket" class="btn-secondary">Lihat Paket Trip</a>
     </div>
+    <p class="hero-price">One Day 1,35JT · 2D1N 2,75JT · 3D2N 2,8JT</p>
   </div>
   <div class="hero-scroll">Scroll</div>
 </header>
@@ -689,15 +690,53 @@
   <div class="trust-inner">
     <div class="trust-item">
       <div class="trust-icon-wrap">🌍</div>
-      <div><h3>1.200+</h3><p>Traveler Bergabung</p></div>
+      <div><h3>{{STATS_TRAVELERS}}</h3><p>Traveler Bergabung</p></div>
     </div>
     <div class="trust-item">
       <div class="trust-icon-wrap">⛵</div>
-      <div><h3>300+</h3><p>Trip Berangkat</p></div>
+      <div><h3>{{STATS_TRIPS}}</h3><p>Trip Berangkat</p></div>
     </div>
     <div class="trust-item">
       <div class="trust-icon-wrap">⭐</div>
-      <div><h3>5.0 / 5.0</h3><p>Rating Google (61 ulasan)</p></div>
+      <div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Rating Google ({{STATS_REVIEWS}} ulasan)</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═══ PAKET ═══ -->
+<section id="paket" class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Pilihan Paket</div>
+    <h2 class="section-title">Pilihan Paket Trip</h2>
+    <p class="section-subtitle">Semua paket sudah termasuk kapal, makan, guide, dan dokumentasi. Tinggal datang dan nikmati.</p>
+  </div>
+  <div class="paket-grid">
+    <div class="paket-card">
+      <h3>One Day Trip</h3>
+      <div class="paket-price">Mulai dari<strong>IDR 1.350K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>6 Destinasi Komodo</li><li>Snorkeling Set Lengkap</li><li>Lunch Box</li><li>Tour Guide</li><li>Dokumentasi GoPro</li>
+      </ul>
+      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%20One%20Day%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+    </div>
+    <div class="paket-card">
+      <h3>2 Hari 1 Malam</h3>
+      <div class="paket-price">Mulai dari<strong>IDR 2.750K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>Padar Island Sunrise</li><li>Pink Beach Snorkeling</li><li>Komodo Island</li><li>Manta Point</li><li>Kelor Island</li><li>All Meals + Akomodasi Kapal</li>
+      </ul>
+      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+    </div>
+    <div class="paket-card featured">
+      <div class="paket-badge">⭐ Favorit Traveler</div>
+      <h3>3 Hari 2 Malam</h3>
+      <div class="paket-price">Mulai dari<strong>IDR 2.800K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>Padar Island Sunrise</li><li>Komodo Island + Ranger</li><li>Taka Makassar Sandbank</li><li>Manta Point Snorkeling</li><li>Kanawa Island</li><li>All Meals + 2 Malam di Kapal</li><li>Starlink WiFi di Kapal</li>
+      </ul>
+      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
     </div>
   </div>
 </section>
@@ -711,7 +750,7 @@
       <p>Labuan Bajo adalah gerbang menuju keajaiban alam Taman Nasional Komodo. Di sini kamu dapat menjelajahi pulau-pulau eksotis, snorkeling di laut biru yang jernih, dan melihat komodo langsung di habitat aslinya.</p>
       <p>Melalui Basa Basi Trip, kami menghadirkan pengalaman sailing trip yang aman, seru, dan penuh kenangan. Dengan kapal yang nyaman dan kru yang berpengalaman, perjalanan kamu menjelajahi Komodo akan menjadi petualangan sejati.</p>
       <div class="about-stats">
-        <div class="about-stat"><strong>2019</strong><span>Berdiri sejak</span></div>
+        <div class="about-stat"><strong>{{STATS_SINCE}}</strong><span>Berdiri sejak</span></div>
         <div class="about-stat"><strong>52</strong><span>Tim profesional</span></div>
         <div class="about-stat"><strong>5★</strong><span>Kapal Phinisi</span></div>
         <div class="about-stat"><strong>Flores</strong><span>Berbasis di</span></div>
@@ -786,44 +825,6 @@
   </div>
 </section>
 
-<!-- ═══ PAKET ═══ -->
-<section id="paket" class="section">
-  <div style="max-width:1100px;margin:0 auto 52px;">
-    <div class="section-eyebrow">Pilihan Paket</div>
-    <h2 class="section-title">Pilihan Paket Trip</h2>
-    <p class="section-subtitle">Semua paket sudah termasuk kapal, makan, guide, dan dokumentasi. Tinggal datang dan nikmati.</p>
-  </div>
-  <div class="paket-grid">
-    <div class="paket-card">
-      <h3>One Day Trip</h3>
-      <div class="paket-price">Mulai dari<strong>IDR 1.350K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>6 Destinasi Komodo</li><li>Snorkeling Set Lengkap</li><li>Lunch Box</li><li>Tour Guide</li><li>Dokumentasi GoPro</li>
-      </ul>
-      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%20One%20Day%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
-    </div>
-    <div class="paket-card">
-      <h3>2 Hari 1 Malam</h3>
-      <div class="paket-price">Mulai dari<strong>IDR 2.750K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Padar Island Sunrise</li><li>Pink Beach Snorkeling</li><li>Komodo Island</li><li>Manta Point</li><li>Kelor Island</li><li>All Meals + Akomodasi Kapal</li>
-      </ul>
-      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
-    </div>
-    <div class="paket-card featured">
-      <div class="paket-badge">⭐ Favorit Traveler</div>
-      <h3>3 Hari 2 Malam</h3>
-      <div class="paket-price">Mulai dari<strong>IDR 2.800K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong></div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Padar Island Sunrise</li><li>Komodo Island + Ranger</li><li>Taka Makassar Sandbank</li><li>Manta Point Snorkeling</li><li>Kanawa Island</li><li>All Meals + 2 Malam di Kapal</li><li>Starlink WiFi di Kapal</li>
-      </ul>
-      <a href="https://wa.me/62895634157789?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Trip%20Labuan%20Bajo.%20Apakah%20masih%20ada%20slot%20tersedia%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ TRIP EXPERIENCE ═══ -->
 <section class="experience-section">

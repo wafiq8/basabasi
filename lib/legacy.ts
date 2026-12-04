@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as cheerio from "cheerio";
-import type { Lang } from "./site";
+import { STATS, type Lang } from "./site";
 import { toPath } from "./site";
 
 export type HeadTag =
@@ -38,10 +38,26 @@ const DIR = path.join(process.cwd(), "content", "pages");
 const SKIP_LINK_REL = new Set(["stylesheet", "preconnect", "icon", "manifest"]);
 const SKIP_META_NAME = new Set(["viewport", "theme-color"]);
 
+const STAT_TOKENS: [string, (lang: Lang) => string][] = [
+  ["{{STATS_TRAVELERS}}", (lang) => (lang === "en" ? "1,200+" : STATS.travelers)],
+  ["{{STATS_TRIPS}}", () => STATS.trips],
+  ["{{STATS_RATING}}", () => STATS.rating],
+  ["{{STATS_REVIEWS}}", () => String(STATS.reviews)],
+  ["{{STATS_SINCE}}", () => String(STATS.since)],
+  ["{{STATS_ISLANDS}}", () => String(STATS.islands)],
+  ["{{STATS_SPECIES}}", () => String(STATS.species)],
+];
+
+function applyStatsTokens(html: string, lang: Lang): string {
+  let out = html;
+  for (const [token, value] of STAT_TOKENS) out = out.split(token).join(value(lang));
+  return out;
+}
+
 export function readLegacyPage(lang: Lang, name: string): LegacyPage {
   const file = path.join(DIR, lang, name + ".html");
   const html = fs.readFileSync(file, "utf8");
-  return parseLegacyHtml(html);
+  return parseLegacyHtml(applyStatsTokens(html, lang));
 }
 
 export function parseLegacyHtml(html: string): LegacyPage {
