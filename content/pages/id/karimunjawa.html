@@ -254,6 +254,36 @@ ul { list-style: none; }
 .paket-note { font-size:12px; color:var(--orange); font-weight:600; margin-bottom:20px; padding:10px 14px; background:rgba(255,255,255,0.55); border-radius:6px; }
 .paket-btn { display:block; text-align:center; padding:14px; border-radius:3px; font-size:13.5px; font-weight:600; border:2px solid var(--orange); color:var(--orange); background:rgba(255,255,255,0.4); transition:all .22s; }
 .paket-btn:hover, .paket-card.featured .paket-btn { background:var(--orange); color:#fff; }
+/* ══ PAKET — EDITORIAL (arah B, rollout ke semua kartu paket) ══ */
+  .pkg-card--editorial { padding: 0 0 36px; }
+  .pkg-card--editorial .paket-badge { display: inline-flex; align-items: center; gap: 5px; }
+  .pkg-card--editorial .paket-badge svg { width: 11px; height: 11px; flex-shrink: 0; }
+  .pkg-ed-photo img { display: block; width: 100%; height: 210px; object-fit: cover; border-radius: 4px 4px 0 0; }
+  .pkg-ed-route { background: #fff7f2; border-bottom: 1px solid #f7f7f7; padding: 14px 32px; }
+  .pkg-ed-day { display: flex; gap: 12px; align-items: baseline; padding: 4px 0; font-size: 13px; color: var(--mid); line-height: 1.55; }
+  .pkg-ed-day + .pkg-ed-day { border-top: 1px solid #f7f7f7; }
+  .pkg-ed-day span { flex-shrink: 0; width: 46px; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+  .pkg-ed-body { padding: 28px 32px 0; }
+  .pkg-ed-list { list-style: none; counter-reset: pkg; margin-bottom: 28px; }
+  .pkg-ed-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; color: var(--mid); padding: 7px 0; border-bottom: 1px solid #f7f7f7; }
+  .pkg-ed-list li::before { counter-increment: pkg; content: counter(pkg, decimal-leading-zero); font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--orange); flex-shrink: 0; width: 22px; padding-top: 1px; }
+  @media (max-width: 860px) {
+    .pkg-ed-photo img { height: 190px; }
+    .pkg-ed-route { padding: 12px 24px; }
+    .pkg-ed-body { padding: 24px 24px 0; }
+  }
+  @media (max-width: 380px) {
+    .pkg-ed-photo img { height: 170px; }
+    .pkg-ed-day { font-size: 12.5px; }
+  }
+
+
+
+  /* Kartu Karimunjawa radius 14px (Bajo 4px) — foto mengikuti sudut kartu */
+  .pkg-card--editorial .pkg-ed-photo img { border-radius: 14px 14px 0 0; }
+
+
+
 /* ══ TRIP EXPERIENCE (ACCORDION) — identik ══ */
 .experience-section { background: var(--dark); padding: 88px 5%; }
 .experience-inner { max-width: 860px; margin: 0 auto; }
@@ -553,47 +583,62 @@ ul { list-style: none; }
   <div class="paket-grid">
 
     <!-- 2D1N -->
-    <div class="paket-card">
-      <h3>2 Hari 1 Malam</h3>
-      <div class="paket-price">
-        Mulai dari
-        <strong>IDR 850K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
+    <div class="paket-card pkg-card--editorial">
+      <div class="pkg-ed-photo"><img src="/images/menjangan-kecil.jpg" alt="Kolam hiu jinak di Pulau Menjangan Kecil, Karimunjawa" loading="lazy"></div>
+      <div class="pkg-ed-route">
+        <div class="pkg-ed-day"><span>Hari 1</span>Bukit Love · Tanjung Gelam</div>
+        <div class="pkg-ed-day"><span>Hari 2</span>Gleang · Cemara Kecil · Menjangan Kecil</div>
       </div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Tiket kapal PP Jepara–Karimunjawa</li>
-        <li>Penginapan 1 malam (1 kamar 2 orang)</li>
-        <li>Makan 3x (siang, malam, pagi)</li>
-        <li>Island hopping + snorkeling</li>
-        <li>Penangkaran hiu visit 🦈</li>
-        <li>Snorkeling set + life jacket</li>
-        <li>Guide lokal bersertifikat HPI</li>
-        <li>Dokumentasi underwater & atas air</li>
-      </ul>
-      <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+      <div class="pkg-ed-body">
+        <h3>2 Hari 1 Malam</h3>
+        <div class="paket-price">
+          Mulai dari
+          <strong>IDR 850K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
+        </div>
+        <hr class="paket-divider">
+        <ol class="pkg-ed-list">
+          <li>Tiket kapal PP Jepara–Karimunjawa</li>
+          <li>Penginapan 1 malam (1 kamar 2 orang)</li>
+          <li>Makan 3x (siang, malam, pagi)</li>
+          <li>Island hopping + snorkeling</li>
+          <li>Penangkaran hiu visit 🦈</li>
+          <li>Snorkeling set + life jacket</li>
+          <li>Guide lokal bersertifikat HPI</li>
+          <li>Dokumentasi underwater & atas air</li>
+        </ol>
+        <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+      </div>
     </div>
 
     <!-- 3D2N FEATURED -->
-    <div class="paket-card featured">
-      <div class="paket-badge">⭐ Recommended</div>
-      <h3>3 Hari 2 Malam</h3>
-      <div class="paket-price">
-        Mulai dari
-        <strong>IDR 1.290K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
+    <div class="paket-card featured pkg-card--editorial">
+      <div class="paket-badge"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6l2.83 6.05 6.57.72-4.9 4.55 1.28 6.5L12 17.3l-5.78 3.12 1.28-6.5-4.9-4.55 6.57-.72z"/></svg>Recommended</div>
+      <div class="pkg-ed-photo"><img src="/images/tanjung-gelam.jpg" alt="Sunset di Pantai Tanjung Gelam, Karimunjawa" loading="lazy"></div>
+      <div class="pkg-ed-route">
+        <div class="pkg-ed-day"><span>Hari 1</span>Bukit Love · Tanjung Gelam</div>
+        <div class="pkg-ed-day"><span>Hari 2</span>Gleang · Cemara Kecil · Menjangan Kecil</div>
+        <div class="pkg-ed-day"><span>Hari 3</span>Pantai Bobby</div>
       </div>
-      <p class="paket-note">Selisih ~IDR 440K, tapi dapat 1 hari extra di surga + BBQ lunch di pulau. Worth it? Hitung sendiri 😉</p>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Semua yang ada di paket 2D1N</li>
-        <li>1 malam extra di penginapan</li>
-        <li>Makan 6x total</li>
-        <li>BBQ picnic lunch di pulau 🔥</li>
-        <li>Lebih banyak spot snorkeling</li>
-        <li>Sunset di Pantai Ujung Gelam</li>
-        <li>Land tour wisata darat (opsional)</li>
-        <li>Motor sekuter matic selama di sana</li>
-      </ul>
-      <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+      <div class="pkg-ed-body">
+        <h3>3 Hari 2 Malam</h3>
+        <div class="paket-price">
+          Mulai dari
+          <strong>IDR 1.290K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
+        </div>
+        <p class="paket-note">Selisih ~IDR 440K, tapi dapat 1 hari extra di surga + BBQ lunch di pulau. Worth it? Hitung sendiri 😉</p>
+        <hr class="paket-divider">
+        <ol class="pkg-ed-list">
+          <li>Semua yang ada di paket 2D1N</li>
+          <li>1 malam extra di penginapan</li>
+          <li>Makan 6x total</li>
+          <li>BBQ picnic lunch di pulau 🔥</li>
+          <li>Lebih banyak spot snorkeling</li>
+          <li>Sunset di Pantai Ujung Gelam</li>
+          <li>Land tour wisata darat (opsional)</li>
+          <li>Motor sekuter matic selama di sana</li>
+        </ol>
+        <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+      </div>
     </div>
 
   </div>
