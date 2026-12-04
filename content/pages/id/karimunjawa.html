@@ -481,7 +481,7 @@ ul { list-style: none; }
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Island Hopping · Karimunjawa, Jepara</div>
-    <h1>27 Pulau,<br>Laut <em>Sebening</em><br>Kaca</h1>
+    <h1>Open Trip Karimunjawa<br>27 Pulau, Laut <em>Sebening</em><br>Kaca</h1>
     <p>Foto bareng hiu jinak, snorkeling di terumbu karang yang masih hidup, dan sunset yang bikin diam. Karimunjawa — surga yang lebih dekat dari yang kamu kira.</p>
     <div class="hero-actions">
       <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20mau%20booking%20Open%20Trip%20Karimunjawa.%20Masih%20ada%20slot%3F" class="btn-primary" target="_blank">
@@ -490,6 +490,7 @@ ul { list-style: none; }
       </a>
       <a href="#paket" class="btn-secondary">Lihat Paket Trip</a>
     </div>
+    <p class="hero-price">2D1N 850K · 3D2N 1.290K</p>
   </div>
   <div class="hero-scroll">Scroll</div>
 </header>
@@ -499,16 +500,71 @@ ul { list-style: none; }
   <div class="trust-inner">
     <div class="trust-item">
       <div class="trust-icon-wrap">🏝️</div>
-      <div><h3>27</h3><p>Pulau untuk Dijelajahi</p></div>
+      <div><h3>{{STATS_ISLANDS}}</h3><p>Pulau untuk Dijelajahi</p></div>
     </div>
     <div class="trust-item">
       <div class="trust-icon-wrap">🐠</div>
-      <div><h3>353</h3><p>Spesies Ikan Karang</p></div>
+      <div><h3>{{STATS_SPECIES}}</h3><p>Spesies Ikan Karang</p></div>
     </div>
     <div class="trust-item">
       <div class="trust-icon-wrap">⭐</div>
-      <div><h3>5.0 / 5.0</h3><p>Rating Google (61 ulasan)</p></div>
+      <div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Rating Google ({{STATS_REVIEWS}} ulasan)</p></div>
     </div>
+  </div>
+</section>
+<!-- ═══ PAKET ═══ -->
+<section id="paket" class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Pilihan Paket</div>
+    <h2 class="section-title">Dua Pilihan, Dua Vibe</h2>
+    <p class="section-subtitle">Semua paket sudah termasuk tiket kapal PP, penginapan, makan, snorkeling set, guide, dan dokumentasi.</p>
+  </div>
+  <div class="paket-grid">
+
+    <!-- 2D1N -->
+    <div class="paket-card">
+      <h3>2 Hari 1 Malam</h3>
+      <div class="paket-price">
+        Mulai dari
+        <strong>IDR 850K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
+      </div>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>Tiket kapal PP Jepara–Karimunjawa</li>
+        <li>Penginapan 1 malam (1 kamar 2 orang)</li>
+        <li>Makan 3x (siang, malam, pagi)</li>
+        <li>Island hopping + snorkeling</li>
+        <li>Penangkaran hiu visit 🦈</li>
+        <li>Snorkeling set + life jacket</li>
+        <li>Guide lokal bersertifikat HPI</li>
+        <li>Dokumentasi underwater & atas air</li>
+      </ul>
+      <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+    </div>
+
+    <!-- 3D2N FEATURED -->
+    <div class="paket-card featured">
+      <div class="paket-badge">⭐ Recommended</div>
+      <h3>3 Hari 2 Malam</h3>
+      <div class="paket-price">
+        Mulai dari
+        <strong>IDR 1.290K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
+      </div>
+      <p class="paket-note">Selisih ~IDR 440K, tapi dapat 1 hari extra di surga + BBQ lunch di pulau. Worth it? Hitung sendiri 😉</p>
+      <hr class="paket-divider">
+      <ul class="paket-features">
+        <li>Semua yang ada di paket 2D1N</li>
+        <li>1 malam extra di penginapan</li>
+        <li>Makan 6x total</li>
+        <li>BBQ picnic lunch di pulau 🔥</li>
+        <li>Lebih banyak spot snorkeling</li>
+        <li>Sunset di Pantai Ujung Gelam</li>
+        <li>Land tour wisata darat (opsional)</li>
+        <li>Motor sekuter matic selama di sana</li>
+      </ul>
+      <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
+    </div>
+
   </div>
 </section>
 
@@ -597,61 +653,6 @@ ul { list-style: none; }
     </div>
   </section>
 
-<!-- ═══ PAKET ═══ -->
-<section id="paket" class="section">
-  <div style="max-width:1100px;margin:0 auto 52px;">
-    <div class="section-eyebrow">Pilihan Paket</div>
-    <h2 class="section-title">Dua Pilihan, Dua Vibe</h2>
-    <p class="section-subtitle">Semua paket sudah termasuk tiket kapal PP, penginapan, makan, snorkeling set, guide, dan dokumentasi.</p>
-  </div>
-  <div class="paket-grid">
-
-    <!-- 2D1N -->
-    <div class="paket-card">
-      <h3>2 Hari 1 Malam</h3>
-      <div class="paket-price">
-        Mulai dari
-        <strong>IDR 850K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
-      </div>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Tiket kapal PP Jepara–Karimunjawa</li>
-        <li>Penginapan 1 malam (1 kamar 2 orang)</li>
-        <li>Makan 3x (siang, malam, pagi)</li>
-        <li>Island hopping + snorkeling</li>
-        <li>Penangkaran hiu visit 🦈</li>
-        <li>Snorkeling set + life jacket</li>
-        <li>Guide lokal bersertifikat HPI</li>
-        <li>Dokumentasi underwater & atas air</li>
-      </ul>
-      <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%202D1N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
-    </div>
-
-    <!-- 3D2N FEATURED -->
-    <div class="paket-card featured">
-      <div class="paket-badge">⭐ Recommended</div>
-      <h3>3 Hari 2 Malam</h3>
-      <div class="paket-price">
-        Mulai dari
-        <strong>IDR 1.290K<span style="font-size:14px;font-weight:400;color:var(--light)"> / Pax</span></strong>
-      </div>
-      <p class="paket-note">Selisih ~IDR 440K, tapi dapat 1 hari extra di surga + BBQ lunch di pulau. Worth it? Hitung sendiri 😉</p>
-      <hr class="paket-divider">
-      <ul class="paket-features">
-        <li>Semua yang ada di paket 2D1N</li>
-        <li>1 malam extra di penginapan</li>
-        <li>Makan 6x total</li>
-        <li>BBQ picnic lunch di pulau 🔥</li>
-        <li>Lebih banyak spot snorkeling</li>
-        <li>Sunset di Pantai Ujung Gelam</li>
-        <li>Land tour wisata darat (opsional)</li>
-        <li>Motor sekuter matic selama di sana</li>
-      </ul>
-      <a href="https://wa.me/6285713541147?text=Halo%20kak%2C%20saya%20tertarik%20paket%203D2N%20Karimunjawa.%20Masih%20ada%20slot%3F" class="paket-btn" target="_blank">Booking Sekarang</a>
-    </div>
-
-  </div>
-</section>
 
 <!-- ═══ RUTE PERJALANAN ═══ -->
 <section class="section rute-section">

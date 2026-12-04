@@ -8,7 +8,7 @@ import { allArticles, articleUrl } from "@/lib/articles";
 export const dynamic = "force-static";
 
 // Tanggal terakhir halaman landing diubah. Ganti kalau isi halaman landing berubah.
-const PAGES_UPDATED = "2026-12-01";
+const PAGES_UPDATED = "2026-12-04";
 
 const PAGES: [string, string][] = [
   ["/", "/en/"],
