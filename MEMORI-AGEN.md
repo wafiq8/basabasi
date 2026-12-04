@@ -32,6 +32,19 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - 3 Des 2026 — Artikel terjadwal Senin & Kamis 06:43 WIB + cadangan 09:37 & 13:23 WIB.
   GitHub tidak menjamin jadwal (run 3 Des 07:17 WIB tidak dieksekusi sama sekali).
 
+- 4 Des 2026 — Artikel "Ke Karimunjawa Naik Pesawat" (folder pesawat-karimunjawa) ditulis dari chat
+  atas permintaan pemilik. Ini artikel HIDUP untuk topik penerbangan ke Karimunjawa: kalau ada
+  kabar rute/jadwal/harga Susi Air baru, UPDATE artikel ini, jangan bikin artikel baru.
+  Tarif yang dipakai masih tarif peluncuran Juli 2025; jadwal dari listing Traveloka 2026.
+- 4 Des 2026 — Hero artikel pesawat-karimunjawa diganti atas permintaan pemilik: dari foto pulau
+  (`/images/karimunjawa.jpg`, cuma "nyerempet") → "Susi Air Cessna 208 Grand Caravan; @BPN 2014"
+  (PK-REN via Flickr, Wikimedia Commons, CC BY-SA 2.0; difoto di Balikpapan, bukan Karimunjawa).
+  Cadangan kalau mau foto lokasi: "Dewadaru Airport Karimun Jawa.JPG" (Midori, CC BY 3.0, foto 2011).
+  Dua foto Susi Air lain dari koleksi Aldo Bidini DITOLAK: lisensi GFDL 1.2 saja (tidak praktis).
+  Pelajaran: artikel transportasi butuh foto kendaraannya; untuk Bandara Dewadaru cari di Commons.
+- 4 Des 2026 — Di job @claude, `curl` dan perintah Bash dengan `&&`/`|` butuh approval (diblokir).
+  Foto tidak bisa diunduh untuk dilihat; verifikasi lewat halaman Commons (WebFetch) saja.
+
 ## Preferensi pemilik
 - Bahasa ID: hangat, santai, menyapa "kamu", emoji minim.
 - Setiap PR: ringkasan, kata kunci target, daftar sumber + tanggal dicek,
