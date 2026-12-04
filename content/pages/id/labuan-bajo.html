@@ -632,6 +632,20 @@
   .promo-card.open{animation:none}
 }
 @media(prefers-reduced-motion:reduce){.promo-pill,.promo-card.open,.ppdot,.pc-seats .d{animation:none!important;transition:opacity .3s!important}}
+
+/* ═══ ROW 1: short answer + fact table + FAQ ═══ */
+.fact-table { max-width: 860px; margin: 36px auto 0; text-align: left; border-top: 1px solid #e8e4de; }
+.fact-row { display: flex; gap: 24px; padding: 15px 4px; border-bottom: 1px solid #e8e4de; }
+.fact-row dt { flex: 0 0 180px; font-weight: 700; color: var(--dark); }
+.fact-row dd { margin: 0; color: var(--mid); line-height: 1.65; }
+.faq-list { max-width: 860px; margin: 0 auto; text-align: left; }
+.faq-item { border-bottom: 1px solid #e8e4de; }
+.faq-item summary { cursor: pointer; font-weight: 700; font-size: 17px; line-height: 1.5; padding: 18px 4px; color: var(--dark); list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { margin: 0 4px 20px; color: var(--mid); line-height: 1.7; }
+.faq-note { max-width: 860px; margin: 28px auto 0; font-size: 13.5px; color: var(--light); line-height: 1.6; text-align: left; }
+@media (max-width: 640px) { .fact-row { flex-direction: column; gap: 2px; } .fact-row dt { flex: none; } }
+
 </style>
   <script type="application/ld+json">
   {
@@ -702,6 +716,22 @@
     </div>
   </div>
 </section>
+
+<!-- ═══ SEKILAS: JAWABAN SINGKAT ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Sekilas</div>
+    <h2 class="section-title">Apa Itu Open Trip Labuan Bajo?</h2>
+    <p class="section-subtitle">Open trip Labuan Bajo adalah cara paling populer menjelajahi Taman Nasional Komodo: kamu berlayar dari Labuan Bajo dengan kapal phinisi sharing, tidur di kapal, dan mengunjungi Padar, Pink Beach, Pulau Komodo, Taka Makassar, dan Manta Point. Pilihannya ada tiga — One Day Trip (1,35JT), 2D1N (2,75JT), dan 3D2N (2,8JT) per orang — dan semuanya sudah termasuk kapal, makan, guide, dan dokumentasi.</p>
+  </div>
+  <dl class="fact-table">
+    <div class="fact-row"><dt>Durasi</dt><dd>One Day Trip, 2 hari 1 malam, atau 3 hari 2 malam</dd></div>
+    <div class="fact-row"><dt>Harga mulai</dt><dd>IDR 1.350K per orang (One Day Trip)</dd></div>
+    <div class="fact-row"><dt>Mulai &amp; selesai</dt><dd>Labuan Bajo — jemput di hotel atau bandara</dd></div>
+    <div class="fact-row"><dt>Sudah termasuk</dt><dd>Kapal phinisi, semua makan, tour guide, dokumentasi GoPro, snorkeling set, airport transfer</dd></div>
+  </dl>
+</section>
+
 <!-- ═══ PAKET ═══ -->
 <section id="paket" class="section">
   <div style="max-width:1100px;margin:0 auto 52px;">
@@ -830,8 +860,9 @@
 <section class="experience-section">
   <div class="experience-inner">
     <div class="section-eyebrow">Itinerary Lengkap</div>
-    <h2 class="section-title">Trip Experience</h2>
+    <h2 class="section-title">Itinerary Open Trip Labuan Bajo</h2>
     <p class="section-subtitle">Pilih paket sesuai waktumu — dari One Day Trip hingga petualangan 3 hari 2 malam di Taman Nasional Komodo.</p>
+    <p class="section-subtitle" style="margin-top:16px;">Rute 3D2N yang paling banyak dipilih: Hari 1 pemanasan di Kelor, snorkeling Manjarite, dan sunset di Pulau Kalong. Hari 2 dimulai 04:30 dengan sunrise trekking Padar, lalu Pink Beach, trekking Pulau Komodo, Taka Makassar, dan snorkeling Manta Point. Hari 3 ditutup sunrise dari kapal dan snorkeling bersama penyu di Siaba Turtle Point sebelum kembali ke Labuan Bajo. Baca panduan lengkapnya di <a href="/detail-artikel-itinerary-3d2n-id.html">artikel itinerary 3 hari 2 malam</a>.</p>
     <div class="accordion">
       <!-- ONE DAY TRIP -->
       <div class="accordion-item">
@@ -911,6 +942,25 @@
     </div>
     <p class="trip-note">Waktu itinerary dapat berubah menyesuaikan kondisi cuaca, arus laut, dan keputusan guide di lapangan.</p>
   </div>
+</section>
+
+
+<!-- ═══ BIAYA & TIKET TN KOMODO ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Biaya Resmi</div>
+    <h2 class="section-title">Biaya &amp; Tiket Taman Nasional Komodo</h2>
+    <p class="section-subtitle">Selain harga paket, ada biaya resmi Taman Nasional Komodo yang perlu kamu tahu. Sejak 1 April 2026, kunjungan ke taman nasional dibatasi 1.000 pengunjung per hari dan wajib didaftarkan lewat aplikasi SiORA.</p>
+  </div>
+  <dl class="fact-table">
+    <div class="fact-row"><dt>Tiket masuk — WNI, hari kerja</dt><dd>Rp50.000 per orang per hari</dd></div>
+    <div class="fact-row"><dt>Tiket masuk — WNI, akhir pekan &amp; hari libur</dt><dd>Rp75.000 per orang per hari</dd></div>
+    <div class="fact-row"><dt>Tiket masuk — WNA</dt><dd>Rp250.000 per orang per hari</dd></div>
+    <div class="fact-row"><dt>Kuota harian</dt><dd>Maksimal 1.000 pengunjung, dibagi 3 sesi: 05:00–08:00, 08:00–11:00, 15:00–18:00</dd></div>
+    <div class="fact-row"><dt>Pendaftaran</dt><dd>Wajib reservasi daring lewat aplikasi SiORA (siora.id) sebelum berangkat</dd></div>
+    <div class="fact-row"><dt>Paket 3D2N</dt><dd>Tiket masuk Taman Nasional Komodo sudah termasuk</dd></div>
+  </dl>
+  <p class="faq-note">Tarif resmi mengacu PP No. 36/2024 dan bisa berubah — admin akan mengonfirmasi tarif terbaru saat kamu booking.</p>
 </section>
 
 <!-- ═══ SPECIAL TRIP ═══ -->
@@ -1041,6 +1091,37 @@
       <div class="val-card"><div class="val-icon">🌿</div><h3>Bertanggung Jawab</h3><p>Kami menjaga kelestarian alam Komodo dengan tidak merusak ekosistem dan mendukung komunitas lokal.</p></div>
       <div class="val-card"><div class="val-icon">❤️</div><h3>Penuh Perhatian</h3><p>Tim kami memastikan setiap traveler merasa nyaman, aman, dan mendapatkan pengalaman terbaik.</p></div>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ FAQ ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Tanya Jawab</div>
+    <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Berapa harga open trip Labuan Bajo?</summary>
+      <p>Mulai dari IDR 1.350K per orang untuk One Day Trip, IDR 2.750K untuk 2D1N, dan IDR 2.800K untuk 3D2N. Harga per orang, sudah termasuk kapal, makan, guide, dan dokumentasi.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apa saja yang sudah termasuk dalam harga paket?</summary>
+      <p>Kapal phinisi (liveaboard), semua makan, tour guide, dokumentasi foto &amp; video GoPro underwater, snorkeling set lengkap, airport transfer, dan sun deck. Paket 3D2N juga sudah termasuk Starlink WiFi di kapal.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apakah tiket masuk Taman Nasional Komodo sudah termasuk?</summary>
+      <p>Paket 3D2N sudah termasuk tiket masuk Taman Nasional Komodo. Tiketnya sendiri Rp50.000 per orang per hari untuk WNI di hari kerja (Rp75.000 di akhir pekan dan hari libur) dan Rp250.000 per orang per hari untuk WNA. Sejak 1 April 2026, kunjungan wajib didaftarkan lewat aplikasi SiORA karena kuota dibatasi 1.000 pengunjung per hari.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kapan sebaiknya booking sailing trip?</summary>
+      <p>Setidaknya 2 minggu sebelumnya saat musim puncak (Juni–September), karena kapal terbaik cepat penuh. Kunci tanggal lewat WhatsApp dulu sebelum membeli tiket pesawat.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Bagaimana cara ke Labuan Bajo?</summary>
+      <p>Terbang ke Bandara Komodo (LBJ). Ada penerbangan langsung dari Bali (sekitar 1,5 jam), Jakarta, dan Surabaya. Sebaiknya tiba sehari sebelum sailing trip dimulai.</p>
+    </details>
   </div>
 </section>
 
