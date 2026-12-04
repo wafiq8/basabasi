@@ -32,6 +32,11 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - 3 Des 2026 — Artikel terjadwal Senin & Kamis 06:43 WIB + cadangan 09:37 & 13:23 WIB.
   GitHub tidak menjamin jadwal (run 3 Des 07:17 WIB tidak dieksekusi sama sekali).
 
+- 4 Des 2026 — Artikel "Ke Karimunjawa Naik Pesawat" (folder pesawat-karimunjawa) ditulis dari chat
+  atas permintaan pemilik. Ini artikel HIDUP untuk topik penerbangan ke Karimunjawa: kalau ada
+  kabar rute/jadwal/harga Susi Air baru, UPDATE artikel ini, jangan bikin artikel baru.
+  Tarif yang dipakai masih tarif peluncuran Juli 2025; jadwal dari listing Traveloka 2026.
+
 ## Preferensi pemilik
 - Bahasa ID: hangat, santai, menyapa "kamu", emoji minim.
 - Setiap PR: ringkasan, kata kunci target, daftar sumber + tanggal dicek,
