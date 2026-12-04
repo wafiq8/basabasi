@@ -65,6 +65,14 @@ entri lama dan tandai yang lama "diganti oleh ...".
   (tidak punya izin `workflows`). Patch workflow harus diterapkan manual oleh pemilik repo
   lewat web editor GitHub. Agent cukup menuliskan patch-nya di balasan/PR.
 
+- 4 Des 2026 — Ada workflow `pantau-berita.yml`: tiap pagi (06:11 WIB, cadangan 10:47) cek Google News
+  (kata kunci di `scripts/pantau-berita.mjs`), Claude menilai relevansi, hasilnya issue berlabel
+  `berita`. Kalau dipanggil dari issue berlabel `berita` dengan "tulis no. X": tulis artikel dari
+  berita nomor X di issue itu (buka sumber aslinya, cek fakta, ikuti aturan artikel `kabar`).
+  Kalau beritanya sebaiknya meng-update artikel hidup yang sudah ada, update artikel itu.
+- 4 Des 2026 — Contoh penilaian pemilik: berita KSOP soal cuaca/pelayaran musim hujan = relevan tinggi;
+  berita promosi pemerintah ke wisatawan China + QRIS = lemah untuk calon peserta trip.
+
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
 2. Kerjakan tugas. Foto: buka halaman fotonya, pastikan lisensi + kecocokan isi.
