@@ -436,6 +436,20 @@ ul { list-style: none; }
   .promo-card.open{animation:none}
 }
 @media(prefers-reduced-motion:reduce){.promo-pill,.promo-card.open,.ppdot,.pc-seats .d{animation:none!important;transition:opacity .3s!important}}
+
+/* ═══ ROW 1: short answer + fact table + FAQ ═══ */
+.fact-table { max-width: 860px; margin: 36px auto 0; text-align: left; border-top: 1px solid #e8e4de; }
+.fact-row { display: flex; gap: 24px; padding: 15px 4px; border-bottom: 1px solid #e8e4de; }
+.fact-row dt { flex: 0 0 180px; font-weight: 700; color: var(--dark); }
+.fact-row dd { margin: 0; color: var(--mid); line-height: 1.65; }
+.faq-list { max-width: 860px; margin: 0 auto; text-align: left; }
+.faq-item { border-bottom: 1px solid #e8e4de; }
+.faq-item summary { cursor: pointer; font-weight: 700; font-size: 17px; line-height: 1.5; padding: 18px 4px; color: var(--dark); list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { margin: 0 4px 20px; color: var(--mid); line-height: 1.7; }
+.faq-note { max-width: 860px; margin: 28px auto 0; font-size: 13.5px; color: var(--light); line-height: 1.6; text-align: left; }
+@media (max-width: 640px) { .fact-row { flex-direction: column; gap: 2px; } .fact-row dt { flex: none; } }
+
 </style>
   <script type="application/ld+json">
   {
@@ -512,6 +526,23 @@ ul { list-style: none; }
     </div>
   </div>
 </section>
+
+<!-- ═══ SEKILAS: JAWABAN SINGKAT ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Sekilas</div>
+    <h2 class="section-title">Apa Itu Open Trip Karimunjawa?</h2>
+    <p class="section-subtitle">Open trip Karimunjawa adalah cara paling praktis menjelajahi 27 pulau Karimunjawa: kamu berangkat dari Pelabuhan Kartini, Jepara, naik kapal ke pulau, lalu snorkeling, island hopping, dan foto bareng hiu jinak di penangkaran. Pilihannya ada dua — 2D1N (850K) dan 3D2N (1.290K) per orang — dan semuanya sudah termasuk tiket kapal PP, penginapan, makan, dan snorkeling set.</p>
+  </div>
+  <dl class="fact-table">
+    <div class="fact-row"><dt>Durasi</dt><dd>2 hari 1 malam atau 3 hari 2 malam</dd></div>
+    <div class="fact-row"><dt>Harga mulai</dt><dd>IDR 850K per orang (2D1N)</dd></div>
+    <div class="fact-row"><dt>Berangkat dari</dt><dd>Pelabuhan Kartini, Jepara</dd></div>
+    <div class="fact-row"><dt>Kapal</dt><dd>Express Bahari (sekitar 2–2,5 jam) atau Feri Siginjai (sekitar 4,5 jam)</dd></div>
+    <div class="fact-row"><dt>Sudah termasuk</dt><dd>Tiket kapal PP, penginapan, makan, snorkeling set, tiket penangkaran hiu, dokumentasi</dd></div>
+  </dl>
+</section>
+
 <!-- ═══ PAKET ═══ -->
 <section id="paket" class="section">
   <div style="max-width:1100px;margin:0 auto 52px;">
@@ -705,8 +736,9 @@ ul { list-style: none; }
 <section class="experience-section" id="itinerary">
   <div class="experience-inner">
     <div class="section-eyebrow">Itinerary Lengkap</div>
-    <h2 class="section-title">Trip Experience</h2>
+    <h2 class="section-title">Itinerary Open Trip Karimunjawa 3D2N</h2>
     <p class="section-subtitle">Sample itinerary 3D2N. Bisa menyesuaikan kondisi cuaca dan request kamu.</p>
+    <p class="section-subtitle" style="margin-top:16px;">Contoh itinerary 3D2N: Hari 1 tiba di Karimunjawa, lanjut Bukit Love dan sunset di Pantai Tanjung Gelam. Hari 2 full snorkeling — Pulau Gleang, BBQ di Pulau Cemara Kecil, lalu kolam hiu dan sunset di Menjangan Kecil. Hari 3 ditutup sunrise di Pantai Bobby sebelum kapal kembali ke Jepara.</p>
 
     <div class="accordion">
 
@@ -861,6 +893,37 @@ ul { list-style: none; }
         <p>Tim kami memastikan setiap traveler merasa nyaman, diperhatikan, dan pulang dengan cerita terbaik.</p>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ FAQ ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Tanya Jawab</div>
+    <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Berapa harga open trip Karimunjawa?</summary>
+      <p>Mulai dari IDR 850K per orang untuk 2D1N dan IDR 1.290K untuk 3D2N. Harga sudah termasuk tiket kapal PP, penginapan, makan, snorkeling set, tiket penangkaran hiu, dan dokumentasi.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Naik kapal apa ke Karimunjawa?</summary>
+      <p>Dari Pelabuhan Kartini, Jepara, ada dua pilihan: kapal cepat Express Bahari (sekitar 2–2,5 jam, tiket sekitar Rp200–300 ribu sekali jalan) atau feri KMP Siginjai (sekitar 4,5 jam, tiket sekitar Rp100 ribu sekali jalan). Jadwal kapal bisa berubah mengikuti musim dan cuaca — tanya jadwal terbaru lewat WhatsApp.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apa saja yang sudah termasuk?</summary>
+      <p>Tiket kapal PP, penginapan (kamar berdua, AC), makan 3–6x sesuai paket, snorkeling set lengkap, tiket penangkaran hiu, dokumentasi foto &amp; video, motor skuter untuk paket 3D2N, guide lokal HPI, dan antar-jemput pelabuhan.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Bagaimana cara ke Karimunjawa?</summary>
+      <p>Dari Jakarta atau Surabaya, terbang ke Semarang (sekitar 1 jam), lanjut ke Pelabuhan Jepara (sekitar 1,5 jam), lalu naik Express Bahari sekitar 2 jam. Dari pusat kota Semarang totalnya cuma sekitar 3,5 jam.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Di mana meeting point-nya?</summary>
+      <p>Di Pelabuhan Kartini, Jepara, pukul 08:00 — kumpul, pembagian tiket, dan check-in kapal sebelum berangkat pukul 09:00.</p>
+    </details>
   </div>
 </section>
 

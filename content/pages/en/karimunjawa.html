@@ -436,6 +436,20 @@ ul { list-style: none; }
   .promo-card.open{animation:none}
 }
 @media(prefers-reduced-motion:reduce){.promo-pill,.promo-card.open,.ppdot,.pc-seats .d{animation:none!important;transition:opacity .3s!important}}
+
+/* ═══ ROW 1: short answer + fact table + FAQ ═══ */
+.fact-table { max-width: 860px; margin: 36px auto 0; text-align: left; border-top: 1px solid #e8e4de; }
+.fact-row { display: flex; gap: 24px; padding: 15px 4px; border-bottom: 1px solid #e8e4de; }
+.fact-row dt { flex: 0 0 180px; font-weight: 700; color: var(--dark); }
+.fact-row dd { margin: 0; color: var(--mid); line-height: 1.65; }
+.faq-list { max-width: 860px; margin: 0 auto; text-align: left; }
+.faq-item { border-bottom: 1px solid #e8e4de; }
+.faq-item summary { cursor: pointer; font-weight: 700; font-size: 17px; line-height: 1.5; padding: 18px 4px; color: var(--dark); list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { margin: 0 4px 20px; color: var(--mid); line-height: 1.7; }
+.faq-note { max-width: 860px; margin: 28px auto 0; font-size: 13.5px; color: var(--light); line-height: 1.6; text-align: left; }
+@media (max-width: 640px) { .fact-row { flex-direction: column; gap: 2px; } .fact-row dt { flex: none; } }
+
 </style>
   <script type="application/ld+json">
   {
@@ -506,6 +520,23 @@ ul { list-style: none; }
     </div>
   </div>
 </section>
+
+<!-- ═══ AT A GLANCE: SHORT ANSWER ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">At a Glance</div>
+    <h2 class="section-title">What Is the Karimunjawa Open Trip?</h2>
+    <p class="section-subtitle">The Karimunjawa open trip is the most practical way to explore Karimunjawa's 27 islands: you depart from Kartini Harbor in Jepara, sail to the islands, then snorkel, hop between islands, and take photos with the friendly sharks at the sanctuary. There are two options — 2D1N (IDR 850K) and 3D2N (IDR 1,290K) per person — and both include round-trip boat tickets, accommodation, meals, and snorkeling set.</p>
+  </div>
+  <dl class="fact-table">
+    <div class="fact-row"><dt>Duration</dt><dd>2 days 1 night or 3 days 2 nights</dd></div>
+    <div class="fact-row"><dt>Price from</dt><dd>IDR 850K per person (2D1N)</dd></div>
+    <div class="fact-row"><dt>Departing from</dt><dd>Kartini Harbor, Jepara</dd></div>
+    <div class="fact-row"><dt>Boat</dt><dd>Express Bahari (about 2–2.5 hours) or Siginjai Ferry (about 4.5 hours)</dd></div>
+    <div class="fact-row"><dt>Included</dt><dd>Round-trip boat tickets, accommodation, meals, snorkeling set, shark sanctuary ticket, documentation</dd></div>
+  </dl>
+</section>
+
 <!-- ═══ PAKET ═══ -->
 <section id="paket" class="section">
   <div style="max-width:1100px;margin:0 auto 52px;">
@@ -685,8 +716,9 @@ ul { list-style: none; }
 <section class="experience-section" id="itinerary">
   <div class="experience-inner">
     <div class="section-eyebrow">Full Itinerary</div>
-    <h2 class="section-title">Trip Experience</h2>
+    <h2 class="section-title">Karimunjawa Open Trip 3D2N Itinerary</h2>
     <p class="section-subtitle">Sample 3D2N itinerary. Can be adjusted to weather conditions and your requests.</p>
+    <p class="section-subtitle" style="margin-top:16px;">Sample 3D2N itinerary: Day 1 arrives in Karimunjawa, then Bukit Love and sunset at Tanjung Gelam Beach. Day 2 is a full snorkeling day — Gleang Island, BBQ on Cemara Kecil Island, then the shark pool and sunset at Menjangan Kecil. Day 3 closes with sunrise at Bobby Beach before the boat sails back to Jepara.</p>
 
     <div class="accordion">
 
@@ -837,6 +869,37 @@ ul { list-style: none; }
         <p>Our team makes sure every traveler feels comfortable, looked after, and goes home with the best stories.</p>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ FAQ ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Questions &amp; Answers</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>How much does the Karimunjawa open trip cost?</summary>
+      <p>From IDR 850K per person for 2D1N and IDR 1,290K for 3D2N. Prices include round-trip boat tickets, accommodation, meals, snorkeling set, shark sanctuary ticket, and documentation.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which boat goes to Karimunjawa?</summary>
+      <p>From Kartini Harbor in Jepara there are two options: the Express Bahari fast boat (about 2–2.5 hours, tickets around IDR 200–300K one way) or the KMP Siginjai ferry (about 4.5 hours, tickets around IDR 100K one way). Schedules can change with the season and weather — ask for the latest schedule via WhatsApp.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is included?</summary>
+      <p>Round-trip boat tickets, accommodation (twin room, AC), 3–6 meals depending on the package, complete snorkeling set, shark sanctuary ticket, photo &amp; video documentation, scooter for the 3D2N package, HPI local guide, and harbor transfers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I get to Karimunjawa?</summary>
+      <p>From Jakarta or Surabaya, fly to Semarang (about 1 hour), continue to Jepara Harbor (about 1.5 hours), then take the Express Bahari fast boat for about 2 hours. From central Semarang it is only about 3.5 hours in total.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Where is the meeting point?</summary>
+      <p>At Kartini Harbor, Jepara, at 08:00 — meet-up, ticket distribution, and boat check-in before departing at 09:00.</p>
+    </details>
   </div>
 </section>
 

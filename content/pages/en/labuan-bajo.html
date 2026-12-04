@@ -631,6 +631,20 @@
   .promo-card.open{animation:none}
 }
 @media(prefers-reduced-motion:reduce){.promo-pill,.promo-card.open,.ppdot,.pc-seats .d{animation:none!important;transition:opacity .3s!important}}
+
+/* ═══ ROW 1: short answer + fact table + FAQ ═══ */
+.fact-table { max-width: 860px; margin: 36px auto 0; text-align: left; border-top: 1px solid #e8e4de; }
+.fact-row { display: flex; gap: 24px; padding: 15px 4px; border-bottom: 1px solid #e8e4de; }
+.fact-row dt { flex: 0 0 180px; font-weight: 700; color: var(--dark); }
+.fact-row dd { margin: 0; color: var(--mid); line-height: 1.65; }
+.faq-list { max-width: 860px; margin: 0 auto; text-align: left; }
+.faq-item { border-bottom: 1px solid #e8e4de; }
+.faq-item summary { cursor: pointer; font-weight: 700; font-size: 17px; line-height: 1.5; padding: 18px 4px; color: var(--dark); list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { margin: 0 4px 20px; color: var(--mid); line-height: 1.7; }
+.faq-note { max-width: 860px; margin: 28px auto 0; font-size: 13.5px; color: var(--light); line-height: 1.6; text-align: left; }
+@media (max-width: 640px) { .fact-row { flex-direction: column; gap: 2px; } .fact-row dt { flex: none; } }
+
 </style>
   <script type="application/ld+json">
   {
@@ -695,6 +709,22 @@
     </div>
   </div>
 </section>
+
+<!-- ═══ AT A GLANCE: SHORT ANSWER ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">At a Glance</div>
+    <h2 class="section-title">What Is the Labuan Bajo Open Trip?</h2>
+    <p class="section-subtitle">The Labuan Bajo open trip is the most popular way to explore Komodo National Park: you sail from Labuan Bajo on a shared phinisi boat, sleep on board, and visit Padar, Pink Beach, Komodo Island, Taka Makassar, and Manta Point. There are three options — One Day Trip (IDR 1,350K), 2D1N (IDR 2,750K), and 3D2N (IDR 2,800K) per person — and all of them include the boat, meals, guide, and documentation.</p>
+  </div>
+  <dl class="fact-table">
+    <div class="fact-row"><dt>Duration</dt><dd>One Day Trip, 2 days 1 night, or 3 days 2 nights</dd></div>
+    <div class="fact-row"><dt>Price from</dt><dd>IDR 1,350K per person (One Day Trip)</dd></div>
+    <div class="fact-row"><dt>Start &amp; end</dt><dd>Labuan Bajo — hotel or airport pick-up</dd></div>
+    <div class="fact-row"><dt>Included</dt><dd>Phinisi boat, all meals, tour guide, GoPro documentation, snorkeling set, airport transfer</dd></div>
+  </dl>
+</section>
+
 <!-- ═══ PAKET ═══ -->
 <section id="paket" class="section">
   <div style="max-width:1100px;margin:0 auto 52px;">
@@ -820,8 +850,9 @@
 <section class="experience-section">
   <div class="experience-inner">
     <div class="section-eyebrow">Full Itinerary</div>
-    <h2 class="section-title">Trip Experience</h2>
+    <h2 class="section-title">Labuan Bajo Open Trip Itinerary</h2>
     <p class="section-subtitle">Pick the package that fits your time — from a One Day Trip to a 3-day 2-night adventure in Komodo National Park.</p>
+    <p class="section-subtitle" style="margin-top:16px;">Our most popular 3D2N route: Day 1 warms up at Kelor, snorkeling at Manjarite, and sunset at Kalong Island. Day 2 starts at 04:30 with a sunrise trek on Padar, then Pink Beach, Komodo Island trekking, Taka Makassar, and snorkeling at Manta Point. Day 3 closes with sunrise from the boat and snorkeling with sea turtles at Siaba Turtle Point before sailing back to Labuan Bajo. Read the full guide in our <a href="/en/detail-artikel-itinerary-3d2n.html">3-day 2-night itinerary article</a>.</p>
     <div class="accordion">
       <!-- ONE DAY TRIP -->
       <div class="accordion-item">
@@ -901,6 +932,25 @@
     </div>
     <p class="trip-note">Itinerary times may change depending on weather, sea currents, and the guide's decisions in the field.</p>
   </div>
+</section>
+
+
+<!-- ═══ KOMODO NATIONAL PARK FEES & TICKETS ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Official Fees</div>
+    <h2 class="section-title">Komodo National Park Fees &amp; Tickets</h2>
+    <p class="section-subtitle">Besides the package price, there are official Komodo National Park fees you should know about. Since 1 April 2026, park visits are capped at 1,000 visitors per day and must be registered through the SiORA app.</p>
+  </div>
+  <dl class="fact-table">
+    <div class="fact-row"><dt>Entrance — Indonesian citizens, weekday</dt><dd>IDR 50,000 per person per day</dd></div>
+    <div class="fact-row"><dt>Entrance — Indonesian citizens, weekend &amp; public holiday</dt><dd>IDR 75,000 per person per day</dd></div>
+    <div class="fact-row"><dt>Entrance — foreign visitors</dt><dd>IDR 250,000 per person per day</dd></div>
+    <div class="fact-row"><dt>Daily quota</dt><dd>Maximum 1,000 visitors, split into 3 sessions: 05:00–08:00, 08:00–11:00, 15:00–18:00</dd></div>
+    <div class="fact-row"><dt>Registration</dt><dd>Online reservation via the SiORA app (siora.id) is mandatory before departure</dd></div>
+    <div class="fact-row"><dt>3D2N package</dt><dd>Komodo National Park entrance ticket already included</dd></div>
+  </dl>
+  <p class="faq-note">Official tariffs follow Government Regulation PP No. 36/2024 and may change — our admin will confirm the latest tariff when you book.</p>
 </section>
 
 <!-- ═══ SPECIAL TRIP ═══ -->
@@ -1031,6 +1081,37 @@
       <div class="val-card"><div class="val-icon">🌿</div><h3>Responsible</h3><p>We protect Komodo's nature by not harming the ecosystem and by supporting the local community.</p></div>
       <div class="val-card"><div class="val-icon">❤️</div><h3>Attentive</h3><p>Our team makes sure every traveler feels comfortable, safe, and gets the best experience.</p></div>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ FAQ ═══ -->
+<section class="section">
+  <div style="max-width:1100px;margin:0 auto 52px;">
+    <div class="section-eyebrow">Questions &amp; Answers</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>How much does the Labuan Bajo open trip cost?</summary>
+      <p>From IDR 1,350K per person for the One Day Trip, IDR 2,750K for 2D1N, and IDR 2,800K for 3D2N. Prices are per person and include the boat, meals, guide, and documentation.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is included in the package price?</summary>
+      <p>Phinisi liveaboard boat, all meals, tour guide, GoPro underwater photo &amp; video documentation, complete snorkeling set, airport transfer, and sun deck. The 3D2N package also includes Starlink WiFi on board.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the Komodo National Park entrance ticket included?</summary>
+      <p>The 3D2N package already includes the Komodo National Park entrance ticket. The ticket itself costs IDR 50,000 per person per day for Indonesian citizens on weekdays (IDR 75,000 on weekends and public holidays) and IDR 250,000 per person per day for foreign visitors. Since 1 April 2026, every visit must be registered through the SiORA app, because the park caps visitors at 1,000 per day.</p>
+    </details>
+    <details class="faq-item">
+      <summary>When should I book a sailing trip?</summary>
+      <p>At least 2 weeks ahead during peak season (June–September), because the best boats fill up fast. Lock in your dates via WhatsApp before buying your flight tickets.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I get to Labuan Bajo?</summary>
+      <p>Fly to Komodo Airport (LBJ). There are direct flights from Bali (about 1.5 hours), Jakarta, and Surabaya. It is best to arrive a day before your sailing trip starts.</p>
+    </details>
   </div>
 </section>
 
