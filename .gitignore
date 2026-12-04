@@ -4,3 +4,5 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .artikel-pr.md
+.berita.json
+.berita-ringkasan.md

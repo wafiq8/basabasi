@@ -1,0 +1,100 @@
+# Pemantau berita harian: tiap pagi cek Google News soal Labuan Bajo & Karimunjawa,
+# Claude menilai mana yang layak jadi artikel, lalu hasilnya dibuat jadi SATU issue
+# ringkasan (label "berita") yang di-assign ke pemilik -> muncul notifikasi.
+#
+# Mau dijadikan artikel? Balas di issue itu: "@claude tulis no. 2"
+# (workflow claude.yml yang menulis artikel ID & EN lalu membuka PR).
+#
+# Kata kunci yang dipantau: scripts/pantau-berita.mjs
+name: Pantau berita
+
+on:
+  schedule:
+    - cron: "11 23 * * *" # tiap hari 06:11 WIB
+    - cron: "47 3 * * *" # cadangan 10:47 WIB (berhenti sendiri kalau ringkasan hari ini sudah ada)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+concurrency:
+  group: pantau-berita
+  cancel-in-progress: false
+
+jobs:
+  pantau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ambil berita baru dari Google News
+        id: berita
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/pantau-berita.mjs
+
+      - name: Claude menilai berita
+        if: steps.berita.outputs.skip != 'true' && steps.berita.outputs.jumlah != '0'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Kamu pemantau berita untuk basabasitrip.id (open trip Labuan Bajo & Karimunjawa).
+            JANGAN menulis artikel dan JANGAN mengubah file apa pun selain .berita-ringkasan.md.
+
+            1. Baca CLAUDE.md (bagian "Tujuan artikel" dan "Aturan artikel kabar"), MEMORI-AGEN.md,
+               dan daftar folder di content/articles/ (artikel yang sudah ada).
+            2. Baca .berita.json: daftar berita baru (judul, sumber, link Google News, tanggal).
+               Kalau perlu, cari berita aslinya dengan WebSearch/WebFetch untuk memahami isinya.
+            3. Nilai tiap berita dari sudut pandang CALON TRAVELER domestik yang mau ke Labuan Bajo/Karimunjawa:
+               - Tinggi: mengubah rencana perjalanan (aturan, harga tiket, penutupan, cuaca/pelayaran,
+                 transportasi, event yang bisa didatangi).
+               - Sedang: menarik dan bisa jadi artikel, tapi tidak mendesak.
+               - Rendah: berita politik/ekonomi/promosi pemerintah, kriminal, atau tidak berguna untuk traveler.
+               Gabungkan berita yang membahas peristiwa sama jadi satu nomor.
+            4. Tulis .berita-ringkasan.md dalam bahasa Indonesia santai, urut dari relevansi tertinggi:
+
+               **Rekomendasi:** satu kalimat, nomor mana yang paling layak dijadikan artikel (atau "tidak ada").
+
+               ### 1. <judul> — <sumber>, <tanggal>
+               **Relevansi:** Tinggi/Sedang/Rendah · **Kategori:** kabar/tips/destinasi/budaya
+               **Kenapa:** satu kalimat.
+               **Angle artikel:** satu kalimat (judul usulan). Kalau sebaiknya meng-update artikel yang
+               sudah ada (artikel hidup), sebutkan foldernya.
+               <link>
+
+               Untuk berita Rendah, cukup judul, sumber, link, dan alasan singkat.
+          claude_args: |
+            --model sonnet
+            --max-turns 40
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch,Bash(ls *)"
+
+      - name: Buat issue ringkasan
+        if: steps.berita.outputs.skip != 'true' && steps.berita.outputs.jumlah != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create berita --color 0e7490 --description "Ringkasan berita harian" 2>/dev/null || true
+          tgl=$(TZ=Asia/Jakarta date +%-d/%-m/%Y)
+          if [ -f .berita-ringkasan.md ]; then cp .berita-ringkasan.md /tmp/body.md; else
+            echo "Claude tidak menulis ringkasan. Daftar mentah:" > /tmp/body.md
+            node -e "for (const b of require('./.berita.json')) console.log('- ' + b.judul + ' (' + b.sumber + ') ' + b.link)" >> /tmp/body.md
+          fi
+          cat >> /tmp/body.md <<'MD'
+
+          ---
+          **Mau dijadikan artikel?** Balas di issue ini, contoh: `@claude tulis no. 1`
+          (boleh tambah arahan, misalnya `@claude tulis no. 1, fokus tips aman sailing pas musim hujan`).
+          Claude akan menulis versi ID & EN sesuai CLAUDE.md lalu membuka PR untuk kamu review.
+          Kalau tidak ada yang menarik, tutup saja issue ini.
+          MD
+          gh issue create --title "Berita Labuan Bajo & Karimunjawa — $tgl" --label berita --assignee wafiq8 --body-file /tmp/body.md
