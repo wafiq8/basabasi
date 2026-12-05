@@ -43,6 +43,7 @@ const STAT_TOKENS: [string, (lang: Lang) => string][] = [
   ["{{STATS_TRIPS}}", () => STATS.trips],
   ["{{STATS_RATING}}", () => STATS.rating],
   ["{{STATS_REVIEWS}}", () => String(STATS.reviews)],
+  ["{{STATS_MAPS_URL}}", () => STATS.mapsUrl],
   ["{{STATS_SINCE}}", () => String(STATS.since)],
   ["{{STATS_ISLANDS}}", () => String(STATS.islands)],
   ["{{STATS_SPECIES}}", () => String(STATS.species)],
