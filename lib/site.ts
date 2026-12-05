@@ -31,7 +31,6 @@ export const STATS = {
   trips: "300+",
   rating: "5.0",
   reviews: 61,
-  mapsUrl: "https://maps.app.goo.gl/hY12KM1oVgxXQEVr7", // profil Google Maps (rating & ulasan)
   since: 2019,
   islands: 27,
   species: 353,
