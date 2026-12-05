@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="theme-color" content="#0e7490">
+  <meta name="theme-color" content="#E8652A">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══ SEO: TITLE & META ═══ -->
@@ -333,7 +333,7 @@
   grid-template-rows: 300px 220px 220px;
   gap: 14px;
 }
-.dest-card { position: relative; border-radius: 6px; overflow: hidden; cursor: pointer; }
+.dest-card { position: relative; border-radius: 4px; overflow: hidden; cursor: pointer; }
 .dest-card:nth-child(1) { grid-row: span 2; }
 .dest-card:nth-child(5) { grid-column: 2 / span 2; grid-row: 2 / span 2; }
 .dest-card-img { width: 100%; height: 100%; overflow: hidden; }
@@ -611,10 +611,7 @@
     grid-template-columns: unset;
     grid-template-rows: unset;
   }
-  .dest-card {
-    position: relative; overflow: hidden; border-radius: 10px; flex-shrink: 0;
-    grid-column: unset !important; grid-row: unset !important;
-  }
+  .dest-card { position: relative; overflow: hidden; border-radius: 4px; flex-shrink: 0; grid-column: unset !important; grid-row: unset !important; }
   .dest-card-img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .dest-card-img img { width: 100%; height: 100%; object-fit: cover; }
   .dest-card-label { padding: 14px 12px 12px; }
@@ -698,6 +695,22 @@
 .faq-note { max-width: 860px; margin: 28px auto 0; font-size: 13.5px; color: var(--light); line-height: 1.6; text-align: left; }
 @media (max-width: 640px) { .fact-row { flex-direction: column; gap: 2px; } .fact-row dt { flex: none; } }
 
+
+/* Fase 2: ikon SVG pengganti emoji — trust bar */
+.trust-icon-wrap{color:var(--orange)}
+.trust-icon-wrap svg{width:22px;height:22px;display:block}
+
+/* Fase 2: ikon SVG pengganti emoji — kartu nilai */
+.val-icon{color:var(--orange)}
+.val-icon svg{width:32px;height:32px;display:block}
+
+/* Fase 2: ikon SVG pengganti emoji — pill promo */
+.promo-pill .ppfire{display:flex;color:var(--orange-light)}
+.promo-pill .ppfire svg{width:15px;height:15px;display:block}
+
+/* Fase 2: ikon SVG pengganti emoji — fakta special trip */
+.special-facts span{display:inline-flex;align-items:center;gap:4px}
+.special-facts svg{width:14px;height:14px;flex-shrink:0}
 </style>
   <script type="application/ld+json">
   {
@@ -750,15 +763,15 @@
 <section class="trust-section">
   <div class="trust-inner">
     <div class="trust-item">
-      <div class="trust-icon-wrap">🌍</div>
+      <div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
       <div><h3>{{STATS_TRAVELERS}}</h3><p>Travelers Joined</p></div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon-wrap">⛵</div>
+      <div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v16"/><path d="M12 4.5 6 16h6V4.5z"/><path d="M13.5 7 19 16h-5.5V7z"/><path d="M3 19h18l-2 3H5l-2-3z"/></svg></div>
       <div><h3>{{STATS_TRIPS}}</h3><p>Trips Departed</p></div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon-wrap">⭐</div>
+      <div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="#f4a623" aria-hidden="true"><path d="M12 2.6l2.83 6.05 6.57.72-4.9 4.55 1.28 6.5L12 17.3l-5.78 3.12 1.28-6.5-4.9-4.55 6.57-.72z"/></svg></div>
       <div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Google Rating ({{STATS_REVIEWS}} reviews)</p></div>
     </div>
   </div>
@@ -1035,7 +1048,7 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Beautiful Flores mountain scenery</li>
         </ul>
         <div class="special-footer">
-          <div class="special-facts"><span>📍 Labuan Bajo</span><span>⏱ 4–5 hour drive</span><span>⛰ 2–3 hour trek</span></div>
+          <div class="special-facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Labuan Bajo</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4–5 hour drive</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 8 6l4 8 3-5 5 11H2z"/></svg> 2–3 hour trek</span></div>
           <a href="https://wa.me/62895634157789?text=Hi%2C%20I%27m%20interested%20in%20the%20Waerebo%20Special%20Trip.%20Could%20I%20get%20the%20itinerary%20details%20and%20trip%20schedule%3F" class="special-btn" target="_blank">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -1057,7 +1070,7 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>A quiet island atmosphere, away from the crowds</li>
         </ul>
         <div class="special-footer">
-          <div class="special-facts"><span>📍 Labuan Bajo</span><span>🚤 Boat Transfer</span><span>⏱ Day Trip</span></div>
+          <div class="special-facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Labuan Bajo</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18l-2.5 4h-13L3 16z"/><path d="M8 16l2-5h5l2 5"/></svg> Boat Transfer</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Day Trip</span></div>
           <a href="https://wa.me/62895634157789?text=Hi%2C%20I%27m%20interested%20in%20the%20Nuca%20Molas%20Special%20Trip.%20Could%20I%20get%20the%20itinerary%20details%20and%20trip%20schedule%3F" class="special-btn" target="_blank">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -1134,9 +1147,9 @@
     <p>We're not just a travel agency. Basa Basi Trip is a team from Flores that has grown alongside this destination — knowing every best spot, building relationships with the local community, and committed to delivering authentic and responsible experiences.</p>
     <p>Every trip we run is real proof of our commitment to traveler satisfaction and the preservation of Komodo's nature.</p>
     <div class="tentang-values">
-      <div class="val-card"><div class="val-icon">🛡️</div><h3>Safe &amp; Trusted</h3><p>All our trips meet the official safety standards and procedures of Komodo National Park.</p></div>
-      <div class="val-card"><div class="val-icon">🌿</div><h3>Responsible</h3><p>We protect Komodo's nature by not harming the ecosystem and by supporting the local community.</p></div>
-      <div class="val-card"><div class="val-icon">❤️</div><h3>Attentive</h3><p>Our team makes sure every traveler feels comfortable, safe, and gets the best experience.</p></div>
+      <div class="val-card"><div class="val-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Safe &amp; Trusted</h3><p>All our trips meet the official safety standards and procedures of Komodo National Park.</p></div>
+      <div class="val-card"><div class="val-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><h3>Responsible</h3><p>We protect Komodo's nature by not harming the ecosystem and by supporting the local community.</p></div>
+      <div class="val-card"><div class="val-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>Attentive</h3><p>Our team makes sure every traveler feels comfortable, safe, and gets the best experience.</p></div>
     </div>
   </div>
 </section>
@@ -1221,7 +1234,7 @@ if ('IntersectionObserver' in window) {
 <!-- PONDASI BERSAMA -->
 <script src="/script.js" defer></script>
 <!-- ═══ PILL PROMO (floating) ═══ -->
-<button class="promo-pill" id="promoPill" aria-label="See promo"><span class="ppdot"></span><span class="ppfire">🔥</span>   <span class="ppt"><b>Today's Promo</b><span class="ppcd" id="ppCd">--</span></span></button>
+<button class="promo-pill" id="promoPill" aria-label="See promo"><span class="ppdot"></span><span class="ppfire"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/></svg></span>   <span class="ppt"><b>Today's Promo</b><span class="ppcd" id="ppCd">--</span></span></button>
 <div class="promo-card" id="promoCard" role="dialog" aria-label="Promo">
   <div class="pc-top">
     <span class="pc-eyebrow"><span class="ppdot" style="animation:none"></span> Limited Offer</span>
@@ -1292,3 +1305,4 @@ if ('IntersectionObserver' in window) {
 </script>
 </body>
 </html>
+

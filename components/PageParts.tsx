@@ -39,7 +39,7 @@ export function HtmlShell({ lang, children }: { lang: Lang; children: React.Reac
   return (
     <html lang={lang}>
       <head>
-        <meta name="theme-color" content="#0e7490" />
+        <meta name="theme-color" content="#E8652A" />
         <link rel="icon" type="image/png" href="/images/favicon.png?v=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -88,3 +88,4 @@ export function LegacyView({
     </>
   );
 }
+

@@ -33,7 +33,7 @@ Jadi: `#F19901` / `#3EB5EF` adalah warna **file logo**, bukan token situs. Janga
 | `--ink` | `#2b2b2b` | Teks isi artikel (`article.css`) |
 | WA green | `#25D366` (hover `#1eb959`) | Semua tombol/ikon WhatsApp |
 | Emas bintang | `#f4a623` | Bintang testimoni (`.testi-stars`) |
-| `theme-color` | `#0e7490` | Warna chrome browser (`PageParts.tsx`) — bukan warna brand |
+| `theme-color` | `#E8652A` | Warna chrome browser — token brand oranye (disamakan Fase 2 dari `#0e7490`) |
 | Netral garis | `#eee`, `#e8e4de`, `#f0f0f0`, `#ece6df`, `#f3efe9` | Border & pemisah (nada hangat, bukan abu dingin) |
 | Tint oranye | `#fff4ee`, `#fff7f2`, `#fdf4ee` | Latar lembut: callout, FAQ terbuka, checklist |
 
@@ -67,7 +67,7 @@ Khusus: **Outfit tidak punya italic** — `<em>` di judul dibuat tegak (`font-st
 
 ### Radius
 
-Tombol 3px · tombol CTA artikel 6px · kartu paket Bajo 4px (lihat drift di bawah) · kartu testimoni 4px · kartu destinasi Bajo 6px · figure/callout/kotak 12px · keybox/kartu terkait 14px · CTA artikel 16px · badge paket & pill bahasa 20px · pill promo 40px · semua elemen bundar (tombol WA, avatar, sosial) 50%.
+Tombol 3px · tombol CTA artikel 6px · kartu paket 4px · kartu testimoni 4px · kartu destinasi 4px · kartu destinasi beranda 4px · figure/callout/kotak 12px · keybox/kartu terkait 14px · CTA artikel 16px · badge paket & pill bahasa 20px · pill promo 40px · semua elemen bundar (tombol WA, avatar, sosial) 50%.
 
 ### Shadow
 
@@ -109,14 +109,14 @@ Shell: **1024px, 640px** · artikel: **900px, 560px** · halaman uang: **1024px,
 - Eyebrow 11.5px/600/`0.14em` uppercase oranye-terang; H1 ikut aturan hero di atas; subtitle putih; `.hero-actions` (gap 14px, wrap): primer "Booking Trip Sekarang" (langsung `wa.me` + pesan paket) + sekunder "Lihat Paket Trip".
 - **Strip harga hero** (`.hero-price`, `style.css`): `margin-top: 22px`, `clamp(15px, 1.7vw, 17px)`, 700, putih — contoh: "One Day 1,35JT · 2D1N 2,75JT · 3D2N 2,8JT" (Bajo), "Mulai 850K · Labuan Bajo 1,35JT · Karimunjawa 850K" (home).
 - Indikator scroll: kanan bawah, 11px/500/`0.1em` uppercase putih 50%, disembunyikan di mobile.
-- **Pill promo** (`.promo-pill`): fixed kiri bawah (`left: 24px; bottom: 24px`, mobile tengah bawah), `z-index: 1200`, latar gelap, teks putih, radius 40px, `padding: 11px 16px 11px 14px`, bayangan gelap — isi saat ini "🔥 Promo Hari Ini" (lihat catatan emoji di bawah).
+- **Pill promo** (`.promo-pill`): fixed kiri bawah (`left: 24px; bottom: 24px`, mobile tengah bawah), `z-index: 1200`, latar gelap, teks putih, radius 40px, `padding: 11px 16px 11px 14px`, bayangan gelap — isi saat ini "Promo Hari Ini" dengan ikon api SVG (Fase 2).
 
 ### Kartu paket (`.paket-grid` / `.paket-card`)
 
 - Grid maks 1100px, 3 kolom, gap 28px; kartu `padding: 36px 32px`, transisi bayangan/transform `0.3s`.
 - `.paket-card.featured`: border oranye + bayangan oranye `0 8px 40px rgba(232,101,42,.12)`; `.paket-badge` ("Favorit Traveler"): absolut `top: -14px` tengah, oranye, putih, 11px/700/`0.08em` uppercase, `padding: 5px 16px`, radius 20px.
 - Harga: `.pc-now` (Outfit 30px/800 oranye-terang) + `.pc-old` (13px `#8a8278`, coret).
-- ⚠️ **Drift yang sudah ada (jangan disamakan diam-diam — masuk daftar Fase 2):** kartu Bajo putih polos `border: 1px solid #eee`, radius **4px**; kartu Karimunjawa gradien oranye `160deg rgba(232,101,42,0.07 → 0.02)`, `border: 1px solid rgba(232,101,42,0.18)`, radius **14px**. Kartu destinasi juga beda: Bajo radius 6px, Karimunjawa 10px.
+- ✅ **Drift kartu — SELESAI di Fase 2 (PR design-fase2-rapikan):** kartu Karimunjawa disamakan ke pilot Editorial Hangat (putih polos `#fff`, `border: 1px solid #eee`, radius **4px**; gradien oranye + radius 14px dihapus, termasuk override foto 14px). Kartu destinasi disamakan ke **4px** (dulu Bajo 6px, Karimunjawa 10px — dua aturan `.dest-card` yang saling menimpa); kartu destinasi beranda (`.dest-card-link`) dari 16px ke **4px**.
 
 ### Tabel fakta (`.fact-table`)
 
@@ -173,7 +173,7 @@ Perhatikan: kedua halaman uang **tidak punya urutan section yang sama** (Bajo pu
 Diadaptasi dari pola UUPM + Impeccable, disesuaikan ke situs ini:
 
 - **Tanpa gradien ungu/pink AI** — gradien yang dipakai hanya gelap (`#1a1a1a → #0e0e0e`, footer/CTA) dan hitam transparan (overlay hero).
-- **Tanpa emoji sebagai ikon — pakai SVG** (`components/icons.tsx`). ⚠️ Dua pelanggaran yang sudah ada di situs live: **⭐ di badge "Favorit Traveler"** dan **🔥 di pill "Promo Hari Ini"** — keduanya masuk daftar perbaikan Fase 2 (ganti SVG), bukan dibiarkan jadi preseden.
+- **Tanpa emoji sebagai ikon — pakai SVG** (`components/icons.tsx`). ✅ Pelanggaran lama sudah diperbaiki di Fase 2: ⭐ badge "Favorit Traveler" sudah SVG sejak PR #33/#35; 🔥 pill "Promo Hari Ini" diganti SVG api; ikon trust (🌍⛵⭐ / 🏝️🐠⭐), kartu nilai (🛡️🌿❤️), dan fakta special trip (📍⏱⛰🚤) diganti SVG di PR design-fase2-rapikan. Yang sengaja dibiarkan: ★ teks di `.testi-stars` (glif teks, bukan emoji — token emas `#f4a623`), emoji avatar testimoni, dan emoji di isi teks kartu Karimunjawa.
 - **Tanpa warna neon terang** dan tanpa animasi kasar; transisi maks `0.35s`, easing `ease`/`ease-out`, kecuali `heroZoom` 12s yang memang lambat.
 - **Tanpa warna di luar token** — jangan menambah hex baru tanpa menambahkannya ke tabel token di atas. Khusus: jangan memakai `#F19901`/`#3EB5EF` (warna file logo) sebagai warna UI.
 - **Satu CTA primer per tampilan** — jangan menumpuk dua tombol oranye berdampingan.
@@ -233,10 +233,11 @@ Diadaptasi dari checklist UUPM v2.0 + aturan di atas. Centang sebelum minta revi
 
 Ditemukan sambil menulis dokumen ini; dicatat supaya tidak hilang, diperbaiki lewat PR kecil di Fase 2/3:
 
-1. Kartu paket tidak konsisten: Bajo putih polos radius 4px vs Karimunjawa gradien oranye radius 14px. Kartu destinasi: Bajo 6px vs Karimunjawa 10px.
+1. ~~Kartu paket tidak konsisten: Bajo putih polos radius 4px vs Karimunjawa gradien oranye radius 14px. Kartu destinasi: Bajo 6px vs Karimunjawa 10px.~~ — **SELESAI di Fase 2 (PR design-fase2-rapikan)**: semua kartu 4px, kartu Kari ikut pilot (putih/#eee).
 2. Urutan section kedua halaman uang berbeda (Bajo: Biaya & Tiket + Special Trip; Karimunjawa: Rute Perjalanan).
-3. Emoji sebagai ikon: ⭐ badge "Favorit Traveler", 🔥 pill "Promo Hari Ini" — ganti SVG.
-4. `theme-color: #0e7490` (teal) di `PageParts.tsx` tidak berhubungan dengan token brand mana pun — cek maksudnya.
+3. ~~Emoji sebagai ikon: ⭐ badge "Favorit Traveler", 🔥 pill "Promo Hari Ini" — ganti SVG.~~ — **SELESAI di Fase 2 (PR design-fase2-rapikan)**: ⭐ badge sudah SVG sejak PR #33/#35; 🔥 pill + ikon trust/nilai/special-facts diganti SVG.
+4. ~~`theme-color: #0e7490` (teal) di `PageParts.tsx` tidak berhubungan dengan token brand mana pun — cek maksudnya.~~ — **SELESAI di Fase 2 (PR design-fase2-rapikan)**: semua `theme-color` disamakan ke token brand `#E8652A` (meta di semua halaman HTML + `PageParts.tsx` + `site.webmanifest`).
 5. Angka klaim (`STATS` di `lib/site.ts`) belum terverifikasi kebenarannya oleh pemilik.
 6. Tombol hero home masih ke Linktree (keputusan pemilik menggantung — lihat `PRODUCT.md`).
 7. Kanawa ada di kartu paket 3D2N tapi tidak di timeline itinerary.
+

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="theme-color" content="#0e7490">
+  <meta name="theme-color" content="#E8652A">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open Trip Karimunjawa 2026 | Island Hopping — Basa Basi Trip</title>
   <meta name="description" content="Open Trip Karimunjawa mulai IDR 850K. Island hopping 27 pulau, foto bareng hiu di penangkaran, snorkeling jernih, sunset kece. Booking via WhatsApp!">
@@ -197,7 +197,7 @@ ul { list-style: none; }
 /* ══ DESTINATIONS GRID — sama persis dengan index.html ══ */
 .destinasi-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; max-width: 1200px; margin-left: auto; margin-right: auto; }
 .dest-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 215px); gap: 14px; }
-.dest-card { position: relative; border-radius: 6px; overflow: hidden; cursor: pointer; }
+.dest-card { position: relative; border-radius: 4px; overflow: hidden; cursor: pointer; }
 .dest-card:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
 .dest-card:nth-child(2) { grid-column: 2 / span 2; grid-row: 1; }
 .dest-card:nth-child(3) { grid-column: 4; grid-row: 1; }
@@ -240,9 +240,9 @@ ul { list-style: none; }
 .rute-tip svg { flex-shrink:0; stroke:var(--orange); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; margin-top:1px; }
 /* ══ PAKET (Opsi A — oranye transparan) ══ */
 .paket-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
-.paket-card { background: linear-gradient(160deg, rgba(232,101,42,0.07), rgba(232,101,42,0.02)); border:1px solid rgba(232,101,42,0.18); border-radius:14px; padding:36px 32px; position:relative; transition:box-shadow .3s, transform .3s, border-color .3s, background .3s; }
-.paket-card:hover { background: linear-gradient(160deg, rgba(232,101,42,0.13), rgba(232,101,42,0.04)); border-color:var(--orange); box-shadow:0 16px 46px rgba(232,101,42,0.16); transform:translateY(-5px); }
-.paket-card.featured { border:2px solid var(--orange); background: linear-gradient(160deg, rgba(232,101,42,0.13), rgba(232,101,42,0.04)); box-shadow:0 10px 46px rgba(232,101,42,0.18); }
+.paket-card { background: var(--white); border: 1px solid #eee; border-radius: 4px; padding: 36px 32px; position: relative; transition: box-shadow 0.3s, transform 0.3s; }
+.paket-card:hover { box-shadow: 0 12px 48px rgba(0,0,0,0.09); transform: translateY(-4px); }
+.paket-card.featured { border-color: var(--orange); box-shadow: 0 8px 40px rgba(232,101,42,0.12); }
 .paket-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--orange); color:#fff; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:5px 16px; border-radius:20px; white-space:nowrap; }
 .paket-card h3 { font-family:var(--display); font-size:22px; font-weight:700; color:var(--dark); margin-bottom:8px; }
 .paket-price { font-size:13px; color:var(--mid); margin-bottom:6px; }
@@ -280,7 +280,6 @@ ul { list-style: none; }
 
 
   /* Kartu Karimunjawa radius 14px (Bajo 4px) — foto mengikuti sudut kartu */
-  .pkg-card--editorial .pkg-ed-photo img { border-radius: 14px 14px 0 0; }
 
 
 
@@ -397,7 +396,7 @@ ul { list-style: none; }
   .cta-section { padding: 72px 5%; }
   /* Dest grid mobile — 8 card sesuai rasio */
   .dest-grid { display: flex !important; flex-wrap: wrap; gap: 0; max-width: 100%; grid-template-columns: unset; grid-template-rows: unset; }
-  .dest-card { position: relative; overflow: hidden; border-radius: 10px; flex-shrink: 0; grid-column: unset !important; grid-row: unset !important; margin-bottom: 8px; }
+  .dest-card { position: relative; overflow: hidden; border-radius: 4px; flex-shrink: 0; grid-column: unset !important; grid-row: unset !important; margin-bottom: 8px; }
   .dest-card-img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .dest-card-img img { width: 100%; height: 100%; object-fit: cover; }
   .dest-card-label { padding: 14px 12px 12px; }
@@ -480,6 +479,18 @@ ul { list-style: none; }
 .faq-note { max-width: 860px; margin: 28px auto 0; font-size: 13.5px; color: var(--light); line-height: 1.6; text-align: left; }
 @media (max-width: 640px) { .fact-row { flex-direction: column; gap: 2px; } .fact-row dt { flex: none; } }
 
+
+/* Fase 2: ikon SVG pengganti emoji — trust bar */
+.trust-icon-wrap{color:var(--orange)}
+.trust-icon-wrap svg{width:22px;height:22px;display:block}
+
+/* Fase 2: ikon SVG pengganti emoji — kartu nilai */
+.val-icon{color:var(--orange)}
+.val-icon svg{width:32px;height:32px;display:block}
+
+/* Fase 2: ikon SVG pengganti emoji — pill promo */
+.promo-pill .ppfire{display:flex;color:var(--orange-light)}
+.promo-pill .ppfire svg{width:15px;height:15px;display:block}
 </style>
   <script type="application/ld+json">
   {
@@ -544,15 +555,15 @@ ul { list-style: none; }
 <section class="trust-section">
   <div class="trust-inner">
     <div class="trust-item">
-      <div class="trust-icon-wrap">🏝️</div>
+      <div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9"/><path d="M12 13C9.5 10.5 6.5 10.5 4.5 12.5"/><path d="M12 13c2.5-2.5 5.5-2.5 7.5-.5"/><path d="M12 13c-.5-2.5-1.5-4.5-3.5-5.5"/><path d="M12 13c.5-2.5 1.5-4.5 3.5-5.5"/><path d="M4 22c2.5-1.2 13.5-1.2 16 0"/></svg></div>
       <div><h3>{{STATS_ISLANDS}}</h3><p>Pulau untuk Dijelajahi</p></div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon-wrap">🐠</div>
+      <div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.5-3.5 6.5-3.5 10.5 0-4 3.5-8 3.5-10.5 0z"/><path d="M13.5 12 19 8.5v7L13.5 12z"/><circle cx="7" cy="11" r=".6" fill="currentColor" stroke="none"/></svg></div>
       <div><h3>{{STATS_SPECIES}}</h3><p>Spesies Ikan Karang</p></div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon-wrap">⭐</div>
+      <div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="#f4a623" aria-hidden="true"><path d="M12 2.6l2.83 6.05 6.57.72-4.9 4.55 1.28 6.5L12 17.3l-5.78 3.12 1.28-6.5-4.9-4.55 6.57-.72z"/></svg></div>
       <div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Rating Google ({{STATS_REVIEWS}} ulasan)</p></div>
     </div>
   </div>
@@ -924,17 +935,17 @@ ul { list-style: none; }
     </p>
     <div class="tentang-values">
       <div class="val-card">
-        <div class="val-icon">🛡️</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <h3>Aman & Terpercaya</h3>
         <p>Guide bersertifikat HPI, peralatan standar keamanan, dan mengikuti prosedur resmi kawasan wisata.</p>
       </div>
       <div class="val-card">
-        <div class="val-icon">🌿</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
         <h3>Responsible Travel</h3>
         <p>Kami jaga ekosistem laut Karimunjawa — nggak sentuh terumbu karang, nggak ganggu satwa liar.</p>
       </div>
       <div class="val-card">
-        <div class="val-icon">❤️</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
         <h3>Personal & Genuine</h3>
         <p>Tim kami memastikan setiap traveler merasa nyaman, diperhatikan, dan pulang dengan cerita terbaik.</p>
       </div>
@@ -1022,7 +1033,7 @@ if ('IntersectionObserver' in window) {
 <script src="/script.js" defer></script>
 <!-- ═══ PILL PROMO (floating) ═══ -->
 <button class="promo-pill" id="promoPill" aria-label="Lihat promo">
-  <span class="ppdot"></span><span class="ppfire">🔥</span>
+  <span class="ppdot"></span><span class="ppfire"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/></svg></span>
   <span class="ppt"><b>Promo Hari Ini</b><span class="ppcd" id="ppCd">--</span></span>
 </button>
 <div class="promo-card" id="promoCard" role="dialog" aria-label="Promo">
@@ -1098,4 +1109,5 @@ if ('IntersectionObserver' in window) {
 </script>
 </body>
 </html>
+
 

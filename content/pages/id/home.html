@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="theme-color" content="#0e7490">
+  <meta name="theme-color" content="#E8652A">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Basa Basi Trip — Open Trip Labuan Bajo & Karimunjawa</title>
   <meta name="description" content="Open trip bahari terbaik di Indonesia. Labuan Bajo sailing Komodo & Karimunjawa island hopping. {{STATS_TRAVELERS}} traveler puas, mulai IDR 850K. Booking via WhatsApp!">
@@ -94,7 +94,7 @@
 .destinasi-section { background: var(--bg); }
 .destinasi-header { max-width: 1100px; margin: 0 auto 44px; }
 .dest-carousel { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.dest-card-link { display: block; border-radius: 16px; overflow: hidden; position: relative; aspect-ratio: 3/4; cursor: pointer; text-decoration: none; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s; }
+.dest-card-link { display: block; border-radius: 4px; overflow: hidden; position: relative; aspect-ratio: 3/4; cursor: pointer; text-decoration: none; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s; }
 .dest-card-link:hover { transform: translateY(-6px); box-shadow: 0 20px 56px rgba(0,0,0,0.18); }
 .dest-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); }
 .dest-card-link:hover .dest-card-bg { transform: scale(1.04); }
@@ -199,6 +199,10 @@
 .gl-cta{position:absolute;left:22px;right:22px;bottom:20px;z-index:6;display:flex;justify-content:center}
 .gl-cta a{background:var(--orange);color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.4);text-decoration:none}
 @media(prefers-reduced-motion:reduce){.galeri-ring,.gl-stage *{transition:none!important}}
+
+/* Fase 2: ikon SVG pengganti emoji — trust bar */
+.trust-icon-wrap{color:var(--orange)}
+.trust-icon-wrap svg{width:22px;height:22px;display:block}
 </style>
   <script type="application/ld+json">
   {
@@ -256,9 +260,9 @@
 <!-- ═══ TRUST ═══ -->
 <section class="trust-section">
   <div class="trust-inner">
-    <div class="trust-item"><div class="trust-icon-wrap">🌍</div><div><h3>{{STATS_TRAVELERS}}</h3><p>Traveler Bergabung</p></div></div>
-    <div class="trust-item"><div class="trust-icon-wrap">⛵</div><div><h3>{{STATS_TRIPS}}</h3><p>Trip Berangkat</p></div></div>
-    <div class="trust-item"><div class="trust-icon-wrap">⭐</div><div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Rating Google ({{STATS_REVIEWS}} ulasan)</p></div></div>
+    <div class="trust-item"><div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div><h3>{{STATS_TRAVELERS}}</h3><p>Traveler Bergabung</p></div></div>
+    <div class="trust-item"><div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v16"/><path d="M12 4.5 6 16h6V4.5z"/><path d="M13.5 7 19 16h-5.5V7z"/><path d="M3 19h18l-2 3H5l-2-3z"/></svg></div><div><h3>{{STATS_TRIPS}}</h3><p>Trip Berangkat</p></div></div>
+    <div class="trust-item"><div class="trust-icon-wrap"><svg viewBox="0 0 24 24" fill="#f4a623" aria-hidden="true"><path d="M12 2.6l2.83 6.05 6.57.72-4.9 4.55 1.28 6.5L12 17.3l-5.78 3.12 1.28-6.5-4.9-4.55 6.57-.72z"/></svg></div><div><h3>{{STATS_RATING}} / {{STATS_RATING}}</h3><p>Rating Google ({{STATS_REVIEWS}} ulasan)</p></div></div>
   </div>
 </section>
 
@@ -552,3 +556,4 @@
 </script>
 </body>
 </html>
+
