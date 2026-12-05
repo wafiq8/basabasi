@@ -71,3 +71,63 @@ export const BulbIcon = () => (
 export const CheckIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
 );
+
+/* Ikon Fase 2 (Design Fase 2, PR design-fase2-rapikan) — pengganti emoji di
+   halaman uang legacy. Path yang sama dipakai inline di content/pages/*.html
+   (halaman statis tidak bisa impor komponen ini). StarIcon/FlameIcon pakai
+   fill="currentColor"; di halaman, bintang trust memakai emas #f4a623. */
+const strokeProps = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+export const GlobeIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+);
+
+export const SailboatIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M12 3v16"/><path d="M12 4.5 6 16h6V4.5z"/><path d="M13.5 7 19 16h-5.5V7z"/><path d="M3 19h18l-2 3H5l-2-3z"/></svg>
+);
+
+export const StarIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.83 6.05 6.57.72-4.9 4.55 1.28 6.5L12 17.3l-5.78 3.12 1.28-6.5-4.9-4.55 6.57-.72z"/></svg>
+);
+
+export const PalmIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M12 22v-9"/><path d="M12 13C9.5 10.5 6.5 10.5 4.5 12.5"/><path d="M12 13c2.5-2.5 5.5-2.5 7.5-.5"/><path d="M12 13c-.5-2.5-1.5-4.5-3.5-5.5"/><path d="M12 13c.5-2.5 1.5-4.5 3.5-5.5"/><path d="M4 22c2.5-1.2 13.5-1.2 16 0"/></svg>
+);
+
+export const FishIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M3 12c2.5-3.5 6.5-3.5 10.5 0-4 3.5-8 3.5-10.5 0z"/><path d="M13.5 12 19 8.5v7L13.5 12z"/><circle cx="7" cy="11" r=".6" fill="currentColor" stroke="none"/></svg>
+);
+
+export const ShieldIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+);
+
+export const LeafIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+);
+
+export const HeartIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+);
+
+export const FlameIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/></svg>
+);
+
+export const ClockIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+);
+
+export const MountainIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M2 20 8 6l4 8 3-5 5 11H2z"/></svg>
+);
+
+export const BoatIcon = () => (
+  <svg viewBox="0 0 24 24" {...strokeProps}><path d="M3 16h18l-2.5 4h-13L3 16z"/><path d="M8 16l2-5h5l2 5"/></svg>
+);
