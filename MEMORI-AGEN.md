@@ -75,6 +75,19 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - 4 Des 2026 — Artikel hidup baru: `labuan-bajo-musim-hujan` (kabar) = cuaca, maklumat KSOP, dan
   penutupan pelayaran Labuan Bajo. Berita KSOP/BMKG/penutupan Komodo-Padar berikutnya → UPDATE artikel
   ini (timeline, `updated`, `validUntil`, `sources`), jangan bikin artikel baru.
+- 5 Des 2026 — Artikel `diskon-tiket-labuan-bajo-nataru` (kabar, validUntil 2027-01-10) ditulis dari issue #40
+  no. 1. Ini artikel HIDUP untuk diskon/stimulus tiket pesawat & Pelni ke Labuan Bajo: diskon musim
+  libur berikutnya (Lebaran, libur sekolah, Nataru 2027/2028) → UPDATE artikel ini, jangan bikin baru.
+  (Artikel penipuan-trip-labuan-bajo dari issue #40 no. 5 ada di branch claude/issue-40-20261205-0420,
+  belum tentu sudah di-merge.)
+- 5 Des 2026 — CARA MELIHAT FOTO yang berhasil: WebFetch langsung ke URL gambar (upload.wikimedia.org,
+  pakai thumb 960px). WebFetch menyimpan file biner ke `tool-results/…jpg`, lalu buka file itu dengan
+  Read. Gambarnya terlihat. Pakai cara ini untuk memastikan isi foto, karena `curl` tetap diblokir.
+- 5 Des 2026 — Hindari foto dengan angka/teks besar yang bisa disalahpahami di artikel promo/diskon
+  (contoh: livery Wings Air "50" ditolak untuk artikel diskon, karena bisa terbaca "diskon 50%").
+- 5 Des 2026 — Link Google News di issue `berita` sering tidak bisa dibuka (halaman kosong). Kalau artikel
+  aslinya tidak ketemu, pakai sumber nasional yang setara dan sebutkan di PR.
+- 5 Des 2026 — `cek-artikel` menolak description > 160 karakter. Versi EN paling sering kepanjangan.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
