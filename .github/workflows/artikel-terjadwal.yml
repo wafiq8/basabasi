@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Run cadangan berhenti di sini kalau hari ini sudah ada PR artikel otomatis.
+  # Run cadangan berhenti di sini kalau 24 jam terakhir sudah ada PR artikel otomatis.
   cek:
     runs-on: ubuntu-latest
     outputs:
@@ -41,10 +41,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then exit 0; fi
-          today=$(TZ=Asia/Jakarta date +%F)
-          since=$(date -u -d "$today 00:00 +0700" +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d "24 hours ago" +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=30" --jq "[.[] | select(.head.ref | startswith(\"artikel/otomatis\")) | select(.created_at >= \"$since\")] | length")
-          echo "PR artikel otomatis hari ini: $n"
+          echo "PR artikel otomatis 24 jam terakhir: $n"
           if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
 
   tulis:
