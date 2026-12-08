@@ -3,6 +3,9 @@
    Dipakai kartu pop-up di hero beranda + halaman /cuaca/
    (/en/weather/). Data diambil langsung dari browser pengunjung
    tiap halaman dibuka — situs statis, tanpa server.
+   Halaman cuaca menampilkan kalender prakiraan 14 hari per
+   destinasi; tiap hari ada indikator kondisi laut gabungan
+   gelombang + angin + hujan (lihat seaStatus).
    Kalau fetch gagal: kartu hero disembunyikan, halaman cuaca
    menampilkan pesan "data tidak tersedia". Tidak mengganggu JS lain.
    ============================================================ */
@@ -51,13 +54,47 @@
     return { icon: ICONS.cloud, label: L.cloud };
   }
 
-  /* Kategori tinggi gelombang BMKG. */
-  function waveStatus(m) {
-    if (m == null || isNaN(m)) return null;
-    if (m < 0.5) return { key: "tenang", label: EN ? "calm" : "tenang" };
-    if (m < 1.25) return { key: "rendah", label: EN ? "low" : "rendah" };
-    if (m < 2.5) return { key: "sedang", label: EN ? "moderate" : "sedang" };
-    return { key: "tinggi", label: EN ? "high" : "tinggi" };
+  /* Indikator kondisi laut per hari — gabungan gelombang + angin + hujan.
+     Bahasa deskriptif, bukan janji aman berlayar. Aturan (keputusan pemilik):
+     - Gelombang tinggi (merah): gelombang maks > 1,25 m ATAU angin maks
+       > 40 km/jam ATAU kode cuaca 95–99 (badai petir).
+     - Laut tenang (hijau): gelombang maks < 0,5 m DAN angin maks < 20 km/jam
+       DAN peluang hujan < 50% DAN kode cuaca bukan 65/67/82 (hujan lebat).
+     - Berombak (kuning): selain itu.
+     Nilai null tidak memicu merah dan tidak memenuhi syarat hijau. */
+  function seaStatus(waveMax, windMax, rainProb, code) {
+    if (waveMax == null && windMax == null && code == null) return null;
+    var labels = EN
+      ? { tenang: "Calm sea", berombak: "Choppy", tinggi: "High waves" }
+      : { tenang: "Laut tenang", berombak: "Berombak", tinggi: "Gelombang tinggi" };
+    if (
+      (waveMax != null && waveMax > 1.25) ||
+      (windMax != null && windMax > 40) ||
+      (code != null && code >= 95 && code <= 99)
+    ) {
+      return { key: "tinggi", label: labels.tinggi };
+    }
+    if (
+      waveMax != null && waveMax < 0.5 &&
+      windMax != null && windMax < 20 &&
+      rainProb != null && rainProb < 50 &&
+      code !== 65 && code !== 67 && code !== 82
+    ) {
+      return { key: "tenang", label: labels.tenang };
+    }
+    return { key: "berombak", label: labels.berombak };
+  }
+
+  /* Status hari ini dari nilai harian indeks 0 (dipakai hero + "Status laut"). */
+  function todayStatus(data) {
+    var daily = data.forecast.daily || {};
+    var mDaily = data.marine.daily || {};
+    return seaStatus(
+      mDaily.wave_height_max ? mDaily.wave_height_max[0] : null,
+      daily.wind_speed_10m_max ? daily.wind_speed_10m_max[0] : null,
+      daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : null,
+      daily.weather_code ? daily.weather_code[0] : null
+    );
   }
 
   function fmtWave(m) {
@@ -90,7 +127,7 @@
 
   function loadDest(key) {
     var d = DESTS[key];
-    var q = "latitude=" + d.lat + "&longitude=" + d.lon + "&forecast_days=7&timezone=" + encodeURIComponent(d.tz);
+    var q = "latitude=" + d.lat + "&longitude=" + d.lon + "&forecast_days=14&timezone=" + encodeURIComponent(d.tz);
     var fc = fetchJson(
       "https://api.open-meteo.com/v1/forecast?" + q +
         "&current=temperature_2m,weather_code,wind_speed_10m" +
@@ -127,7 +164,7 @@
           var cur = data.forecast.current || {};
           var wave = data.marine.current ? data.marine.current.wave_height : null;
           var info = weatherInfo(cur.weather_code);
-          var st = waveStatus(wave);
+          var st = todayStatus(data);
           setHtml(row, ".cw-icon", info.icon);
           setText(row, ".cw-temp", fmtTemp(cur.temperature_2m));
           setText(row, ".cw-wave", fmtWave(wave) + " m");
@@ -153,15 +190,16 @@
   }
 
   /* ── Halaman /cuaca/ ── */
-  function dayLabel(iso) {
+  function calDayParts(iso) {
     var parts = iso.split("-");
     var date = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
-    return new Intl.DateTimeFormat(EN ? "en-GB" : "id-ID", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      timeZone: "UTC",
-    }).format(date);
+    var loc = EN ? "en-GB" : "id-ID";
+    return {
+      weekday: new Intl.DateTimeFormat(loc, { weekday: "short", timeZone: "UTC" }).format(date),
+      day: +parts[2],
+      month: new Intl.DateTimeFormat(loc, { month: "short", timeZone: "UTC" }).format(date),
+      full: new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(date),
+    };
   }
 
   function initPageSection(section) {
@@ -174,7 +212,7 @@
         var wave = data.marine.current ? data.marine.current.wave_height : null;
         var waveMaxToday = mDaily.wave_height_max ? mDaily.wave_height_max[0] : null;
         var info = weatherInfo(cur.weather_code);
-        var st = waveStatus(wave);
+        var st = todayStatus(data);
 
         setHtml(section, ".cw-now-icon", info.icon);
         setText(section, ".cw-now-label", info.label);
@@ -192,35 +230,43 @@
           stEl.className = "cw-now-status cw-status cw-" + st.key;
         }
 
-        var tbody = section.querySelector(".cw-days");
-        if (tbody && daily.time) {
+        var cal = section.querySelector(".cw-calendar");
+        if (cal && daily.time) {
           var html = "";
           for (var i = 0; i < daily.time.length; i++) {
             var di = weatherInfo(daily.weather_code[i]);
             var wmax = mDaily.wave_height_max ? mDaily.wave_height_max[i] : null;
-            var dst = waveStatus(wmax);
-            var rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
+            var dst = seaStatus(
+              wmax,
+              daily.wind_speed_10m_max ? daily.wind_speed_10m_max[i] : null,
+              daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null,
+              daily.weather_code[i]
+            );
+            var dp = calDayParts(daily.time[i]);
+            var todayTag = i === 0 ? '<span class="cw-cal-today-tag">' + (EN ? "Today" : "Hari ini") + "</span>" : "";
             html +=
-              "<tr>" +
-              '<td class="cw-day">' + dayLabel(daily.time[i]) + "</td>" +
-              '<td><span class="cw-icon">' + di.icon + '</span> <span class="cw-day-label">' + di.label + "</span></td>" +
-              "<td>" + fmtTemp(daily.temperature_2m_min[i]) + "–" + fmtTemp(daily.temperature_2m_max[i]) + "</td>" +
-              "<td>" + (rain == null ? "–" : Math.round(rain) + "%") + "</td>" +
-              "<td>" + fmtWave(wmax) + " m</td>" +
-              '<td>' + (dst ? '<span class="cw-status cw-' + dst.key + '">' + dst.label + "</span>" : "–") + "</td>" +
-              "</tr>";
+              '<div class="cw-cal-day' + (dst ? " cw-cal-" + dst.key : "") + (i === 0 ? " cw-cal-today" : "") +
+              '" role="listitem" title="' + dp.full + (dst ? " — " + dst.label : "") + '">' +
+              todayTag +
+              '<span class="cw-cal-weekday">' + dp.weekday + "</span>" +
+              '<span class="cw-cal-date">' + dp.day + " " + dp.month + "</span>" +
+              '<span class="cw-icon">' + di.icon + "</span>" +
+              '<span class="cw-cal-temp">' + fmtTemp(daily.temperature_2m_min[i]) + "–" + fmtTemp(daily.temperature_2m_max[i]) + "</span>" +
+              '<span class="cw-cal-wave">' + fmtWave(wmax) + " m</span>" +
+              (dst ? '<span class="cw-status cw-' + dst.key + '">' + dst.label + "</span>" : "") +
+              "</div>";
           }
-          tbody.innerHTML = html;
+          cal.innerHTML = html;
         }
-        var loading = section.querySelector(".cw-loading");
+        var loading = section.querySelector(".cuaca-loading");
         if (loading) loading.remove();
         var body = section.querySelector(".cw-body");
         if (body) body.hidden = false;
       })
       .catch(function () {
-        var loading = section.querySelector(".cw-loading");
+        var loading = section.querySelector(".cuaca-loading");
         if (loading) loading.remove();
-        var err = section.querySelector(".cw-error");
+        var err = section.querySelector(".cuaca-error");
         if (err) err.hidden = false;
       });
   }
