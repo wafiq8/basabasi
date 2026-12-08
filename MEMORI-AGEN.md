@@ -88,6 +88,16 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - 5 Des 2026 — Link Google News di issue `berita` sering tidak bisa dibuka (halaman kosong). Kalau artikel
   aslinya tidak ketemu, pakai sumber nasional yang setara dan sebutkan di PR.
 - 5 Des 2026 — `cek-artikel` menolak description > 160 karakter. Versi EN paling sering kepanjangan.
+- 8 Des 2026 — Issue #48: PENGECUALIAN dari pemilik untuk artikel `kuliner-karimunjawa`: 5 foto makanan
+  pihak ketiga (tradisikuliner.com, labirutour.com, indonesiakaya.com, ahlanindonesia.com) dipakai
+  dengan kredit sumber di bawah foto — jangan diganti foto lain. Ini keputusan khusus untuk issue itu;
+  aturan umum (Unsplash/Pexels/Commons saja) tetap berlaku untuk tugas lain kecuali pemilik bilang lain.
+- 8 Des 2026 — Di job @claude, menyimpan file biner ke `public/images/` TIDAK BISA: `curl`, `cp`, dan
+  `node -e` semuanya diblokir (allowedTools hanya `npm run cek-artikel`, `npm run build`, `ls *`);
+  file hasil WebFetch di `tool-results/` dianggap "sensitive" dan tidak bisa disalin. Kalau tugas minta
+  unduh foto ke repo: kerjakan MDX-nya, lalu minta pemilik upload file ke branch, ATAU minta pemilik
+  menambah `Bash(curl *)` di `--allowedTools` `claude.yml` (harus manual, App tidak bisa edit workflow).
+  Karena `cek-artikel` gagal (foto belum ada), step "Buka Pull Request" ikut tidak jalan.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
