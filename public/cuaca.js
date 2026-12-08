@@ -6,6 +6,9 @@
    Halaman cuaca menampilkan kalender prakiraan 14 hari per
    destinasi; tiap hari ada indikator kondisi laut gabungan
    gelombang + angin + hujan (lihat seaStatus).
+   Halaman cuaca juga punya blok "Prakiraan resmi BMKG" 3 hari
+   (initBmkgBlock): data dari /data/bmkg-cuaca.json hasil
+   scripts/ambil-bmkg.mjs, cadangan langsung dari API BMKG.
    Kalau fetch gagal: kartu hero disembunyikan, halaman cuaca
    menampilkan pesan "data tidak tersedia". Tidak mengganggu JS lain.
    ============================================================ */
@@ -271,9 +274,158 @@
       });
   }
 
+  /* ── Blok "Prakiraan resmi BMKG" (3 hari, per 3 jam) di halaman /cuaca/ ──
+     Sumber utama: /data/bmkg-cuaca.json, ditulis scripts/ambil-bmkg.mjs saat deploy
+     (terjadwal 2x sehari). Kalau file itu tidak ada / destinasinya kosong / datanya
+     basi (> 36 jam), coba ambil langsung dari API BMKG di browser. Kalau dua-duanya
+     gagal, blok tetap tersembunyi — bagian Open-Meteo tidak terpengaruh. */
+  var BMKG_API = "https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=";
+  var DESTS_BMKG = { bajo: "53.15.05.1025", kari: "33.20.10.2001" }; // sama dengan scripts/ambil-bmkg.mjs
+  var BMKG_BASI_MS = 36 * 3600 * 1000;
+  var bmkgFilePromise = null;
+
+  /* Sama dengan ringkas() di scripts/ambil-bmkg.mjs. */
+  function normalizeBmkg(json) {
+    var blok = json && json.data && json.data[0];
+    if (!blok || !blok.cuaca) throw new Error("format BMKG");
+    var lok = blok.lokasi || json.lokasi || {};
+    var slots = [];
+    var analysis = null;
+    blok.cuaca.forEach(function (hari) {
+      (hari || []).forEach(function (s) {
+        if (!s || !s.utc_datetime || !s.local_datetime) return;
+        if (!analysis && s.analysis_date) analysis = s.analysis_date;
+        slots.push({
+          utc: s.utc_datetime, local: s.local_datetime,
+          t: s.t == null ? null : s.t, hu: s.hu == null ? null : s.hu,
+          code: s.weather == null ? null : s.weather,
+          desc: s.weather_desc || "", desc_en: s.weather_desc_en || "",
+          ws: s.ws == null ? null : s.ws, wd: s.wd || "",
+        });
+      });
+    });
+    if (!slots.length) throw new Error("BMKG kosong");
+    return { adm4: lok.adm4 || null, desa: lok.desa || null, kotkab: lok.kotkab || null, analysis_date: analysis, slots: slots };
+  }
+
+  /* "2026-12-09 06:00:00" (UTC) -> milidetik. */
+  function utcMs(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s || "");
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : NaN;
+  }
+
+  function bmkgFresh(d) {
+    if (!d || !d.slots || !d.slots.length) return false;
+    var a = utcMs(d.analysis_date);
+    if (!isNaN(a)) return Date.now() - a < BMKG_BASI_MS;
+    /* Tanpa analysis_date: anggap segar kalau masih ada slot ke depan. */
+    return utcMs(d.slots[d.slots.length - 1].utc) > Date.now();
+  }
+
+  function loadBmkg(key) {
+    if (!bmkgFilePromise) {
+      bmkgFilePromise = fetchJson("/data/bmkg-cuaca.json").catch(function () { return null; });
+    }
+    return bmkgFilePromise.then(function (file) {
+      var d = file && file.dest ? file.dest[key] : null;
+      if (bmkgFresh(d)) return d;
+      return fetchJson(BMKG_API + DESTS_BMKG[key]).then(normalizeBmkg);
+    });
+  }
+
+  /* Kode cuaca BMKG -> ikon situs. Kalau kode tidak dikenal, tebak dari deskripsi. */
+  function bmkgIcon(code, desc) {
+    var c = code == null ? null : +code;
+    if (c === 0 || c === 100) return ICONS.sun;
+    if (c === 1 || c === 2 || c === 101 || c === 102) return ICONS.partly;
+    if (c === 3 || c === 4 || c === 103 || c === 104) return ICONS.cloud;
+    if (c === 5 || c === 10 || c === 45) return ICONS.fog;
+    if (c === 60) return ICONS.drizzle;
+    if (c === 61 || c === 63 || c === 80) return ICONS.rain;
+    if (c === 95 || c === 97) return ICONS.thunder;
+    var t = (desc || "").toLowerCase();
+    if (t.indexOf("petir") >= 0 || t.indexOf("thunder") >= 0) return ICONS.thunder;
+    if (t.indexOf("ringan") >= 0 || t.indexOf("light") >= 0) return ICONS.drizzle;
+    if (t.indexOf("hujan") >= 0 || t.indexOf("rain") >= 0) return ICONS.rain;
+    if (t.indexOf("kabut") >= 0 || t.indexOf("kabur") >= 0 || t.indexOf("fog") >= 0 || t.indexOf("haze") >= 0) return ICONS.fog;
+    if (t.indexOf("cerah berawan") >= 0 || t.indexOf("partly") >= 0) return ICONS.partly;
+    if (t.indexOf("cerah") >= 0 || t.indexOf("sunny") >= 0 || t.indexOf("clear") >= 0) return ICONS.sun;
+    return ICONS.cloud;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+
+  function renderBmkg(block, d, tz) {
+    var now = Date.now();
+    /* Buang slot yang sudah lewat (beri toleransi 90 menit untuk slot yang sedang berjalan). */
+    var slots = d.slots.filter(function (s) { return utcMs(s.utc) > now - 90 * 60 * 1000; });
+    if (!slots.length) throw new Error("BMKG basi");
+
+    var days = [];
+    var byDate = {};
+    slots.forEach(function (s) {
+      var date = s.local.slice(0, 10);
+      if (!byDate[date]) { byDate[date] = []; days.push(date); }
+      byDate[date].push(s);
+    });
+
+    var tzLabel = tz === "Asia/Makassar" ? "WITA" : "WIB";
+    var html = "";
+    days.slice(0, 3).forEach(function (date) {
+      var dp = calDayParts(date);
+      html += '<div class="bmkg-day"><div class="bmkg-day-name">' + esc(dp.full) + '</div><div class="bmkg-slots" role="list">';
+      byDate[date].forEach(function (s) {
+        var desc = EN ? (s.desc_en || s.desc) : (s.desc || s.desc_en);
+        var hour = s.local.slice(11, 16).replace(":", EN ? ":" : ".");
+        var wind = s.ws == null ? "" : Math.round(s.ws) + (EN ? " km/h" : " km/jam") + (s.wd ? " " + esc(s.wd) : "");
+        html +=
+          '<div class="bmkg-slot" role="listitem" title="' + esc(dp.full + " " + hour + " " + tzLabel + " — " + desc) + '">' +
+          '<span class="bmkg-hour">' + hour + "</span>" +
+          '<span class="cw-icon">' + bmkgIcon(s.code, s.desc || s.desc_en) + "</span>" +
+          '<span class="bmkg-temp">' + fmtTemp(s.t) + "</span>" +
+          '<span class="bmkg-desc">' + esc(desc) + "</span>" +
+          (wind ? '<span class="bmkg-wind">' + wind + "</span>" : "") +
+          "</div>";
+      });
+      html += "</div></div>";
+    });
+    block.querySelector(".bmkg-days").innerHTML = html;
+
+    var meta = block.querySelector(".bmkg-meta");
+    if (meta) {
+      var place = d.desa ? (EN ? "Village/ward: " : "Desa/kel. ") + d.desa : "";
+      var upd = "";
+      var a = utcMs(d.analysis_date);
+      if (!isNaN(a)) {
+        upd = (EN ? "issued " : "dirilis ") + new Intl.DateTimeFormat(EN ? "en-GB" : "id-ID", {
+          day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: tz,
+        }).format(new Date(a)) + " " + tzLabel;
+      }
+      meta.textContent = [place, (EN ? "times in " : "jam ") + tzLabel, upd].filter(Boolean).join(" · ");
+    }
+    block.hidden = false;
+  }
+
+  function initBmkgBlock(section) {
+    var block = section.querySelector("[data-bmkg]");
+    if (!block) return;
+    var key = section.getAttribute("data-cuaca-dest");
+    if (!DESTS_BMKG[key]) return;
+    loadBmkg(key)
+      .then(function (d) { renderBmkg(block, d, DESTS[key].tz); })
+      .catch(function () { block.hidden = true; });
+  }
+
   function init() {
     initHeroCard();
-    document.querySelectorAll("[data-cuaca-page]").forEach(initPageSection);
+    document.querySelectorAll("[data-cuaca-page]").forEach(function (section) {
+      initPageSection(section);
+      initBmkgBlock(section);
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

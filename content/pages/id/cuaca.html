@@ -55,7 +55,7 @@
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Cek Sebelum Berangkat</div>
     <h1>Cuaca &amp; Gelombang Hari Ini</h1>
-    <p class="page-hero-intro">Cuaca Labuan Bajo dan prakiraan cuaca Karimunjawa, lengkap dengan tinggi gelombang dan kalender prakiraan 14 hari ke depan — lihat dulu kondisi lautnya, baru tentukan tanggal trip. Data diperbarui langsung setiap halaman ini dibuka.</p>
+    <p class="page-hero-intro">Cuaca Labuan Bajo dan prakiraan cuaca Karimunjawa, lengkap dengan prakiraan resmi BMKG 3 hari, tinggi gelombang, dan kalender prakiraan 14 hari ke depan — lihat dulu kondisi lautnya, baru tentukan tanggal trip. Data diperbarui langsung setiap halaman ini dibuka.</p>
   </div>
 </header>
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -79,6 +79,11 @@
           <div class="cuaca-stat"><span class="cw-stat-label">Tertinggi hari ini</span><span class="cw-stat-value cw-today-wavemax">– m</span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Status laut</span><span class="cw-now-status cw-status"></span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Angin</span><span class="cw-stat-value cw-now-wind">–</span></div>
+        </div>
+        <div class="bmkg-block" data-bmkg hidden>
+          <h3 class="cuaca-cal-title">Prakiraan resmi BMKG <span class="bmkg-badge">3 hari · per 3 jam</span></h3>
+          <p class="bmkg-meta"></p>
+          <div class="bmkg-days"></div>
         </div>
         <h3 class="cuaca-cal-title">Prakiraan 14 hari</h3>
         <div class="cw-calendar" role="list" aria-label="Kalender prakiraan cuaca dan kondisi laut 14 hari"></div>
@@ -104,6 +109,11 @@
           <div class="cuaca-stat"><span class="cw-stat-label">Status laut</span><span class="cw-now-status cw-status"></span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Angin</span><span class="cw-stat-value cw-now-wind">–</span></div>
         </div>
+        <div class="bmkg-block" data-bmkg hidden>
+          <h3 class="cuaca-cal-title">Prakiraan resmi BMKG <span class="bmkg-badge">3 hari · per 3 jam</span></h3>
+          <p class="bmkg-meta"></p>
+          <div class="bmkg-days"></div>
+        </div>
         <h3 class="cuaca-cal-title">Prakiraan 14 hari</h3>
         <div class="cw-calendar" role="list" aria-label="Kalender prakiraan cuaca dan kondisi laut 14 hari"></div>
         <a class="cw-paket-link" href="/karimunjawa/">Lihat paket open trip Karimunjawa
@@ -125,7 +135,8 @@
     <a href="/detail-artikel-itinerary-karimunjawa-3d2n-id.html">itinerary Karimunjawa 3 hari 2 malam</a> bisa jadi bahan pertimbangan sebelum memilih tanggal.
   </p>
   <p class="cuaca-note">
-    Data prakiraan: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).
+    Prakiraan resmi 3 hari: <a href="https://data.bmkg.go.id/prakiraan-cuaca/" target="_blank" rel="noopener">BMKG</a> (Badan Meteorologi, Klimatologi, dan Geofisika), diperbarui 2 kali sehari.
+    Kondisi sekarang, tinggi gelombang, dan kalender 14 hari: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).
     Prakiraan ini bukan jaminan kondisi di lapangan. Keputusan berlayar tetap di tangan operator dan kapten kapal.
   </p>
 </div>

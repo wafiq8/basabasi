@@ -1,11 +1,15 @@
 # Build situs Next.js lalu deploy ke GitHub Pages (basabasitrip.id).
-# Jalan otomatis setiap ada perubahan di branch main.
+# Jalan otomatis setiap ada perubahan di branch main, plus terjadwal 2x sehari
+# supaya blok "Prakiraan resmi BMKG" di /cuaca/ ikut data terbaru BMKG.
 # Syarat (sekali saja): Settings → Pages → Source = "GitHub Actions".
 name: Deploy ke GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "37 23 * * *" # 06:37 WIB
+    - cron: "37 11 * * *" # 18:37 WIB
   workflow_dispatch:
 
 permissions:
@@ -28,6 +32,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run cek-artikel
+      # Tidak pernah bikin build gagal: kalau BMKG tidak bisa diakses, browser yang coba ambil.
+      - name: Ambil prakiraan resmi BMKG
+        run: node scripts/ambil-bmkg.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

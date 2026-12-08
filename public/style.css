@@ -252,6 +252,22 @@ h1 em, h2 em, h3 em, h4 em { font-style: normal; }
 .cuaca-note { max-width: 1100px; margin: 18px auto 0; font-size: 13px; line-height: 1.7; color: var(--light); }
 .cuaca-note a { color: var(--orange); }
 .cuaca-loading, .cuaca-error { font-size: 14px; color: var(--mid); padding: 18px 0 8px; }
+/* Blok prakiraan resmi BMKG (3 hari, per 3 jam): satu baris per hari, slot digeser menyamping */
+.bmkg-block[hidden] { display: none; }
+.bmkg-badge { font-family: var(--body); font-size: 11px; font-weight: 600; color: var(--light); margin-left: 6px; white-space: nowrap; }
+.bmkg-meta { font-size: 12px; color: var(--light); margin: -4px 0 10px; line-height: 1.5; }
+.bmkg-day + .bmkg-day { margin-top: 10px; }
+.bmkg-day-name { font-size: 12px; font-weight: 700; color: var(--mid); margin-bottom: 6px; }
+.bmkg-slots { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.bmkg-slot {
+  flex: 0 0 84px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+  background: var(--bg); border: 1px solid #eee; border-radius: 4px; padding: 9px 4px 8px;
+}
+.bmkg-hour { font-size: 11px; font-weight: 700; color: var(--light); letter-spacing: 0.02em; }
+.bmkg-slot .cw-icon svg { width: 19px; height: 19px; }
+.bmkg-temp { font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--dark); line-height: 1.2; }
+.bmkg-desc { font-size: 10.5px; line-height: 1.25; color: var(--mid); }
+.bmkg-wind { font-size: 10px; color: var(--light); white-space: nowrap; }
 @media (max-width: 1024px) { .cuaca-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .cuaca-wrap { padding: 28px 5% 44px; }
