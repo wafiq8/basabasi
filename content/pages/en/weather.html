@@ -5,14 +5,14 @@
 <meta name="theme-color" content="#E8652A">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Labuan Bajo Weather &amp; Karimunjawa Waves Today — Basa Basi Trip</title>
-<meta name="description" content="Check today's Labuan Bajo weather and the Karimunjawa weather forecast: temperature, wind, wave height in Karimunjawa &amp; Labuan Bajo, plus a 7-day forecast before your open trip.">
+<meta name="description" content="Check today's Labuan Bajo weather and the Karimunjawa weather forecast: temperature, wind, wave height in Karimunjawa &amp; Labuan Bajo, plus a 14-day forecast calendar before your open trip.">
 <link rel="canonical" href="https://basabasitrip.id/en/weather/">
 <link rel="alternate" hreflang="id" href="https://basabasitrip.id/cuaca/" />
 <link rel="alternate" hreflang="en" href="https://basabasitrip.id/en/weather/" />
 <link rel="alternate" hreflang="x-default" href="https://basabasitrip.id/cuaca/" />
 <link rel="icon" type="image/png" href="/images/favicon.png?v=1">
 <meta property="og:title" content="Labuan Bajo Weather &amp; Karimunjawa Waves Today — Basa Basi Trip">
-<meta property="og:description" content="Today's weather, wind, and wave height in Labuan Bajo &amp; Karimunjawa, plus a 7-day forecast. Check before your open trip.">
+<meta property="og:description" content="Today's weather, wind, and wave height in Labuan Bajo &amp; Karimunjawa, plus a 14-day forecast calendar. Check before your open trip.">
 <meta property="og:image" content="https://basabasitrip.id/images/og-labuan-bajo.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://basabasitrip.id/en/weather/">
@@ -41,7 +41,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Labuan Bajo Weather & Karimunjawa Waves Today",
-  "description": "Today's weather, wind, and wave height in Labuan Bajo & Karimunjawa, plus a 7-day forecast.",
+  "description": "Today's weather, wind, and wave height in Labuan Bajo & Karimunjawa, plus a 14-day forecast calendar.",
   "url": "https://basabasitrip.id/en/weather/",
   "inLanguage": "en",
   "isPartOf": { "@type": "WebSite", "name": "Basa Basi Trip", "url": "https://basabasitrip.id/" }
@@ -55,7 +55,7 @@
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Check Before You Sail</div>
     <h1>Today's Weather &amp; Waves</h1>
-    <p class="page-hero-intro">Labuan Bajo weather and the Karimunjawa forecast, with wave height and the next 7 days. Data refreshes live every time you open this page.</p>
+    <p class="page-hero-intro">Labuan Bajo weather and the Karimunjawa forecast, with wave height and a 14-day forecast calendar — check the sea conditions first, then pick your trip dates. Data refreshes live every time you open this page.</p>
   </div>
 </header>
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -80,12 +80,8 @@
           <div class="cuaca-stat"><span class="cw-stat-label">Sea status</span><span class="cw-now-status cw-status"></span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Wind</span><span class="cw-stat-value cw-now-wind">–</span></div>
         </div>
-        <div class="cuaca-table-wrap">
-          <table class="cuaca-table">
-            <thead><tr><th>Day</th><th>Weather</th><th>Temp</th><th>Rain</th><th>Max waves</th><th>Status</th></tr></thead>
-            <tbody class="cw-days"></tbody>
-          </table>
-        </div>
+        <h3 class="cuaca-cal-title">14-day forecast</h3>
+        <div class="cw-calendar" role="list" aria-label="14-day weather and sea condition forecast calendar"></div>
         <a class="cw-paket-link" href="/en/labuan-bajo/">See Labuan Bajo open trip packages
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -108,12 +104,8 @@
           <div class="cuaca-stat"><span class="cw-stat-label">Sea status</span><span class="cw-now-status cw-status"></span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Wind</span><span class="cw-stat-value cw-now-wind">–</span></div>
         </div>
-        <div class="cuaca-table-wrap">
-          <table class="cuaca-table">
-            <thead><tr><th>Day</th><th>Weather</th><th>Temp</th><th>Rain</th><th>Max waves</th><th>Status</th></tr></thead>
-            <tbody class="cw-days"></tbody>
-          </table>
-        </div>
+        <h3 class="cuaca-cal-title">14-day forecast</h3>
+        <div class="cw-calendar" role="list" aria-label="14-day weather and sea condition forecast calendar"></div>
         <a class="cw-paket-link" href="/en/karimunjawa/">See Karimunjawa open trip packages
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -121,8 +113,14 @@
     </section>
   </div>
 
+  <div class="cuaca-legend">
+    <span class="cuaca-legend-title">Sea condition indicator</span>
+    <span class="cw-status cw-tenang">Calm sea</span>
+    <span class="cw-status cw-berombak">Choppy</span>
+    <span class="cw-status cw-tinggi">High waves</span>
+    <span class="cuaca-legend-text">Each day's status combines wave height, wind speed, and rain probability: calm sea when waves are below 0.5 m, wind below 20 km/h, and rain probability below 50%; high waves when waves exceed 1.25 m, wind exceeds 40 km/h, or thunderstorms are forecast. Anything in between is choppy. This indicator describes conditions — it is not a guarantee that sailing is safe.</span>
+  </div>
   <p class="cuaca-note">
-    Sea status follows the BMKG wave-height categories: calm below 0.5 m, low 0.5–1.25 m, moderate 1.25–2.5 m, high above 2.5 m.
     Planning your dates? Read <a href="/detail-artikel-labuan-bajo-musim-hujan.html">Labuan Bajo in the rainy season</a> and our
     <a href="/detail-artikel-itinerary-karimunjawa-3d2n.html">Karimunjawa 3-day itinerary</a> before you pick.
   </p>
