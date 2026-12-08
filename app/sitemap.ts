@@ -15,6 +15,7 @@ const PAGES: [string, string][] = [
   ["/labuan-bajo/", "/en/labuan-bajo/"],
   ["/karimunjawa/", "/en/karimunjawa/"],
   ["/artikel.html", "/en/artikel.html"],
+  ["/cuaca/", "/en/weather/"],
 ];
 const LEGAL: [string, string][] = [
   ["/syarat-ketentuan.html", "/en/syarat-ketentuan.html"],

@@ -113,6 +113,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <li><a href={nav.home}>{L.home}</a></li>
       <li><a href={nav.dest}>{L.dest}</a></li>
       <li><a href={nav.art}>{L.art}</a></li>
+      <li><a href={nav.cuaca}>{L.cuaca}</a></li>
     </ul>
   );
   const destList = (
