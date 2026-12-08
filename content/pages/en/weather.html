@@ -55,7 +55,7 @@
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Check Before You Sail</div>
     <h1>Today's Weather &amp; Waves</h1>
-    <p class="page-hero-intro">Labuan Bajo weather and the Karimunjawa forecast, with wave height and a 14-day forecast calendar — check the sea conditions first, then pick your trip dates. Data refreshes live every time you open this page.</p>
+    <p class="page-hero-intro">Labuan Bajo weather and the Karimunjawa forecast, with the official 3-day BMKG forecast, wave height and a 14-day forecast calendar — check the sea conditions first, then pick your trip dates. Data refreshes live every time you open this page.</p>
   </div>
 </header>
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -79,6 +79,11 @@
           <div class="cuaca-stat"><span class="cw-stat-label">Highest today</span><span class="cw-stat-value cw-today-wavemax">– m</span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Sea status</span><span class="cw-now-status cw-status"></span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Wind</span><span class="cw-stat-value cw-now-wind">–</span></div>
+        </div>
+        <div class="bmkg-block" data-bmkg hidden>
+          <h3 class="cuaca-cal-title">Official BMKG forecast <span class="bmkg-badge">3 days · every 3 hours</span></h3>
+          <p class="bmkg-meta"></p>
+          <div class="bmkg-days"></div>
         </div>
         <h3 class="cuaca-cal-title">14-day forecast</h3>
         <div class="cw-calendar" role="list" aria-label="14-day weather and sea condition forecast calendar"></div>
@@ -104,6 +109,11 @@
           <div class="cuaca-stat"><span class="cw-stat-label">Sea status</span><span class="cw-now-status cw-status"></span></div>
           <div class="cuaca-stat"><span class="cw-stat-label">Wind</span><span class="cw-stat-value cw-now-wind">–</span></div>
         </div>
+        <div class="bmkg-block" data-bmkg hidden>
+          <h3 class="cuaca-cal-title">Official BMKG forecast <span class="bmkg-badge">3 days · every 3 hours</span></h3>
+          <p class="bmkg-meta"></p>
+          <div class="bmkg-days"></div>
+        </div>
         <h3 class="cuaca-cal-title">14-day forecast</h3>
         <div class="cw-calendar" role="list" aria-label="14-day weather and sea condition forecast calendar"></div>
         <a class="cw-paket-link" href="/en/karimunjawa/">See Karimunjawa open trip packages
@@ -125,7 +135,8 @@
     <a href="/detail-artikel-itinerary-karimunjawa-3d2n.html">Karimunjawa 3-day itinerary</a> before you pick.
   </p>
   <p class="cuaca-note">
-    Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).
+    Official 3-day forecast: <a href="https://data.bmkg.go.id/prakiraan-cuaca/" target="_blank" rel="noopener">BMKG</a> (Indonesian Agency for Meteorology, Climatology and Geophysics), updated twice a day.
+    Current conditions, wave height and the 14-day calendar: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).
     This forecast is not a guarantee of conditions on the water. The decision to sail always rests with the operator and the boat captain.
   </p>
 </div>
