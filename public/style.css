@@ -208,8 +208,8 @@ h1 em, h2 em, h3 em, h4 em { font-style: normal; }
 
 /* Halaman /cuaca/ */
 .cuaca-wrap { max-width: 1100px; margin: 0 auto; padding: 34px 5% 48px; }
-.cuaca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.cuaca-card { background: var(--white); border: 1px solid #eee; border-top: 3px solid var(--orange); border-radius: 4px; padding: 24px 26px 20px; box-shadow: 0 2px 14px rgba(0,0,0,0.04); }
+.cuaca-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cuaca-card { min-width: 0; background: var(--white); border: 1px solid #eee; border-top: 3px solid var(--orange); border-radius: 4px; padding: 24px 26px 20px; box-shadow: 0 2px 14px rgba(0,0,0,0.04); }
 .cuaca-card h2 { font-family: var(--display); font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 4px; letter-spacing: -0.01em; }
 .cuaca-now { display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; }
 .cuaca-now .cw-now-icon { color: var(--orange); display: inline-flex; }
@@ -247,7 +247,7 @@ h1 em, h2 em, h3 em, h4 em { font-style: normal; }
 .cuaca-note { max-width: 1100px; margin: 18px auto 0; font-size: 13px; line-height: 1.7; color: var(--light); }
 .cuaca-note a { color: var(--orange); }
 .cuaca-loading, .cuaca-error { font-size: 14px; color: var(--mid); padding: 18px 0 8px; }
-@media (max-width: 860px) { .cuaca-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) { .cuaca-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .cuaca-wrap { padding: 28px 5% 44px; }
   .cuaca-card { padding: 20px 18px 16px; }
