@@ -167,7 +167,7 @@
           var st = todayStatus(data);
           setHtml(row, ".cw-icon", info.icon);
           setText(row, ".cw-temp", fmtTemp(cur.temperature_2m));
-          setText(row, ".cw-wave", fmtWave(wave) + " m");
+          setText(row, ".cw-wave", wave == null ? "\u2013" : fmtWave(wave) + " m");
           var stEl = row.querySelector(".cw-status");
           if (stEl && st) {
             stEl.textContent = st.label;
@@ -222,8 +222,8 @@
           ".cw-now-wind",
           cur.wind_speed_10m == null ? "–" : Math.round(cur.wind_speed_10m) + (EN ? " km/h" : " km/jam")
         );
-        setText(section, ".cw-now-wave", fmtWave(wave) + " m");
-        setText(section, ".cw-today-wavemax", fmtWave(waveMaxToday) + " m");
+        setText(section, ".cw-now-wave", wave == null ? "\u2013" : fmtWave(wave) + " m");
+        setText(section, ".cw-today-wavemax", waveMaxToday == null ? "\u2013" : fmtWave(waveMaxToday) + " m");
         var stEl = section.querySelector(".cw-now-status");
         if (stEl && st) {
           stEl.textContent = st.label;
@@ -252,7 +252,7 @@
               '<span class="cw-cal-date">' + dp.day + " " + dp.month + "</span>" +
               '<span class="cw-icon">' + di.icon + "</span>" +
               '<span class="cw-cal-temp">' + fmtTemp(daily.temperature_2m_min[i]) + "–" + fmtTemp(daily.temperature_2m_max[i]) + "</span>" +
-              '<span class="cw-cal-wave">' + fmtWave(wmax) + " m</span>" +
+              '<span class="cw-cal-wave">' + (wmax == null ? "\u2013" : fmtWave(wmax) + " m") + "</span>" +
               (dst ? '<span class="cw-status cw-' + dst.key + '">' + dst.label + "</span>" : "") +
               "</div>";
           }
