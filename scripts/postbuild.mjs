@@ -2,6 +2,7 @@
 // Merapikan folder out/ supaya URL-nya sama persis dengan situs lama di GitHub Pages.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const OUT = "out";
 const p = (...a) => path.join(OUT, ...a);
@@ -63,5 +64,80 @@ fs.rmSync(p("_next"), { recursive: true, force: true });
 
 // 5) Matikan Jekyll di GitHub Pages (folder _next harus ikut ter-deploy)
 fs.writeFileSync(p(".nojekyll"), "");
+
+// 6) Versi aset global berbasis hash isi file.
+// GitHub Pages mengirim Cache-Control max-age=600: tanpa ini, pengunjung yang
+// membuka halaman sebelum deploy bisa mendapat HTML baru + style.css/cuaca.js
+// lama dari cache browser (halaman rusak campuran lama-baru). Hash sha256 isi
+// aset ditambahkan sebagai ?v=<hash> di semua referensi HTML hasil export:
+// aset berubah -> URL berubah -> browser ambil segar; aset sama -> cache tetap
+// dipakai. Langkah ini harus jadi penulis HTML terakhir (setelah langkah 4).
+const ASET_GLOBAL = ["/style.css", "/site.js", "/cuaca.js", "/article.css"];
+const PANJANG_HASH = 10;
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const RE_ATRIBUT = /(?<![\w-])(href|src)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+const RE_NILAI = new RegExp(`^(${ASET_GLOBAL.map(escRe).join("|")})(\\?[^#]*)?(#.*)?$`);
+
+function kumpulkanHtml(dir) {
+  const hasil = [];
+  for (const entri of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, entri.name);
+    if (entri.isDirectory()) hasil.push(...kumpulkanHtml(f));
+    else if (entri.isFile() && entri.name.toLowerCase().endsWith(".html")) hasil.push(f);
+  }
+  return hasil;
+}
+
+function versiAsetGlobal(outDir) {
+  const cacheHash = new Map();
+  const hilang = new Map();
+  function hashAset(aset) {
+    if (cacheHash.has(aset)) return cacheHash.get(aset);
+    const file = path.join(outDir, aset.slice(1));
+    let hash = null;
+    try {
+      if (fs.statSync(file).isFile()) {
+        hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, PANJANG_HASH);
+      }
+    } catch (e) {
+      if (e.code !== "ENOENT" && e.code !== "ENOTDIR") throw e;
+    }
+    cacheHash.set(aset, hash);
+    return hash;
+  }
+  const rencana = [];
+  for (const fileHtml of kumpulkanHtml(outDir)) {
+    const asli = fs.readFileSync(fileHtml, "utf8");
+    const baru = asli.replace(RE_ATRIBUT, (cocok, attr, eq, dq, sq, uq) => {
+      const mentah = dq ?? sq ?? uq;
+      const m = RE_NILAI.exec(mentah.trim());
+      if (!m) return cocok;
+      const aset = m[1];
+      const fragmen = m[3] ?? "";
+      const hash = hashAset(aset);
+      if (!hash) {
+        const rel = path.relative(outDir, fileHtml);
+        if (!hilang.has(aset)) hilang.set(aset, new Set());
+        hilang.get(aset).add(rel);
+        return cocok;
+      }
+      const nilai = `${aset}?v=${hash}${fragmen}`;
+      const kutip = dq !== undefined ? '"' : sq !== undefined ? "'" : "";
+      return `${attr}${eq}${kutip}${nilai}${kutip}`;
+    });
+    if (baru !== asli) rencana.push([fileHtml, baru]);
+  }
+  if (hilang.size > 0) {
+    const detail = [...hilang]
+      .map(([aset, files]) => `  ${aset} (tidak ada di out/), dirujuk oleh:\n` +
+        [...files].map((f) => `    - ${f}`).join("\n"))
+      .join("\n");
+    throw new Error(`[versi-aset] Aset global yang direferensikan tidak ditemukan:\n${detail}`);
+  }
+  for (const [fileHtml, isi] of rencana) fs.writeFileSync(fileHtml, isi);
+  for (const [aset, hash] of cacheHash) console.log(`[versi-aset] ${aset} -> ?v=${hash}`);
+  console.log(`[versi-aset] ${rencana.length} file HTML diperbarui.`);
+}
+versiAsetGlobal(OUT);
 
 console.log("postbuild: OK");
