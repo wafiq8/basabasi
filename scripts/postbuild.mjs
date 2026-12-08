@@ -7,7 +7,7 @@ const OUT = "out";
 const p = (...a) => path.join(OUT, ...a);
 
 // 1) Halaman yang URL-nya berakhiran "/" harus jadi folder/index.html
-const folderPages = ["labuan-bajo", "karimunjawa", "en/labuan-bajo", "en/karimunjawa", "en"];
+const folderPages = ["labuan-bajo", "karimunjawa", "cuaca", "en/labuan-bajo", "en/karimunjawa", "en/weather", "en"];
 for (const r of folderPages) {
   const from = p(r + ".html");
   if (!fs.existsSync(from)) throw new Error("Tidak ketemu: " + from);
