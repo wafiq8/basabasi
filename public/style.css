@@ -185,7 +185,7 @@ h1 em, h2 em, h3 em, h4 em { font-style: normal; }
 }
 .cuaca-hero[hidden] { display: none; }
 .cuaca-hero.cw-show { opacity: 1; transform: translateY(-50%); }
-.cuaca-hero-title { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: var(--dark); margin-bottom: 10px; }
+.cuaca-hero-title { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: #fff; margin-bottom: 10px; }
 .cuaca-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.25); font-size: 13.5px; }
 .cuaca-hero-row .cw-name { font-weight: 600; flex: 1 1 auto; white-space: nowrap; }
 .cuaca-hero-row .cw-temp { font-family: var(--display); font-weight: 700; font-size: 16px; }
