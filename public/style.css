@@ -177,20 +177,25 @@ h1 em, h2 em, h3 em, h4 em { font-style: normal; }
 .cuaca-hero {
   position: absolute; z-index: 3; right: 6%; top: 50%; transform: translateY(-50%) translateY(10px);
   width: 300px; max-width: calc(100vw - 40px);
-  background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-radius: 4px; box-shadow: 0 12px 40px rgba(0,0,0,0.28);
-  padding: 16px 18px 13px; color: var(--dark);
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255,255,255,0.35);
+  border-radius: 4px;
+  padding: 16px 18px 13px; color: #fff;
   opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease;
 }
 .cuaca-hero[hidden] { display: none; }
 .cuaca-hero.cw-show { opacity: 1; transform: translateY(-50%); }
 .cuaca-hero-title { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: var(--dark); margin-bottom: 10px; }
-.cuaca-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(0,0,0,0.07); font-size: 13.5px; }
+.cuaca-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.25); font-size: 13.5px; }
 .cuaca-hero-row .cw-name { font-weight: 600; flex: 1 1 auto; white-space: nowrap; }
 .cuaca-hero-row .cw-temp { font-family: var(--display); font-weight: 700; font-size: 16px; }
-.cuaca-hero-row .cw-wave { color: var(--mid); white-space: nowrap; }
+.cuaca-hero-row .cw-wave { color: rgba(255,255,255,0.85); white-space: nowrap; }
 .cuaca-hero-row .cw-status { font-size: 12.5px; white-space: nowrap; flex-basis: 100%; padding-left: 30px; margin-top: 2px; }
-.cuaca-hero-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--orange); }
+.cuaca-hero-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.cuaca-hero .cw-icon { color: #fff; }
+.cuaca-hero .cw-tenang { color: #a5f2bd; }
+.cuaca-hero .cw-berombak { color: #ffe082; }
+.cuaca-hero .cw-tinggi { color: #ffb3ab; }
 .cuaca-hero-link:hover { color: #d4561e; }
 @media (max-width: 1024px) {
   /* Tablet & HP: kartu jadi strip di bawah tombol CTA, tidak menutupi judul.
