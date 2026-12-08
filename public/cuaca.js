@@ -333,23 +333,22 @@
     });
   }
 
-  /* Kode cuaca BMKG -> ikon situs. Kalau kode tidak dikenal, tebak dari deskripsi. */
+  /* Ikon BMKG ditentukan dari DESKRIPSI cuaca (weather_desc), bukan kode angka:
+     di data live, kode BMKG tidak cocok dengan tabel kode yang umum dipakai
+     (mis. "Cerah" dan "Hujan Ringan" dapat ikon salah). Kode cuma cadangan. */
   function bmkgIcon(code, desc) {
-    var c = code == null ? null : +code;
-    if (c === 0 || c === 100) return ICONS.sun;
-    if (c === 1 || c === 2 || c === 101 || c === 102) return ICONS.partly;
-    if (c === 3 || c === 4 || c === 103 || c === 104) return ICONS.cloud;
-    if (c === 5 || c === 10 || c === 45) return ICONS.fog;
-    if (c === 60) return ICONS.drizzle;
-    if (c === 61 || c === 63 || c === 80) return ICONS.rain;
-    if (c === 95 || c === 97) return ICONS.thunder;
     var t = (desc || "").toLowerCase();
     if (t.indexOf("petir") >= 0 || t.indexOf("thunder") >= 0) return ICONS.thunder;
-    if (t.indexOf("ringan") >= 0 || t.indexOf("light") >= 0) return ICONS.drizzle;
+    if (t.indexOf("ringan") >= 0 || t.indexOf("light rain") >= 0 || t.indexOf("drizzle") >= 0) return ICONS.drizzle;
     if (t.indexOf("hujan") >= 0 || t.indexOf("rain") >= 0) return ICONS.rain;
-    if (t.indexOf("kabut") >= 0 || t.indexOf("kabur") >= 0 || t.indexOf("fog") >= 0 || t.indexOf("haze") >= 0) return ICONS.fog;
-    if (t.indexOf("cerah berawan") >= 0 || t.indexOf("partly") >= 0) return ICONS.partly;
+    if (t.indexOf("kabut") >= 0 || t.indexOf("kabur") >= 0 || t.indexOf("asap") >= 0 || t.indexOf("fog") >= 0 || t.indexOf("haze") >= 0 || t.indexOf("smoke") >= 0) return ICONS.fog;
+    if (t.indexOf("cerah berawan") >= 0 || t.indexOf("partly") >= 0 || t.indexOf("mostly clear") >= 0) return ICONS.partly;
+    if (t.indexOf("berawan") >= 0 || t.indexOf("cloud") >= 0 || t.indexOf("overcast") >= 0) return ICONS.cloud;
     if (t.indexOf("cerah") >= 0 || t.indexOf("sunny") >= 0 || t.indexOf("clear") >= 0) return ICONS.sun;
+    var c = code == null ? null : +code;
+    if (c === 95 || c === 97) return ICONS.thunder;
+    if (c >= 60 && c <= 80) return ICONS.rain;
+    if (c === 0 || c === 100) return ICONS.sun;
     return ICONS.cloud;
   }
 
