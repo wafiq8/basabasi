@@ -57,6 +57,8 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - Artikel yang sudah ada (per 4 Des 2026, 9 folder — cek `content/articles/` sebelum menulis
   topik baru, jangan duplikat): green-season, itinerary-3d2n, karimunjawa,
   kuliner-labuan-bajo, manta-point, mata-ketiga-komodo, packing-list, padar-island, waerebo.
+  (Per 10 Des 2026 di main juga ada: diskon-tiket-labuan-bajo-nataru, itinerary-karimunjawa-3d2n,
+  kuliner-karimunjawa, labuan-bajo-musim-hujan, pesawat-karimunjawa. Selalu cek `ls content/articles/`.)
 - 4 Des 2026 — Input `prompt:` di `claude.yml` MERUSAK alur @claude: action pindah ke
   agent mode (isi issue tidak dikirim ke Claude, kerja di `main`, step PR selalu skip).
   Brief tetap harus lewat `--append-system-prompt` di `claude_args`, JANGAN lewat `prompt:`.
@@ -98,6 +100,17 @@ entri lama dan tandai yang lama "diganti oleh ...".
   unduh foto ke repo: kerjakan MDX-nya, lalu minta pemilik upload file ke branch, ATAU minta pemilik
   menambah `Bash(curl *)` di `--allowedTools` `claude.yml` (harus manual, App tidak bisa edit workflow).
   Karena `cek-artikel` gagal (foto belum ada), step "Buka Pull Request" ikut tidak jalan.
+
+- 10 Des 2026 — Issue #68: pemilik minta tema diganti ke "berita terbaru" dan PR #67 (one-day-trip-labuan-bajo,
+  otomatis) DI-SKIP dulu — jangan dilanjutkan kecuali pemilik minta. Ditulis artikel `liburan-nataru-labuan-bajo`
+  (kabar, validUntil 2027-01-10): sampah jelang Nataru (ANTARA 10 Des), status usulan tarif TN Komodo, kuota SiOra,
+  Pelni Makassar. Pembaruan Nataru berikutnya yang bersifat umum → UPDATE artikel ini, bukan bikin baru.
+- 10 Des 2026 — Usulan kenaikan tarif TN Komodo (FGD BTNK 10 Nov 2026; WNA Rp250rb→350rb, WNI 50rb→75rb/75rb→100rb,
+  diving 25rb→75rb) BELUM berlaku per 10 Des 2026. Kalau tarif resmi keluar: kandidat artikel hidup "harga tiket
+  masuk TN Komodo" (belum ada di repo), dan update bagian tarif di `liburan-nataru-labuan-bajo`.
+- 10 Des 2026 — Angka kuota harian TN Komodo Sep–Des 2026 tidak konsisten (CNN: judul "dibatasi 500", isi "minimal 500").
+  Jangan tulis angka itu tanpa sumber resmi BTNK. mediaindonesia.com dan mediakompeten.co.id sering 403 lewat WebFetch.
+- 10 Des 2026 — `gh issue view` / `gh pr view` butuh approval (diblokir). Baca issue/PR lewat WebFetch ke github.com.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
