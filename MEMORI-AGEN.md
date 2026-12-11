@@ -112,6 +112,20 @@ entri lama dan tandai yang lama "diganti oleh ...".
   Jangan tulis angka itu tanpa sumber resmi BTNK. mediaindonesia.com dan mediakompeten.co.id sering 403 lewat WebFetch.
 - 10 Des 2026 — `gh issue view` / `gh pr view` butuh approval (diblokir). Baca issue/PR lewat WebFetch ke github.com.
 
+- 5 Des 2026 — Issue #40 (berita no. 5) → artikel `tips` baru `penipuan-trip-labuan-bajo` (penipuan
+  booking kapal + tips memilih travel agent, atas permintaan pemilik). Dibuat `tips`, bukan `kabar`, karena
+  kasusnya > 14 hari dan pemicunya opini Kompasiana. Kasus travel bodong berikutnya → UPDATE artikel ini.
+- 5 Des 2026 — Link Google News (`news.google.com/rss/articles/...`) TIDAK bisa di-resolve lewat WebFetch,
+  dan artikel Kompasiana sulit ditemukan lewat pencarian. Cari berita yang sama di media kredibel lain.
+  Halaman detik.com kadang timeout; coba sekali lagi, kalau tetap gagal tandai "perlu dicek" di PR.
+- 5 Des 2026 — Link internal di en.mdx WAJIB pakai prefix `/en/` (mis. `/en/detail-artikel-itinerary-3d2n.html`).
+  Slug EN tanpa `-id`. Build tidak error kalau link salah, jadi cek manual.
+- 5 Des 2026 — Di job @claude, `cd repo && npm run ...` lolos, tapi `;`, `sed -i`, dan `npm --prefix` diblokir.
+  Jalankan satu perintah per panggilan dengan pola `cd /home/runner/work/basabasi/basabasi && <cmd>`.
+- 5 Des 2026 — Jangan menulis klaim legalitas Basa Basi Trip (NIB/ASITA) tanpa data dari pemilik.
+  Sudah ditanyakan di PR #40. Kalau pemilik memberi datanya, catat di sini.
+- Artikel yang ada per 5 Des 2026 (12 folder): + labuan-bajo-musim-hujan, pesawat-karimunjawa, penipuan-trip-labuan-bajo.
+
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
 2. Kerjakan tugas. Foto: buka halaman fotonya, pastikan lisensi + kecocokan isi.
