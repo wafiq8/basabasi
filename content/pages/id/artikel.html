@@ -38,7 +38,7 @@
 
 /* HERO artikel terbaru */
 .art-hero{position:relative;margin-top:68px;min-height:560px;display:flex;align-items:center;background:#faf9f7;overflow:hidden}
-.art-hero::before{content:'';position:absolute;top:0;right:0;bottom:0;width:64%;background:var(--hero-img) center/cover no-repeat,url('/images/padar.jpg') center/cover no-repeat}
+.art-hero-img{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;background:linear-gradient(135deg,#e8e2d9,#d8cfc0)}
 .art-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#faf9f7 0%,#faf9f7 38%,rgba(250,249,247,.72) 52%,rgba(250,249,247,0) 70%)}
 .art-hero-inner{position:relative;z-index:2;width:100%;max-width:1140px;margin:0 auto;padding:72px 5% 118px}
 .art-hero-copy{max-width:600px}
@@ -114,7 +114,7 @@
 }
 @media (max-width:640px){
   .art-hero{min-height:540px;align-items:flex-end}
-  .art-hero::before{width:100%}
+  .art-hero-img{width:100%}
   .art-hero::after{background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.05) 78%)}
   .art-hero-inner{padding:120px 6% 42px}
   .art-hero h1{font-size:37px;color:#fff}

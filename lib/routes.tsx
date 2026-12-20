@@ -133,6 +133,7 @@ function cardHtml(a: Article, withButton = false) {
 function heroHtml(a: Article) {
   const en = a.lang === "en";
   return `
+  <img class="art-hero-img" src="${esc(a.image)}" alt="${esc(a.card?.alt ?? a.shortTitle ?? a.title)}" fetchpriority="high" onerror="this.remove()">
   <div class="art-hero-inner">
     <div class="art-hero-copy">
       <div class="art-eyebrow">${esc(catLabel(a))} · ${formatDate(a.date, a.lang)} · ${readLabel(a)}</div>
@@ -148,7 +149,7 @@ function categoryCardsHtml(lang: Lang, articles: Article[]) {
   return ["destinasi", "tips", "itinerary", "budaya"]
     .map((cat) => {
       const a = articles.find((x) => x.filter === cat && x.image.startsWith("/")) ?? articles.find((x) => x.filter === cat);
-      const img = a?.image ?? "/images/padar.jpg";
+      const img = a?.image ?? articles[0].image;
       const name = CAT_LABEL[cat][lang];
       return `
       <button class="art-cat" type="button" onclick="filterKategori('${cat}')" aria-label="${esc(name)}">
@@ -213,7 +214,7 @@ export function articleListRoute(lang: Lang) {
     return open + JSON.stringify(data, null, 2) + close;
   });
   let main = page.main
-    .replace('<section class="art-hero">__ART_HERO__</section>', `<section class="art-hero" style="--hero-img:url('${esc(articles[0].image)}')">${heroHtml(articles[0])}</section>`)
+    .replace('<section class="art-hero">__ART_HERO__</section>', `<section class="art-hero">${heroHtml(articles[0])}</section>`)
     .replace("__ART_CATS__", categoryCardsHtml(lang, articles))
     .replace("__ART_PILIHAN__", pilihanHtml(articles))
     .replace("__ART_TERBARU__", terbaruHtml(lang, articles))
