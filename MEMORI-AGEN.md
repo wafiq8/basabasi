@@ -114,6 +114,10 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - 20 Des 2026 — Artikel hidup baru: `cuaca-kapal-karimunjawa` (kabar) = peringatan gelombang BMKG dan
   penundaan kapal Jepara–Karimunjawa (Siginjai, Express Bahari). Berita gelombang/kapal Karimunjawa
   berikutnya → UPDATE artikel ini (bagian BMKG, timeline, `updated`, `validUntil`, `sources`).
+- 20 Des 2026 — PR #82: pemilik minta kalimat penutup di akhir artikel `cuaca-kapal-karimunjawa` yang mengajak
+  pembaca cek update di basabasitrip.id. Situs PUNYA halaman cuaca: `/cuaca/` (EN `/en/weather/`,
+  `content/pages/{id,en}/cuaca|weather.html`, data BMKG + Open-Meteo lewat `public/cuaca.js`, prakiraan 14 hari).
+  Penutup artikel menautkan ke halaman itu. Artikel soal cuaca/gelombang/musim → link ke `/cuaca/` juga bagus untuk internal link.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
