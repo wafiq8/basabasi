@@ -111,6 +111,13 @@ entri lama dan tandai yang lama "diganti oleh ...".
 - 10 Des 2026 — Angka kuota harian TN Komodo Sep–Des 2026 tidak konsisten (CNN: judul "dibatasi 500", isi "minimal 500").
   Jangan tulis angka itu tanpa sumber resmi BTNK. mediaindonesia.com dan mediakompeten.co.id sering 403 lewat WebFetch.
 - 10 Des 2026 — `gh issue view` / `gh pr view` butuh approval (diblokir). Baca issue/PR lewat WebFetch ke github.com.
+- 20 Des 2026 — Artikel hidup baru: `cuaca-kapal-karimunjawa` (kabar) = peringatan gelombang BMKG dan
+  penundaan kapal Jepara–Karimunjawa (Siginjai, Express Bahari). Berita gelombang/kapal Karimunjawa
+  berikutnya → UPDATE artikel ini (bagian BMKG, timeline, `updated`, `validUntil`, `sources`).
+- 20 Des 2026 — PR #82: pemilik minta kalimat penutup di akhir artikel `cuaca-kapal-karimunjawa` yang mengajak
+  pembaca cek update di basabasitrip.id. Situs PUNYA halaman cuaca: `/cuaca/` (EN `/en/weather/`,
+  `content/pages/{id,en}/cuaca|weather.html`, data BMKG + Open-Meteo lewat `public/cuaca.js`, prakiraan 14 hari).
+  Penutup artikel menautkan ke halaman itu. Artikel soal cuaca/gelombang/musim → link ke `/cuaca/` juga bagus untuk internal link.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
