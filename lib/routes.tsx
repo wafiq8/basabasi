@@ -105,30 +105,99 @@ export function articleParams(lang: Lang) {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Kartu di halaman daftar artikel. Kartu ke-1 = besar (featured), kartu ke-4 = lebar (wide). */
-function cardHtml(a: Article, i: number) {
-  const min = a.lang === "en" ? "min read" : "menit baca";
-  const layout = i === 0 ? " featured" : i === 3 ? " wide" : "";
-  const excerpt = layout && a.card?.excerpt ? `<p class="card-excerpt">${esc(a.card.excerpt)}</p>` : "";
+const CAT_LABEL: Record<string, { id: string; en: string }> = {
+  kabar: { id: "Kabar", en: "Latest News" },
+  destinasi: { id: "Destinasi", en: "Destinations" },
+  tips: { id: "Tips Wisata", en: "Travel Tips" },
+  itinerary: { id: "Itinerary", en: "Itinerary" },
+  budaya: { id: "Budaya", en: "Culture" },
+};
+const catLabel = (a: Article) => CAT_LABEL[a.filter]?.[a.lang] ?? a.card?.category ?? a.category;
+const readLabel = (a: Article) => `${readTimeOf(a)} ${a.lang === "en" ? "min read" : "menit baca"}`;
+
+/** Kartu artikel gaya baru: foto di atas, teks di bawah (carousel, terbaru, semua). */
+function cardHtml(a: Article, withButton = false) {
   return `
-    <a class="article-card${layout}" href="${articlePath(a)}" data-cat="${esc(a.filter)}">
-      <div class="card-img"><img src="${esc(a.image)}" alt="${esc(a.card?.alt ?? a.shortTitle ?? a.title)}" loading="lazy"></div>
-      <span class="card-category">${esc(a.card?.category ?? a.category)}</span>
-      <div class="card-ov"></div>
-      <div class="card-body"><div class="card-meta"><span>${formatDate(a.date, a.lang)}</span><span class="dot"></span><span>${readTimeOf(a)} ${min}</span></div><h3 class="card-title">${esc(a.card?.title ?? a.title)}</h3>${excerpt}</div>
+    <a class="art-card" href="${articlePath(a)}" data-cat="${esc(a.filter)}">
+      <div class="art-card-img"><img src="${esc(a.image)}" alt="${esc(a.card?.alt ?? a.shortTitle ?? a.title)}" loading="lazy"></div>
+      <div class="art-card-body">
+        <div class="art-card-cat">${esc(catLabel(a))}</div>
+        <h3 class="art-card-title">${esc(a.card?.title ?? a.title)}</h3>
+        <div class="art-card-meta">${formatDate(a.date, a.lang)} · ${readLabel(a)}</div>
+        ${withButton ? `<span class="art-card-btn">${a.lang === "en" ? "Read Article" : "Baca Artikel"}</span>` : ""}
+      </div>
     </a>`;
+}
+
+/** Hero = artikel terbaru (otomatis, urutan allArticles terbaru di atas). */
+function heroHtml(a: Article) {
+  const en = a.lang === "en";
+  return `
+  <img class="art-hero-img" src="${esc(a.image)}" alt="${esc(a.card?.alt ?? a.shortTitle ?? a.title)}" fetchpriority="high" onerror="this.remove()">
+  <div class="art-hero-inner">
+    <div class="art-hero-copy">
+      <div class="art-eyebrow">${esc(catLabel(a))} · ${formatDate(a.date, a.lang)} · ${readLabel(a)}</div>
+      <h1><a href="${articlePath(a)}">${esc(a.card?.title ?? a.title)}</a></h1>
+      <p class="art-hero-excerpt">${esc(a.card?.excerpt ?? a.description)}</p>
+      <a class="art-btn" href="${articlePath(a)}">${en ? "Read Article" : "Baca Artikel"}</a>
+    </div>
+  </div>`;
+}
+
+/** 4 kartu kategori (nama saja, tanpa keterangan sub tema). Klik = filter + scroll ke Semua Artikel. */
+function categoryCardsHtml(lang: Lang, articles: Article[]) {
+  return ["destinasi", "tips", "itinerary", "budaya"]
+    .map((cat) => {
+      const a = articles.find((x) => x.filter === cat && x.image.startsWith("/")) ?? articles.find((x) => x.filter === cat);
+      const img = a?.image ?? articles[0].image;
+      const name = CAT_LABEL[cat][lang];
+      return `
+      <button class="art-cat" type="button" onclick="filterKategori('${cat}')" aria-label="${esc(name)}">
+        <img src="${esc(img)}" alt="" loading="lazy">
+        <span class="art-cat-text"><span class="art-cat-name">${esc(name)}</span><span class="art-cat-cta">${lang === "en" ? "View Articles" : "Lihat Artikel"}</span></span>
+      </button>`;
+    })
+    .join("");
+}
+
+/** Artikel Pilihan: kurasi evergreen, dilengkapi artikel terbaru bila ada yang hilang. */
+function pilihanHtml(articles: Article[]) {
+  const keys = ["manta-point", "padar-island", "mata-ketiga-komodo", "kuliner-karimunjawa", "waerebo", "itinerary-3d2n", "green-season", "packing-list"];
+  const picked = keys.map((k) => articles.find((a) => a.key === k)).filter((a): a is Article => !!a);
+  for (const a of articles) {
+    if (picked.length >= 8) break;
+    if (!picked.includes(a)) picked.push(a);
+  }
+  return picked.slice(0, 8).map((a) => cardHtml(a)).join("");
+}
+
+/** Artikel Terbaru: 3 artikel sesudah hero, di seksi latar foto. */
+function terbaruHtml(lang: Lang, articles: Article[]) {
+  const en = lang === "en";
+  const cards = articles.slice(1, 4).map((a) => cardHtml(a, true)).join("");
+  return `
+  <div class="art-latest-grid">
+    <div>
+      <h2>${en ? "Latest Articles" : "Artikel Terbaru"}</h2>
+      <p>${en ? "Itineraries, boat news, and the newest destination guides from Labuan Bajo &amp; Karimunjawa." : "Itinerary, kabar kapal, dan panduan destinasi paling baru dari Labuan Bajo &amp; Karimunjawa."}</p>
+      <a class="art-btn" href="#semua-artikel">${en ? "View All" : "Lihat Semua"}</a>
+    </div>
+    <div class="art-latest-cards">${cards}
+    </div>
+  </div>`;
 }
 
 /** Halaman daftar artikel: kerangka dari content/pages/{lang}/artikel.html, kartu dibuat otomatis. */
 export function articleListRoute(lang: Lang) {
   const page = readLegacyPage(lang, "artikel");
-  const cards = allArticles(lang).map(cardHtml).join("") + "\n  ";
+  const articles = allArticles(lang);
+  const cards = articles.map((a) => cardHtml(a)).join("") + "\n  ";
   // JSON-LD ItemList (daftar artikel untuk Google) juga dibuat ulang otomatis
   const headHtml = page.headHtml.replace(/(<script type="application\/ld\+json">)([^]*?)(<\/script>)/, (all, open, json, close) => {
     const data = JSON.parse(json);
     const list = (data["@graph"] || []).find((n: any) => n["@type"] === "ItemList");
     if (!list) return all;
-    list.itemListElement = allArticles(lang).map((a, i) => ({
+    list.itemListElement = articles.map((a, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: articleUrl(a),
@@ -144,7 +213,12 @@ export function articleListRoute(lang: Lang) {
     }));
     return open + JSON.stringify(data, null, 2) + close;
   });
-  const main = page.main.replace(/(<div class="articles-grid">)[^]*?(<\/div>\s*<\/section>)/, `$1${cards}$2`);
-  if (main === page.main) throw new Error("Tidak menemukan .articles-grid di artikel.html");
+  let main = page.main
+    .replace('<section class="art-hero">__ART_HERO__</section>', `<section class="art-hero">${heroHtml(articles[0])}</section>`)
+    .replace("__ART_CATS__", categoryCardsHtml(lang, articles))
+    .replace("__ART_PILIHAN__", pilihanHtml(articles))
+    .replace("__ART_TERBARU__", terbaruHtml(lang, articles))
+    .replace("__ART_SEMUA__", cards);
+  if (main.includes("__ART_")) throw new Error("Placeholder rombak artikel belum terganti di artikel.html");
   return <LegacyView lang={lang} path={lang === "en" ? "/en/artikel.html" : "/artikel.html"} page={{ ...page, headHtml }} mainOverride={main} />;
 }
