@@ -29,15 +29,25 @@ Menarik orang yang sedang mencari info soal Labuan Bajo / Karimunjawa supaya dat
 - **Jangan menyalin berita.** Tulis ulang, lalu tambah bagian "Apa artinya buat kamu yang mau ke sana": dampak praktis, tips, dan alternatif.
 - Wajib isi `sources` di frontmatter. Kalau infonya punya batas waktu (promo, harga periode tertentu, penutupan sementara), isi `validUntil`.
 - **Artikel hidup:** topik yang berulang (harga tiket TN Komodo, jadwal kapal ke Karimunjawa, penerbangan ke Labuan Bajo) cukup **satu artikel tetap yang di-update**, jangan bikin artikel baru tiap ada perubahan. Ubah isinya, `updated`, `validUntil`, dan `sources`.
-- Kalau tidak ada berita yang layak, **jangan memaksa**. Tulis artikel evergreen dari kategori lain.
+- **Anti-ulang musiman (keputusan pemilik 22 Des 2026):** update artikel hidup musiman (Nataru, Lebaran, libur sekolah — diskon/stimulus tiket, kapal tambahan, posko, tarif jasa pelabuhan) **bukan** berita penting hanya karena baru terbit. **Dilarang** meng-update artikel hidup yang sama, atau tema musiman yang sama, pada **dua run berturut-turut**. Satu-satunya pengecualian: berita yang **berdampak langsung ke tamu** yang mau berangkat — penutupan rute/pulau (mis. Komodo/Padar ditutup, hanya Rinca yang boleh), cuaca/gelombang BMKG atau maklumat KSOP yang mengubah pelayaran, kapal batal/ditunda, aturan atau tarif TN Komodo yang resmi berubah dan berlaku, atau masalah keamanan. Diskon, stimulus, posko, dan kapal tambahan **bukan** pengecualian.
+- Kalau tidak ada berita yang layak, **jangan memaksa**. Tulis artikel evergreen dari kategori lain. Evergreen **didahulukan** daripada update musiman yang berulang.
 
 ## Memilih topik (untuk run otomatis: 1 artikel per run)
 
-1. Ada berita penting yang baru (≤ 14 hari)? → artikel `kabar`, atau update artikel hidup yang sudah ada.
-2. Ada artikel `kabar` yang `validUntil`-nya sudah lewat? → update atau tandai di PR.
-3. Selain itu → artikel evergreen dari kategori yang **paling sedikit** artikelnya.
-4. Cek dulu semua folder di `content/articles/`. **Jangan menulis topik yang sudah ada.**
-5. Pilih satu kata kunci utama yang realistis dicari orang Indonesia (mis. "harga tiket masuk pulau komodo 2027", "kuliner khas labuan bajo"). Pakai kata kunci itu di `title`, `description`, dan judul bagian pertama.
+**Riset wajib dua jalur, jangan berhenti di berita pertama yang ketemu:**
+
+1. **Jalur berdampak tamu:** cari berita ≤ 14 hari yang mengubah rencana tamu yang mau berangkat: penutupan rute/pulau, cuaca/gelombang BMKG, maklumat KSOP, kapal batal/ditunda (Labuan Bajo maupun Jepara–Karimunjawa), aturan/tarif TN Komodo yang resmi berlaku, keamanan. Ini prioritas tertinggi.
+2. **Jalur non-musiman:** cari berita ≤ 14 hari Labuan Bajo & Karimunjawa dengan kata kunci **tanpa** kata musiman (tanpa "Nataru", "Lebaran", "libur", "diskon", "stimulus") — mis. "Labuan Bajo", "Pulau Komodo", "Karimunjawa", "TN Komodo", "KSOP Labuan Bajo", "BMKG Labuan Bajo", "kapal Karimunjawa". Nilai kandidat non-musiman yang layak (survei wisatawan, sampah/lingkungan, event, infrastruktur, budaya, aturan baru, dll.) **sebelum** mempertimbangkan update musiman. Berita musiman boleh ikut dinilai, tapi tidak boleh jadi satu-satunya yang dinilai.
+3. **Cek run sebelumnya sebelum memilih:** lihat PR artikel otomatis terakhir (branch `artikel/otomatis-*`; baca lewat WebFetch ke daftar PR repo) dan artikel `kabar` dengan `updated` paling baru di `content/articles/`. Kalau run sebelumnya meng-update artikel hidup / tema musiman yang sama, aturan anti-ulang musiman di atas berlaku: pilih topik lain, kecuali ada berita berdampak langsung ke tamu.
+4. **Urutan prioritas memilih:**
+   a. Berita berdampak langsung ke tamu (jalur 1) → artikel `kabar` baru atau update artikel hidup yang relevan.
+   b. Berita non-musiman yang layak (jalur 2) → artikel `kabar` baru, atau update artikel hidup non-musiman yang relevan.
+   c. Artikel evergreen dari kategori yang **paling sedikit** artikelnya.
+   d. Update musiman berulang — hanya kalau a, b, dan c semuanya kosong **dan** bukan pengulangan run sebelumnya.
+5. Ada artikel `kabar` yang `validUntil`-nya sudah lewat? → update atau tandai di PR. Ini tidak mengalahkan prioritas a–c, kecuali isinya berdampak langsung ke tamu.
+6. Cek dulu semua folder di `content/articles/`. **Jangan menulis topik yang sudah ada.**
+7. Pilih satu kata kunci utama yang realistis dicari orang Indonesia (mis. "harga tiket masuk pulau komodo 2027", "kuliner khas labuan bajo"). Pakai kata kunci itu di `title`, `description`, dan judul bagian pertama.
+8. **Wajib catat penilaian topik** di `.artikel-pr.md` (run otomatis) / deskripsi PR, bagian "Penilaian topik": kandidat yang dinilai dari kedua jalur (judul berita, sumber, tanggal, dampak ke tamu), mana yang dipilih dan kenapa, mana yang ditolak dan kenapa — termasuk kalau kandidat non-musiman kosong, tulis kata kunci pencarian yang dipakai. PR tanpa bagian ini dianggap belum selesai.
 
 ## Aturan menulis
 
@@ -64,4 +74,4 @@ npm run build
 ```
 Dua-duanya harus lolos. Kalau ada error, perbaiki dulu.
 
-Di deskripsi PR (atau file `.artikel-pr.md` di run otomatis) tulis: ringkasan artikel, kata kunci target, daftar sumber + tanggal dicek, dan **bagian yang perlu dicek pemilik**.
+Di deskripsi PR (atau file `.artikel-pr.md` di run otomatis) tulis: ringkasan artikel, **penilaian topik** (lihat "Memilih topik" poin 8), kata kunci target, daftar sumber + tanggal dicek, dan **bagian yang perlu dicek pemilik**.

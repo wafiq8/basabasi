@@ -16,6 +16,10 @@ entri lama dan tandai yang lama "diganti oleh ...".
   operator/agen lain, atau Google Images. Kredit tidak sama dengan izin.
 - Jangan menulis harga paket Basa Basi Trip di artikel. Arahkan ke WhatsApp lewat `cta`.
 - Jangan mengarang fakta atau testimoni. Kalau ragu, tulis umum dan tandai "perlu dicek" di deskripsi PR.
+- Anti-ulang musiman (22 Des 2026): jangan update artikel hidup / tema musiman yang sama dua run
+  berturut-turut, kecuali berita berdampak langsung ke tamu (penutupan rute/pulau, cuaca/KSOP,
+  kapal batal, aturan TN Komodo berlaku, keamanan). Wajib nilai berita non-musiman dulu dan catat
+  "Penilaian topik" di PR. Detail lengkap di CLAUDE.md bagian "Memilih topik".
 
 ## Koreksi yang pernah diberikan (jangan diulang)
 - 3 Des 2026 — "Satgas" pengawasan harga di Labuan Bajo itu BENAR dan terverifikasi
@@ -118,6 +122,19 @@ entri lama dan tandai yang lama "diganti oleh ...".
   pembaca cek update di basabasitrip.id. Situs PUNYA halaman cuaca: `/cuaca/` (EN `/en/weather/`,
   `content/pages/{id,en}/cuaca|weather.html`, data BMKG + Open-Meteo lewat `public/cuaca.js`, prakiraan 14 hari).
   Penutup artikel menautkan ke halaman itu. Artikel soal cuaca/gelombang/musim → link ke `/cuaca/` juga bagus untuk internal link.
+
+- 22 Des 2026 — Pemilik mengeluh judul PR agent "begitu terus" (Nataru lagi, Nataru lagi):
+  dari 6 PR artikel terakhir 4 soal Nataru, 2 terakhir sama-sama update artikel Nataru lama
+  (#78, #85), padahal berita non-Nataru yang layak ada (survei BPOLBF 17 Des soal sampah/biaya,
+  sampah kapal wisata 9–10 Des, gempa terasa di Labuan Bajo 18 Des) dan tidak diambil.
+  Penyebabnya: aturan "berita 14 hari dulu" + catatan 10 Des di file ini ("pembaruan Nataru
+  berikutnya → UPDATE artikel ini") membuat saringan condong ke Nataru terus.
+  Keputusan pemilik: aturan di CLAUDE.md diubah — riset wajib dua jalur (berdampak tamu +
+  non-musiman tanpa kata musiman), dilarang update artikel hidup/tema musiman yang sama dua
+  run berturut-turut kecuali berdampak langsung ke tamu, evergreen didahulukan daripada update
+  musiman berulang, dan "Penilaian topik" wajib dicatat di PR. Catatan 10 Des soal update
+  Nataru **diganti/dibatasi oleh aturan ini**: update artikel `liburan-nataru-labuan-bajo`
+  berikutnya hanya boleh kalau bukan pengulangan run sebelumnya atau ada dampak langsung ke tamu.
 
 ## Cara kerja (diulang tiap tugas)
 1. Baca CLAUDE.md, PANDUAN-ARTIKEL.md, dan file ini.
